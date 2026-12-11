@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#070B16">
+<meta name="theme-color" content="#000000">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
@@ -11,111 +11,132 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Huy Phone Care</title>
 <style>
-:root{--bg:#050810;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--vio:#8B5CF6;--red:#FB7185;--yel:#FBBF24;--r:24px}
+:root{
+  --bg:#09090b;
+  --card:#18181b;
+  --card2:#27272a;
+  --line:#3f3f46;
+  --txt:#fafafa;
+  --dim:#a1a1aa;
+  --mut:#71717a;
+  --acc:#06b6d4;
+  --acc2:#3b82f6;
+  --red:#f43f5e;
+  --yel:#eab308;
+}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:dark}
-body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:calc(120px + env(safe-area-inset-bottom));background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.15),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.1),transparent 55%)}
-.wrap{max-width:480px;margin:0 auto;padding:24px 20px 10px}
-h1{font-size:22px;margin:0;letter-spacing:-.5px;font-weight:800}
-h2{font-size:16px;margin:0 0 6px;letter-spacing:-.2px;font-weight:700}
-.sub{color:var(--dim);font-size:13px;margin:2px 0 0}
-.top{display:flex;align-items:center;gap:14px;margin:0 0 24px}
-.logo-img{height:38px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(56,189,248,.5))}
-.logo-old{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#032419;font-size:20px;box-shadow:0 8px 24px rgba(45,226,176,.3)}
-.logo-big{max-width:260px;width:100%;height:auto;margin:0 auto 16px;display:block;filter:drop-shadow(0 8px 24px rgba(56,189,248,.6))}
+body{
+  margin:0;background:var(--bg);color:var(--txt);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  min-height:100vh;overflow-x:hidden;
+  padding-bottom:calc(100px + env(safe-area-inset-bottom));
+  background-image: radial-gradient(circle at 50% 0%, rgba(6,182,212,0.15) 0%, transparent 50%);
+}
+.wrap{max-width:480px;margin:0 auto;padding:20px}
+h1{font-size:24px;margin:0;letter-spacing:-.5px;font-weight:800}
+h2{font-size:16px;margin:0;letter-spacing:-.2px;font-weight:700}
+.sub{color:var(--dim);font-size:13px;margin:4px 0 0}
+.top{display:flex;align-items:center;gap:14px;margin-bottom:24px}
+.logo-img{height:40px;width:auto;object-fit:contain}
+.logo-old{width:46px;height:46px;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#fff;font-size:20px;box-shadow:0 8px 24px rgba(6,182,212,.3)}
+.logo-big{max-width:260px;width:100%;height:auto;margin:0 auto 20px;display:block}
 
-/* Thẻ Card kính mờ */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
-.hero{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#0E9F8A 0%,#2563EB 55%,#7C3AED 100%);box-shadow:0 16px 50px rgba(37,99,235,.4)}
-.hero::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.2);filter:blur(30px)}
+/* Cards */
+.card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;margin-bottom:16px;box-shadow:0 4px 20px rgba(0,0,0,.2)}
+.hero{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg, #18181b 0%, #27272a 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 12px 32px rgba(0,0,0,.4)}
+.hero::before{content:"";position:absolute;top:-50px;right:-50px;width:200px;height:200px;background:radial-gradient(circle, rgba(6,182,212,0.3) 0%, transparent 70%);border-radius:50%}
 .hero>*{position:relative;z-index:1}
 
-.btn{appearance:none;border:0;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:800;font-size:15px;padding:16px 20px;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 8px 24px rgba(45,226,176,.3);display:flex;align-items:center;justify-content:center;gap:10px}
-.btn:active{transform:scale(.96)}
-.btn.white{background:#fff;color:#1E3A8A;box-shadow:0 8px 24px rgba(0,0,0,.2)}
+/* Buttons */
+.btn{appearance:none;border:0;border-radius:18px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#fff;font-weight:700;font-size:15px;padding:16px 20px;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 8px 24px rgba(6,182,212,.25);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:scale(.97);box-shadow:0 4px 12px rgba(6,182,212,.2)}
+.btn.white{background:#fff;color:#09090b;box-shadow:0 8px 24px rgba(255,255,255,.1)}
 .btn.ghost{background:var(--card2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
-.btn.red{background:rgba(251,113,133,.1);color:var(--red);border:1px solid rgba(251,113,133,.3);box-shadow:none}
+.btn.red{background:rgba(244,63,94,.1);color:var(--red);border:1px solid rgba(244,63,94,.2);box-shadow:none}
+.btn:disabled{opacity:.5;pointer-events:none}
+.btn-big{padding:20px;font-size:17px;border-radius:22px}
 
+/* Grid & Tiles */
 .row{display:flex;align-items:center;gap:14px}.sp{flex:1;min-width:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
-.mini .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
-.mini .ic svg{width:20px;height:20px}
-.mini span{font-size:12px;color:var(--dim);font-weight:600}.mini b{display:block;font-size:18px;margin-top:4px;letter-spacing:-.3px}
-.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s}
-.chip{display:inline-block;font-size:11px;font-weight:800;padding:6px 14px;border-radius:99px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
-.chip.ok{background:rgba(45,226,176,.15);color:var(--acc);border-color:rgba(45,226,176,.4)}
+.mini{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;position:relative}
+.mini .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.mini .ic svg{width:18px;height:18px}
+.mini span{font-size:12px;color:var(--mut);font-weight:600;text-transform:uppercase;letter-spacing:.5px}
+.mini b{display:block;font-size:20px;margin-top:4px;letter-spacing:-.5px;font-weight:800}
+.bar{height:6px;border-radius:99px;background:var(--card2);overflow:hidden;margin-top:12px}
+.bar i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .8s cubic-bezier(.4,0,.2,1)}
+.chip{display:inline-flex;align-items:center;font-size:12px;font-weight:700;padding:6px 14px;border-radius:99px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+.chip.ok{background:rgba(6,182,212,.1);color:var(--acc);border-color:rgba(6,182,212,.2)}
 
-/* Nhiệm vụ */
-.task{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;background:var(--card2);border:1px solid var(--line);margin-bottom:12px;transition:.3s}
-.task.done{opacity:.5}.task.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
-.task .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}.task .ic svg{width:24px;height:24px}
-.task .t{font-weight:700;font-size:15px}.task .d{font-size:13px;color:var(--dim);margin-top:4px;line-height:1.5}
-.task a{display:inline-flex;align-items:center;margin-top:12px;font-size:12px;font-weight:800;color:#032419;text-decoration:none;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:8px 16px;border-radius:99px;cursor:pointer}
-.chk{appearance:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);flex:none;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:.2s;background:transparent}
-.chk:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
-.chk:checked::after{content:"";width:7px;height:12px;border:solid #032419;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
+/* Tasks */
+.task{display:flex;gap:16px;align-items:flex-start;padding:18px;border-radius:24px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;transition:.3s}
+.task.done{opacity:.4}.task.done .t{text-decoration:line-through;color:var(--mut)}
+.task .ic{width:48px;height:48px;border-radius:16px;display:grid;place-items:center;flex:none}.task .ic svg{width:24px;height:24px}
+.task .t{font-weight:700;font-size:15px;color:var(--txt)}.task .d{font-size:13px;color:var(--dim);margin-top:6px;line-height:1.5}
+.task a{display:inline-flex;align-items:center;margin-top:12px;font-size:13px;font-weight:700;color:#fff;background:var(--card2);padding:8px 16px;border-radius:12px;cursor:pointer;border:1px solid var(--line)}
+.chk{appearance:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--line);flex:none;margin:0;cursor:pointer;display:grid;place-items:center;transition:.2s;background:transparent}
+.chk:checked{background:var(--acc);border-color:var(--acc)}
+.chk:checked::after{content:"";width:8px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 
-/* --- CURVED NEON DOCK MENU --- */
-.nav-dock{position:fixed;bottom:0;left:0;right:0;height:100px;z-index:50;pointer-events:none;display:flex;justify-content:center}
-.dock-bg{position:absolute;bottom:0;width:100%;max-width:520px;height:80px;background:rgba(10,15,30,.85);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-top:1px solid rgba(255,255,255,.1);border-radius:36px 36px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
-.dock-items{position:relative;display:flex;justify-content:space-around;align-items:flex-end;width:100%;max-width:480px;padding:0 10px 15px;pointer-events:auto}
-.dock-btn{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);cursor:pointer;transition:.3s;padding-bottom:8px}
-.dock-btn svg{width:24px;height:24px;transition:.3s}
-.dock-btn span{font-size:10.5px;font-weight:700;opacity:0;transform:translateY(10px);transition:.3s}
-.dock-btn.on{color:var(--acc);transform:translateY(-4px)}
-.dock-btn.on span{opacity:1;transform:translateY(0)}
-.dock-btn.on svg{filter:drop-shadow(0 0 8px var(--acc))}
-/* Nút Tối Ưu Ở Giữa */
-.dock-center{flex:1;display:flex;justify-content:center;position:relative;top:-24px}
-.dock-center button{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));border:4px solid var(--bg);box-shadow:0 10px 30px rgba(45,226,176,.4);display:grid;place-items:center;cursor:pointer;transition:.3s;animation:pulse 2s infinite}
-.dock-center button svg{width:32px;height:32px;stroke:#032419}
-.dock-center button:active{transform:scale(.9)}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,226,176,.4)}70%{box-shadow:0 0 0 15px rgba(45,226,176,0)}100%{box-shadow:0 0 0 0 rgba(45,226,176,0)}}
+/* --- PREMIUM FLOATING PILL MENU --- */
+.nav-wrap{position:fixed;bottom:24px;left:0;right:0;display:flex;justify-content:center;z-index:50;pointer-events:none;padding:0 20px}
+.nav-bar{background:rgba(24,24,27,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(255,255,255,.08);border-radius:99px;display:flex;align-items:center;justify-content:space-between;padding:8px;width:100%;max-width:400px;box-shadow:0 20px 40px rgba(0,0,0,.6);pointer-events:auto}
+.nav-item{position:relative;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);cursor:pointer;padding:8px 12px;border-radius:99px;transition:.3s;z-index:1}
+.nav-item svg{width:24px;height:24px;transition:.3s}
+.nav-item span{font-size:10px;font-weight:700;opacity:0;height:0;overflow:hidden;transition:.3s}
+.nav-item.on{color:var(--acc);padding:8px 20px}
+.nav-item.on svg{transform:translateY(-2px);filter:drop-shadow(0 4px 8px rgba(6,182,212,.4))}
+.nav-item.on span{opacity:1;height:12px}
+.nav-center{flex:none;margin:0 8px}
+.nav-center button{width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));border:4px solid var(--card);box-shadow:0 8px 24px rgba(6,182,212,.4);display:grid;place-items:center;cursor:pointer;transition:.2s}
+.nav-center button svg{width:26px;height:26px;stroke:#fff}
+.nav-center button:active{transform:scale(.9)}
 
-.scr{display:none}.scr.on{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.scr{display:none}.scr.on{display:block;animation:slideUp .4s cubic-bezier(.2,.8,.2,1)}
+@keyframes slideUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 
-/* Tools, Perms */
-textarea{width:100%;background:rgba(0,0,0,.3);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;min-height:100px;font-family:monospace;outline:0}
+/* Forms & Misc */
+textarea{width:100%;background:var(--card);color:var(--txt);border:1px solid var(--line);border-radius:20px;padding:16px;font-size:14px;min-height:120px;font-family:monospace;outline:0;transition:.2s}
 textarea:focus{border-color:var(--acc)}
-.code{font-family:monospace;font-size:20px;letter-spacing:1.5px;text-align:center;background:rgba(0,0,0,.3);border:1px dashed rgba(45,226,176,.4);padding:20px;border-radius:18px;font-weight:800;color:var(--acc)}
+.code{font-family:monospace;font-size:22px;letter-spacing:2px;text-align:center;background:var(--card);border:1px dashed var(--acc);padding:24px;border-radius:24px;font-weight:800;color:var(--acc)}
 .msg{font-size:13px;margin-top:12px;min-height:18px;font-weight:600}.err{color:var(--red)}.good{color:var(--acc)}
-.note{font-size:12px;color:var(--mut);line-height:1.6;margin-top:12px}
-.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:900;font-size:12px;margin-right:8px}
-#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(10px);background:rgba(17,24,43,.95);border:1px solid var(--line);padding:14px 24px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.note{font-size:12px;color:var(--mut);line-height:1.6;margin-top:14px}
+.step{display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--card2);color:var(--txt);font-weight:800;font-size:12px;margin-right:10px}
+#toast{position:fixed;left:50%;bottom:110px;transform:translateX(-50%) translateY(10px);background:var(--txt);color:var(--bg);padding:14px 24px;border-radius:99px;font-size:14px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
+.meter{height:8px;border-radius:99px;background:var(--card2);overflow:hidden;margin:12px 0 8px}.meter i{display:block;height:100%;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
 
-/* Quyền */
-.perm-item{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
-.perm-item .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+/* Permissions */
+.perm-item{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--line);border-radius:20px;margin-bottom:12px}
+.perm-item .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}
 .perm-item .ic svg{width:20px;height:20px}
-.perm-item button{padding:10px 16px;font-size:12px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;cursor:pointer}
-.perm-item button.granted{background:rgba(45,226,176,.15);color:var(--acc);border-color:rgba(45,226,176,.4)}
+.perm-item button{padding:10px 16px;font-size:13px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;cursor:pointer}
+.perm-item button.granted{background:rgba(6,182,212,.1);color:var(--acc);border-color:rgba(6,182,212,.2)}
 
 /* Canvas */
-#drawPad{width:100%;height:220px;background:rgba(0,0,0,.4);border:2px dashed var(--line);border-radius:20px;touch-action:none;cursor:crosshair;margin-bottom:14px}
+#drawPad{width:100%;height:220px;background:var(--card);border:2px dashed var(--line);border-radius:24px;touch-action:none;cursor:crosshair;margin-bottom:16px}
 
-/* Radar (Tối ưu) */
-.radar{width:160px;height:160px;margin:0 auto;border-radius:50%;border:2px solid var(--acc);position:relative;overflow:hidden;box-shadow:0 0 30px rgba(45,226,176,.2)}
-.radar::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:conic-gradient(from 0deg, transparent 0%, rgba(45,226,176,.4) 25%, transparent 25%);animation:rotate 1.5s linear infinite;border-radius:50%}
-.radar::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;background:var(--acc);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--acc)}
+/* Radar */
+.radar{width:180px;height:180px;margin:0 auto;border-radius:50%;border:2px solid rgba(6,182,212,.2);position:relative;overflow:hidden;box-shadow:0 0 40px rgba(6,182,212,.1)}
+.radar::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:conic-gradient(from 0deg, transparent 0%, rgba(6,182,212,.5) 30%, transparent 30%);animation:rotate 2s linear infinite;border-radius:50%}
+.radar::after{content:"";position:absolute;top:50%;left:50%;width:12px;height:12px;background:var(--acc);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 15px var(--acc)}
 @keyframes rotate{to{transform:rotate(360deg)}}
 
 /* Overlay */
-#optOverlay{position:fixed;inset:0;background:rgba(5,8,16,.95);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
+#optOverlay{position:fixed;inset:0;background:rgba(9,9,11,.9);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
 #optOverlay.show{display:flex}
 #optOverlay .optInner{width:100%;max-width:400px;text-align:center}
-.optStep{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:12px;font-size:13px;font-weight:600;color:var(--mut);opacity:0;transform:translateX(-10px);animation:stepIn .4s forwards}
-.optStep.done{color:var(--txt);border-color:rgba(45,226,176,.4);background:rgba(45,226,176,.1)}
-.optStep .dot{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.optStep{display:flex;align-items:center;gap:14px;padding:16px 20px;border-radius:20px;background:var(--card);border:1px solid var(--line);margin-bottom:12px;font-size:14px;font-weight:600;color:var(--mut);opacity:0;transform:translateX(-10px);animation:stepIn .4s forwards}
+.optStep.done{color:var(--txt);border-color:rgba(6,182,212,.3);background:rgba(6,182,212,.05)}
+.optStep .dot{width:24px;height:24px;border-radius:50%;background:var(--card2);display:grid;place-items:center;flex:none}
 .optStep.done .dot{background:var(--acc)}
-.optStep.done .dot svg{width:14px;height:14px;stroke:#000;stroke-width:4}
+.optStep.done .dot svg{width:14px;height:14px;stroke:#fff;stroke-width:4}
 @keyframes stepIn{to{opacity:1;transform:none}}
-.successCircle{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 20px 60px rgba(45,226,176,.6);animation:pop .6s cubic-bezier(.2,1.2,.4,1)}
-.successCircle svg{width:60px;height:60px;stroke:#000;stroke-width:4;fill:none}
+.successCircle{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 20px 60px rgba(6,182,212,.4);animation:pop .6s cubic-bezier(.2,1.2,.4,1)}
+.successCircle svg{width:60px;height:60px;stroke:#fff;stroke-width:4;fill:none}
 @keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
 </style>
 </head>
@@ -129,12 +150,11 @@ textarea:focus{border-color:var(--acc)}
 const P=2n**255n-19n,N=2n**252n+27742317777372353535851937790883648493n,Gx=0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an,Gy=0x6666666666666666666666666666666666666666666666666666666666666658n,CURVE={a:-1n,d:37095705934669439343138083508754565189542113879843219016388785533085940283555n,p:P,n:N,h:8,Gx,Gy};const err=(m='')=>{throw new Error(m)},str=s=>typeof s==='string',isu8=a=>a instanceof Uint8Array||(a!=null&&typeof a==='object'&&a.constructor.name==='Uint8Array'),au8=(a,l)=>!isu8(a)||(typeof l==='number'&&l>0&&a.length!==l)?err('bad u8'):a,u8n=d=>new Uint8Array(d),toU8=(a,l)=>au8(str(a)?h2b(a):u8n(au8(a)),l),mod=(a,b=P)=>{let r=a%b;return r>=0n?r:b+r},isPoint=p=>p instanceof Point?p:err('Point');class Point{constructor(ex,ey,ez,et){this.ex=ex;this.ey=ey;this.ez=ez;this.et=et}static fromAffine(p){return new Point(p.x,p.y,1n,mod(p.x*p.y))}static fromHex(hex,zip=false){const{d}=CURVE;hex=toU8(hex,32);const n=hex.slice(),lb=hex[31];n[31]=lb&~0x80;const y=b2n_LE(n);if(zip&&!(0n<=y&&y<2n**256n))err('y1');if(!zip&&!(0n<=y&&y<P))err('y2');const y2=mod(y*y),u=mod(y2-1n),v=mod(d*y2+1n);let{isValid,value:x}=uvRatio(u,v);if(!isValid)err('y3');const isOdd=(x&1n)===1n,lbOdd=(lb&0x80)!==0;if(!zip&&x===0n&&lbOdd)err('y3');if(lbOdd!==isOdd)x=mod(-x);return new Point(x,y,1n,mod(x*y))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(o){const{ex:X1,ey:Y1,ez:Z1}=this,{ex:X2,ey:Y2,ez:Z2}=isPoint(o);return mod(X1*Z2)===mod(X2*Z1)&&mod(Y1*Z2)===mod(Y2*Z1)}is0(){return this.equals(I)}negate(){return new Point(mod(-this.ex),this.ey,this.ez,mod(-this.et))}double(){const{ex:X1,ey:Y1,ez:Z1}=this,{a}=CURVE,A=mod(X1*X1),B=mod(Y1*Y1),C=mod(2n*mod(Z1*Z1)),D=mod(a*A),xy=X1+Y1,E=mod(mod(xy*xy)-A-B),G=D+B,F=G-C,H=D-B;return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}add(o){const{ex:X1,ey:Y1,ez:Z1,et:T1}=this,{ex:X2,ey:Y2,ez:Z2,et:T2}=isPoint(o),{a,d}=CURVE,A=mod(X1*X2),B=mod(Y1*Y2),C=mod(T1*d*T2),D=mod(Z1*Z2),E=mod((X1+Y1)*(X2+Y2)-A-B),F=mod(D-C),G=mod(D+C),H=mod(B-a*A);return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}mul(n,safe=true){if(n===0n)return safe===true?err('x0'):I;if(!(typeof n==='bigint'&&0n<n&&n<N))err('xL');if(!safe&&this.is0()||n===1n)return this;if(this.equals(G))return wNAF(n).p;let p=I,f=G;for(let d=this;n>0n;d=d.double(),n>>=1n){if(n&1n)p=p.add(d);else if(safe)f=f.add(d)}return p}multiply(s){return this.mul(s)}clearCofactor(){return this.mul(BigInt(CURVE.h),false)}isSmallOrder(){return this.clearCofactor().is0()}toAffine(){const{ex:x,ey:y,ez:z}=this;if(this.equals(I))return{x:0n,y:1n};const iz=invert(z);if(mod(z*iz)!==1n)err('inv');return{x:mod(x*iz),y:mod(y*iz)}}toRawBytes(){const{x,y}=this.toAffine(),b=n2b_32LE(y);b[31]|=x&1n?0x80:0;return b}toHex(){return b2h(this.toRawBytes())}}Point.BASE=new Point(Gx,Gy,1n,mod(Gx*Gy));Point.ZERO=new Point(0n,1n,1n,0n);const{BASE:G,ZERO:I}=Point,padh=(n,p)=>n.toString(16).padStart(p,'0'),b2h=b=>Array.from(b).map(e=>padh(e,2)).join(''),h2b=hex=>{const l=hex.length;if(!str(hex)||l%2)err('h1');const a=u8n(l/2);for(let i=0;i<a.length;i++){const j=i*2,b=Number.parseInt(hex.slice(j,j+2),16);if(Number.isNaN(b)||b<0)err('h2');a[i]=b}return a},n2b_32LE=n=>h2b(padh(n,64)).reverse(),b2n_LE=b=>BigInt('0x'+b2h(u8n(au8(b)).reverse())),concatB=(...a)=>{const r=u8n(a.reduce((s,x)=>s+au8(x).length,0));let p=0;a.forEach(x=>{r.set(x,p);p+=x.length});return r},invert=(n,md=P)=>{if(n===0n||md<=0n)err('noinv');let a=mod(n,md),b=md,x=0n,y=1n,u=1n,v=0n;while(a!==0n){const q=b/a,r=b%a,m=x-u*q,nn=y-v*q;b=a;a=r;x=u;y=v;u=m;v=nn}return b===1n?mod(x,md):err('noinv')},pow2=(x,p)=>{let r=x;while(p-->0n){r*=r;r%=P}return r},pow_2_252_3=x=>{const x2=x*x%P,b2=x2*x%P,b4=pow2(b2,2n)*b2%P,b5=pow2(b4,1n)*x%P,b10=pow2(b5,5n)*b5%P,b20=pow2(b10,10n)*b10%P,b40=pow2(b20,20n)*b20%P,b80=pow2(b40,40n)*b40%P,b160=pow2(b80,80n)*b80%P,b240=pow2(b160,80n)*b80%P,b250=pow2(b240,10n)*b10%P;return{pow_p_5_8:pow2(b250,2n)*x%P,b2}},RM1=19681161376707505956807079304988542015446066515923890162744021073123829784752n,uvRatio=(u,v)=>{const v3=mod(v*v*v),v7=mod(v3*v3*v),pow=pow_2_252_3(u*v7).pow_p_5_8;let x=mod(u*v3*pow);const vx2=mod(v*x*x),r1=x,r2=mod(x*RM1),use1=vx2===u,use2=vx2===mod(-u),noR=vx2===mod(-u*RM1);if(use1)x=r1;if(use2||noR)x=r2;if((mod(x)&1n)===1n)x=mod(-x);return{isValid:use1||use2,value:x}},modL_LE=h=>mod(b2n_LE(h),N);let _shaS;const sha512a=(...m)=>etc.sha512Async(...m),sha512s=(...m)=>typeof _shaS==='function'?_shaS(...m):err('nosha'),hash2extK=h=>{const head=h.slice(0,32);head[0]&=248;head[31]&=127;head[31]|=64;const prefix=h.slice(32,64),scalar=modL_LE(head),point=G.mul(scalar),pointBytes=point.toRawBytes();return{head,prefix,scalar,point,pointBytes}},getExtPubA=priv=>sha512a(toU8(priv,32)).then(hash2extK),getExtPub=priv=>hash2extK(sha512s(toU8(priv,32))),getPublicKeyAsync=priv=>getExtPubA(priv).then(p=>p.pointBytes),getPublicKey=priv=>getExtPub(priv).pointBytes;function hashFinish(a,r){if(a)return sha512a(r.hashable).then(r.finish);return r.finish(sha512s(r.hashable))}const _sign=(e,rBytes,msg)=>{const{pointBytes:Pp,scalar:s}=e,r=modL_LE(rBytes),R=G.mul(r).toRawBytes(),hashable=concatB(R,Pp,msg),finish=hashed=>{const S=mod(r+modL_LE(hashed)*s,N);return au8(concatB(R,n2b_32LE(S)),64)};return{hashable,finish}},signAsync=async(msg,priv)=>{const m=toU8(msg),e=await getExtPubA(priv),rb=await sha512a(e.prefix,m);return hashFinish(true,_sign(e,rb,m))},sign=(msg,priv)=>{const m=toU8(msg),e=getExtPub(priv),rb=sha512s(e.prefix,m);return hashFinish(false,_sign(e,rb,m))},dvo={zip215:true},_verify=(sig,msg,pub,opts=dvo)=>{msg=toU8(msg);sig=toU8(sig,64);const{zip215}=opts;let A,R,s,SB,hashable=new Uint8Array();try{A=Point.fromHex(pub,zip215);R=Point.fromHex(sig.slice(0,32),zip215);s=b2n_LE(sig.slice(32,64));SB=G.mul(s,false);hashable=concatB(R.toRawBytes(),A.toRawBytes(),msg)}catch(e){}const finish=hashed=>{if(SB==null)return false;if(!zip215&&A.isSmallOrder())return false;const k=modL_LE(hashed),RkA=R.add(A.mul(k,false));return RkA.add(SB.negate()).clearCofactor().is0()};return{hashable,finish}},verifyAsync=async(s,m,p,o=dvo)=>hashFinish(true,_verify(s,m,p,o)),verify=(s,m,p,o=dvo)=>hashFinish(false,_verify(s,m,p,o)),cr=()=>typeof globalThis==='object'&&'crypto'in globalThis?globalThis.crypto:undefined,etc={bytesToHex:b2h,hexToBytes:h2b,concatBytes:concatB,mod,invert,randomBytes:(len=32)=>{const c=cr();if(!c||!c.getRandomValues)err('rand');return c.getRandomValues(u8n(len))},sha512Async:async(...m)=>{const c=cr();if(!c||!c.subtle)err('sha');const mm=concatB(...m);return u8n(await c.subtle.digest('SHA-512',mm.buffer))},sha512Sync:undefined};Object.defineProperties(etc,{sha512Sync:{configurable:false,get(){return _shaS},set(f){if(!_shaS)_shaS=f}}});const utils={getExtendedPublicKeyAsync:getExtPubA,getExtendedPublicKey:getExtPub,randomPrivateKey:()=>etc.randomBytes(32)};const W=8,precompute=()=>{const pts=[],win=256/W+1;let p=G,b=p;for(let w=0;w<win;w++){b=p;pts.push(b);for(let i=1;i<2**(W-1);i++){b=b.add(p);pts.push(b)}p=b.double()}return pts};let Gpows;const wNAF=n=>{const comp=Gpows||(Gpows=precompute()),neg=(c,p)=>{let n=p.negate();return c?n:p};let p=I,f=G;const win=1+256/W,wsize=2**(W-1),mask=BigInt(2**W-1),maxNum=2**W,shiftBy=BigInt(W);for(let w=0;w<win;w++){const off=w*wsize;let wb=Number(n&mask);n>>=shiftBy;if(wb>wsize){wb-=maxNum;n+=1n}const off1=off,off2=off+Math.abs(wb)-1,cnd1=w%2!==0,cnd2=wb<0;if(wb===0)f=f.add(neg(cnd1,comp[off1]));else p=p.add(neg(cnd2,comp[off2]))}return{p,f}};
 
 // ======================================================================
-// HUY PHONE CARE v5.0 - MEGA UPDATE
+// HUY PHONE CARE v6.0 - PREMIUM DARK
 // ======================================================================
 const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
 const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
-const PRODUCT = "MOBILE";
-const APP_VERSION = "5.0.0";
+const APP_VERSION = "6.0.0";
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -161,7 +181,7 @@ const fmtId = id => id.match(/.{4}/g).join("-");
 function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.j); toast.j = setTimeout(() => t.classList.remove("show"), 2600); }
 async function copy(txt, ok = "Đã copy") { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch {} a.remove(); } toast(ok); }
 
-// ---------- License ----------
+// License
 async function verifyKey(raw, dev) {
   const key = String(raw || "").replace(/\s+/g, "");
   const p = key.split(".");
@@ -172,7 +192,7 @@ async function verifyKey(raw, dev) {
   let ok = false;
   try { ok = await verifyAsync(sig, msg, b64(PUBLIC_KEY_B64)); } catch { ok = false; }
   if (!ok) return [null, "Key không hợp lệ."];
-  if (String(info.plan || "").toUpperCase() !== PRODUCT) return [null, "Key không phải gói MOBILE."];
+  if (String(info.plan || "").toUpperCase() !== "MOBILE") return [null, "Key không phải gói MOBILE."];
   if (String(info.hwid || "").toUpperCase() !== dev) return [null, "Key đã gắn thiết bị khác."];
   const now = Math.floor(Date.now() / 1000);
   if (info.exp && info.exp < now) return [null, "Key đã hết hạn."];
@@ -181,15 +201,14 @@ async function verifyKey(raw, dev) {
 }
 const expText = i => !i.exp ? "Vĩnh viễn" : (() => { const d = Math.floor((i.exp * 1000 - Date.now()) / 864e5); return d >= 0 ? `Còn ${d} ngày` : "Đã hết hạn"; })();
 
-// ---------- Activation ----------
 function showActivation(dev, reason) {
   $("#app").innerHTML = `<div class="wrap lock">
     <div style="text-align:center;margin-bottom:22px">
       <img src="logo.png" alt="GHUY" class="logo-big" onerror="this.style.display='none'; document.getElementById('fallbackBig').style.display='grid';">
       <div id="fallbackBig" class="logo-old" style="display:none; width:72px; height:72px; font-size:34px; border-radius:24px; margin:0 auto 16px;">H</div>
-      <div class="sub" style="font-size:15px;font-weight:700;color:var(--txt)">Kích hoạt để bắt đầu</div>
+      <div class="sub" style="font-size:16px;font-weight:700;color:var(--txt)">Kích hoạt để bắt đầu</div>
     </div>
-    ${reason ? `<div class="card" style="border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.05)"><b style="color:var(--yel);font-size:13px">⚠️ ${esc(reason)}</b></div>` : ""}
+    ${reason ? `<div class="card" style="border-color:var(--yel)"><b style="color:var(--yel);font-size:13px">⚠️ ${esc(reason)}</b></div>` : ""}
     <div class="card"><h2><span class="step">1</span>Gửi mã thiết bị cho shop</h2><div style="height:12px"></div>
       <div class="code" id="devc">${fmtId(dev)}</div>
       <div style="height:12px"></div><button class="btn ghost" id="cpd">📋 Copy mã thiết bị</button></div>
@@ -211,7 +230,6 @@ function showActivation(dev, reason) {
   };
 }
 
-// ---------- Device Facts ----------
 const isAndroid = /Android/i.test(navigator.userAgent), isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
 async function getStorageInfo() {
   try { if (navigator.storage?.estimate) { const e = await navigator.storage.estimate(); return { usage: e.usage || 0, quota: e.quota || 0 }; } } catch {}
@@ -232,14 +250,12 @@ async function deviceFacts() {
   return f;
 }
 
-// ---------- Intent ----------
 function openSetting(action, fallback = "android.settings.SETTINGS") {
   if (!isAndroid) { toast("Chỉ hỗ trợ Android"); return; }
   const url = `intent://#Intent;action=${action};S.browser_fallback_url=${encodeURIComponent(`intent:#Intent;action=${fallback};end`)};end`;
   window.location.href = url;
 }
 
-// ---------- Tasks ----------
 const TASKS = [
   { id: "storage", i: "store", c: "#38BDF8", t: "Giải phóng bộ nhớ trong", d: "Máy đầy sẽ chậm. Xóa video/ảnh trùng, file tải về cũ. Nên trống 15-20%.", path: "Cài đặt → Lưu trữ", act: "android.settings.INTERNAL_STORAGE_SETTINGS" },
   { id: "cache", i: "cache", c: "#2DE2B0", t: "Xóa cache app nặng", d: "Chọn app (FB, TikTok, Zalo...) → Bộ nhớ → Xóa bộ nhớ đệm (KHÔNG chọn Xóa dữ liệu).", path: "Cài đặt → Ứng dụng", act: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS" },
@@ -277,18 +293,17 @@ const ICONS = {
   volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>'
 };
 const ic = (n, c = "currentColor") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
-const tone = c => `background:${c}22;color:${c}`;
+const tone = c => `background:${c}15;color:${c}`;
 
 function ringSvg(v, label, sub, big = false) {
   const size = big ? 140 : 128, r = big ? 56 : 52, c = 2 * Math.PI * r, cx = size / 2;
   return `<svg class="ring" style="width:${size}px;height:${size}px;flex:none" viewBox="0 0 ${size} ${size}"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C7F9EA"/></linearGradient></defs>
-  <circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(255,255,255,.15)" stroke-width="10"/>
+  <circle cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="10"/>
   <circle class="arc" cx="${cx}" cy="${cx}" r="${r}" fill="none" stroke="url(#rg)" stroke-width="10" stroke-linecap="round" stroke-dasharray="0 ${c}" data-to="${v > 0 ? c * v / 100 : 0.001}" data-c="${c}" transform="rotate(-90 ${cx} ${cx})"/>
-  <text x="${cx}" y="${cx + 6}" text-anchor="middle" font-size="${big ? 36 : 31}" font-weight="800" fill="#fff">${label}</text><text x="${cx}" y="${cx + (big ? 24 : 22)}" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,.7)">${sub}</text></svg>`;
+  <text x="${cx}" y="${cx + 6}" text-anchor="middle" font-size="${big ? 36 : 31}" font-weight="800" fill="#fff">${label}</text><text x="${cx}" y="${cx + (big ? 24 : 22)}" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,.6)">${sub}</text></svg>`;
 }
 const animateRings = () => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".ring .arc").forEach(a => a.setAttribute("stroke-dasharray", `${a.dataset.to} ${a.dataset.c}`))));
 
-// ---------- Shell ----------
 function shell(info, dev) {
   $("#app").innerHTML = `<div class="wrap">
     <div class="top">
@@ -299,35 +314,28 @@ function shell(info, dev) {
     </div>
     <section class="scr on" id="s-home"></section><section class="scr" id="s-care"></section><section class="scr" id="s-tools"></section><section class="scr" id="s-help"></section></div>
     
-    <!-- MENU CONG NEON DOCK -->
-    <div class="nav-dock">
-      <div class="dock-bg"></div>
-      <div class="dock-items">
-        <button class="dock-btn on" data-t="home">${ic("home")}<span>Tổng quan</span></button>
-        <button class="dock-btn" data-t="care">${ic("care")}<span>Chăm sóc</span></button>
-        
-        <div class="dock-center">
-          <button id="btnCenterOpt" title="Tối ưu ngay">${ic("bolt")}</button>
-        </div>
-        
-        <button class="dock-btn" data-t="tools">${ic("tools")}<span>Công cụ</span></button>
-        <button class="dock-btn" data-t="help">${ic("help")}<span>Hỗ trợ</span></button>
+    <div class="nav-wrap">
+      <div class="nav-bar">
+        <button class="nav-item on" data-t="home">${ic("home")}<span>Tổng quan</span></button>
+        <button class="nav-item" data-t="care">${ic("care")}<span>Chăm sóc</span></button>
+        <div class="nav-center"><button id="btnCenterOpt">${ic("bolt")}</button></div>
+        <button class="nav-item" data-t="tools">${ic("tools")}<span>Công cụ</span></button>
+        <button class="nav-item" data-t="help">${ic("help")}<span>Hỗ trợ</span></button>
       </div>
     </div>`;
   
-  document.querySelectorAll(".dock-btn").forEach(b => b.onclick = () => go(b.dataset.t));
+  document.querySelectorAll(".nav-item").forEach(b => b.onclick = () => go(b.dataset.t));
   document.getElementById("btnCenterOpt").onclick = () => runOptimizeFlow();
   
   renderHome(); renderCare(); renderTools(); renderHelp(info, dev);
 }
 
 function go(t) {
-  document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".nav-item").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   scrollTo({ top: 0 }); if (t === "home") animateRings();
 }
 
-// ---------- Home ----------
 async function renderHome() {
   const s = computeScore(), f = await deviceFacts(), d = done(), n = TASKS.filter(t => d[t.id]).length;
   const lastOpt = store.get("hpc_last_opt", 0);
@@ -344,9 +352,9 @@ async function renderHome() {
       <div class="row" style="margin-bottom:20px">
         ${ringSvg(s, s + "%", "Điểm tối ưu", true)}
         <div class="sp">
-          <div style="font-size:11px;opacity:.8;font-weight:800;letter-spacing:1px">TÌNH TRẠNG MÁY</div>
+          <div style="font-size:12px;opacity:.7;font-weight:700;letter-spacing:1px">TÌNH TRẠNG</div>
           <div style="font-size:22px;font-weight:800;line-height:1.2;margin:4px 0">${head}</div>
-          <div style="font-size:12px;opacity:.8">Tối ưu: ${optText}</div>
+          <div style="font-size:13px;opacity:.7">Tối ưu: ${optText}</div>
         </div>
       </div>
       <button class="btn btn-big white" id="optBtn">${ic("bolt")} DỌN DẸP NGAY</button>
@@ -359,14 +367,12 @@ async function renderHome() {
       ${tile("net", "#2DE2B0", "Mạng", esc(f.net || "—"))}
       ${tile("store", "#38BDF8", "Data App", `<span style="font-size:14px">${f.storageUsed} MB</span>`)}
       ${tile("scr", "#F472B6", "M.hình", `<span style="font-size:14px;color:var(--txt);font-weight:700">${esc(f.screen)}</span>`)}</div>
-      <div class="note" style="margin-top:14px;background:rgba(251,191,36,.1);padding:10px;border-radius:12px;color:var(--yel);font-size:11.5px">💡 Web không có quyền can thiệp sâu vào hệ thống. Để dọn sạch 100%, vui lòng dùng các tính năng "Mở Cài đặt" bên trong app.</div>
     </div>
   `;
   $("#optBtn").onclick = () => runOptimizeFlow();
   animateRings();
 }
 
-// ---------- Optimize Flow (Radar) ----------
 let optimizing = false;
 async function runOptimizeFlow() {
   if (optimizing) return;
@@ -385,8 +391,8 @@ async function runOptimizeFlow() {
 
   inner.innerHTML = `
     <div class="radar" id="radarScan"></div>
-    <h2 id="optTitle" style="margin-top:20px">Đang quét hệ thống...</h2>
-    <div id="optSub" style="margin-bottom:24px">Tuyệt đối an toàn, không mất dữ liệu</div>
+    <h2 id="optTitle" style="margin-top:24px">Đang quét hệ thống...</h2>
+    <div id="optSub" style="margin-bottom:24px;color:var(--dim);font-size:14px">Tuyệt đối an toàn, không mất dữ liệu</div>
     <div id="optSteps"></div>
     <div id="optActions" style="display:none;margin-top:24px"></div>
   `;
@@ -405,7 +411,7 @@ async function runOptimizeFlow() {
   const doneKeys = [];
   const before = await getStorageInfo();
 
-  renderSteps(doneKeys); await sleep(1000); doneKeys.push("scan");
+  renderSteps(doneKeys); await sleep(1200); doneKeys.push("scan");
 
   let lsCount = 0;
   try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && !PROTECTED_KEYS.has(k)) { localStorage.removeItem(k); lsCount++; } } } catch {}
@@ -436,7 +442,7 @@ async function runOptimizeFlow() {
   inner.innerHTML = `
     <div class="successCircle"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
     <h2 id="optTitle" style="font-size:26px;margin:0 0 8px">Hoàn tất!</h2>
-    <div class="sub" style="margin-bottom:24px">${realFreed ? `Đã giải phóng ${freedMB} MB dữ liệu web` : "Dữ liệu web đã sạch sẽ"}</div>
+    <div class="sub" style="margin-bottom:24px;font-size:14px">${realFreed ? `Đã giải phóng ${freedMB} MB dữ liệu web` : "Dữ liệu web đã sạch sẽ"}</div>
     <div class="grid" style="margin-bottom:12px">
       <div class="mini" style="padding:14px"><div class="ic" style="${tone("#2DE2B0")};margin-bottom:6px">${ic("trash")}</div><span>Đã dọn</span><b>${totalItems} mục</b></div>
       <div class="mini" style="padding:14px"><div class="ic" style="${tone("#38BDF8")};margin-bottom:6px">${ic("net")}</div><span>Mạng</span><b>${ping ? ping + " ms" : "—"}</b></div>
@@ -458,7 +464,6 @@ function closeOverlay() {
   if ($("#s-home")) renderHome();
 }
 
-// ---------- Care ----------
 function renderCare() {
   const d = done(), n = TASKS.filter(t => d[t.id]).length, pct = Math.round(n / TASKS.length * 100);
   $("#s-care").innerHTML = `<div class="card"><div class="row"><h2 class="sp">Việc chăm sóc máy</h2><span class="chip ok">${n}/${TASKS.length}</span></div>
@@ -473,13 +478,11 @@ function renderCare() {
   $("#rs").onclick = () => { store.del("hpc_tasks"); renderCare(); if ($("#s-home")) renderHome(); toast("Đã đặt lại"); };
 }
 
-// ---------- Tools & Permissions & Audio & Password ----------
 function renderTools() {
   const notiStatus = ("Notification" in window) ? Notification.permission : 'unsupported';
   const persistStatus = store.get("hpc_persisted") === "yes" ? "granted" : "prompt";
   
   $("#s-tools").innerHTML = `
-    <!-- CẤP QUYỀN -->
     <div class="card">
       <div class="row" style="margin-bottom:16px"><h2 class="sp">Trung tâm quyền</h2><span class="chip">Bảo mật</span></div>
       
@@ -502,7 +505,6 @@ function renderTools() {
       </div>
     </div>
 
-    <!-- CÔNG CỤ TEST -->
     <div class="card"><div class="row"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải file 5 MB từ Cloudflare.</div></div></div>
       <div class="big" id="sp" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">Mbps</span></div><div class="meter"><i id="spm"></i></div><div class="sub" id="sp2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
     
@@ -530,7 +532,6 @@ function renderTools() {
     </div>
   `;
 
-  // Logic Cấp Quyền
   $("#btnPermNoti").onclick = async () => {
     if (!("Notification" in window)) { toast("Không hỗ trợ thông báo"); return; }
     if (Notification.permission === "granted") { toast("Đã cấp quyền rồi!"); return; }
@@ -552,7 +553,6 @@ function renderTools() {
     toast("📳 Đang rung...");
   };
 
-  // Logic Tools
   const unit = (v, u) => `${v} <span style="font-size:15px;color:var(--dim);font-weight:600">${u}</span>`;
   $("#bs").onclick = async () => {
     const b = $("#bs"); b.disabled = true; $("#sp").innerHTML = unit("…", "Mbps"); $("#sp2").textContent = "Đang đo..."; $("#spm").style.width = "40%";
@@ -575,10 +575,9 @@ function renderTools() {
     b.disabled = false;
   };
 
-  // Canvas Draw
   const canvas = $("#drawPad"), ctx = canvas.getContext("2d");
   let drawing = false;
-  const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.strokeStyle = "#2DE2B0"; };
+  const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.strokeStyle = "#06b6d4"; };
   setTimeout(resize, 50);
   canvas.addEventListener("pointerdown", e => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); });
   canvas.addEventListener("pointermove", e => { if (drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } });
@@ -586,7 +585,6 @@ function renderTools() {
   canvas.addEventListener("pointerout", () => drawing = false);
   $("#clearPad").onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
 
-  // Password Gen
   $("#btnPass").onclick = () => {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
     const arr = new Uint8Array(16);
@@ -598,7 +596,6 @@ function renderTools() {
   };
   $("#passOut").onclick = () => { const p = $("#passOut").textContent; if(p && p.length > 5) copy(p, "Đã copy mật khẩu!"); };
 
-  // Audio Test
   const playTone = (pan) => {
     try {
       const AudioCtx = window.AudioContext || window.webkitAudioContext;
@@ -619,16 +616,15 @@ function renderTools() {
   $("#btnAudioR").onclick = () => playTone(1);
 }
 
-// ---------- Help & Install ----------
 let deferredPrompt = null;
 window.addEventListener("beforeinstallprompt", (e) => { e.preventDefault(); deferredPrompt = e; });
 
 function renderHelp(info, dev) {
-  $("#s-help").innerHTML = `<div class="card hero" style="text-align:center;background:linear-gradient(135deg,#0E9F8A,#2563EB)"><div style="font-size:46px">🆘</div><h2 style="font-size:20px;margin-top:8px">Cần hỗ trợ?</h2><div class="sub" style="color:rgba(255,255,255,.9)">Mở trang hỗ trợ của shop.</div>
+  $("#s-help").innerHTML = `<div class="card hero" style="text-align:center;background:linear-gradient(135deg,#18181b,#27272a)"><div style="font-size:46px">🆘</div><h2 style="font-size:20px;margin-top:8px">Cần hỗ trợ?</h2><div class="sub" style="color:var(--dim)">Mở trang hỗ trợ của shop.</div>
     <div style="height:16px"></div><a class="btn white" style="display:block;text-decoration:none;text-align:center" href="${SUPPORT_URL}" target="_blank" rel="noopener">💬 Mở trang hỗ trợ</a>
-    <div style="height:8px"></div><button class="btn ghost" id="ci" style="background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.3);color:#fff">📋 Copy thông tin thiết bị</button></div>
+    <div style="height:8px"></div><button class="btn ghost" id="ci">📋 Copy thông tin thiết bị</button></div>
     
-    <div class="card" style="border-color:rgba(45,226,176,.3);background:rgba(45,226,176,.05)">
+    <div class="card" style="border-color:rgba(6,182,212,.3);background:rgba(6,182,212,.05)">
       <div class="row" style="margin-bottom:12px"><h2 class="sp">Cài đặt ứng dụng</h2><span class="chip ok">Khuyên dùng</span></div>
       <div class="sub" style="margin-bottom:14px">Cài app ra màn hình chính để mở nhanh như app thật, không cần gõ link.</div>
       <button class="btn" id="btnInstallHelp">📲 Cài App Ngay</button>
@@ -653,7 +649,6 @@ function renderHelp(info, dev) {
   };
 }
 
-// ---------- Boot ----------
 async function boot() {
   const dev = deviceId(), raw = store.get("hpc_key");
   if (!raw) return showActivation(dev, "");
