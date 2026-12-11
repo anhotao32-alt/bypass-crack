@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0B1220">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Huy Phone Care</title>
+<style>
+:root{--bg:#0B1220;--card:#131C2E;--card2:#1A2540;--line:#243253;--txt:#F1F5F9;--dim:#94A3B8;--mut:#64748B;--acc:#22D3A0;--acc2:#0EA57F;--red:#F87171;--yel:#FBBF24;--r:20px}
+@media (prefers-color-scheme:light){:root{--bg:#EEF3F9;--card:#FFFFFF;--card2:#EAF0F7;--line:#D8E1EE;--txt:#0F172A;--dim:#475569;--mut:#94A3B8;--acc:#0EA57F;--acc2:#0B8A6A}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+.wrap{max-width:560px;margin:0 auto;padding:16px 16px 8px}
+h1{font-size:22px;margin:0}h2{font-size:17px;margin:0 0 4px}
+.sub{color:var(--dim);font-size:13px;margin:2px 0 0}
+.top{display:flex;align-items:center;gap:12px;margin:6px 0 16px}
+.logo{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--acc),#38BDF8);display:grid;place-items:center;font-weight:800;color:#06241B;font-size:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px}
+.btn{appearance:none;border:0;border-radius:14px;background:var(--acc);color:#04231A;font-weight:700;font-size:15px;padding:13px 18px;cursor:pointer;width:100%}
+.btn.sm{width:auto;padding:9px 14px;font-size:13px}.btn.ghost{background:var(--card2);color:var(--txt)}.btn.red{background:var(--card2);color:var(--red);border:1px solid var(--red)}
+.btn:disabled{opacity:.5}
+.row{display:flex;align-items:center;gap:12px}.sp{flex:1}
+.ring{width:120px;height:120px;flex:none}
+.big{font-size:34px;font-weight:800}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--card2);border-radius:14px;padding:12px}.mini b{display:block;font-size:18px;margin-top:2px}.mini span{font-size:12px;color:var(--dim)}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:3px 9px;border-radius:99px;background:var(--card2);color:var(--dim)}
+.chip.ok{background:#0F3A2C;color:#4ADE80}@media (prefers-color-scheme:light){.chip.ok{background:#D1FAE5;color:#047857}}.chip.warn{background:#3B2E0B;color:var(--yel)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}.task:first-of-type{border-top:0}
+.task input{width:22px;height:22px;margin-top:2px;accent-color:var(--acc);flex:none}
+.task .t{font-weight:600;font-size:14px}.task .d{font-size:12px;color:var(--dim);margin-top:2px;line-height:1.45}
+.task a{display:inline-block;margin-top:8px;font-size:12px;font-weight:700;color:var(--acc);text-decoration:none;background:var(--card2);padding:6px 11px;border-radius:99px}
+.path{font-size:11px;color:var(--mut);margin-top:4px}
+.tabs{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom));z-index:5}
+.tabs button{flex:1;background:none;border:0;color:var(--mut);font-size:11px;font-weight:600;padding:6px 0;cursor:pointer}
+.tabs button span{display:block;font-size:20px;line-height:1.2}.tabs button.on{color:var(--acc)}
+.scr{display:none}.scr.on{display:block}
+textarea,input[type=text]{width:100%;background:var(--card2);color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;font-size:13px}
+textarea{min-height:96px;resize:vertical;font-family:ui-monospace,Consolas,monospace}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:20px;letter-spacing:1px;text-align:center;background:var(--card2);padding:14px;border-radius:14px;font-weight:700}
+.msg{font-size:13px;margin-top:10px;min-height:18px}.err{color:var(--red)}.good{color:var(--acc)}
+.note{font-size:12px;color:var(--mut);line-height:1.5;margin-top:10px}
+#toast{position:fixed;left:50%;bottom:calc(90px + env(safe-area-inset-bottom));transform:translateX(-50%);background:var(--card2);border:1px solid var(--line);padding:10px 16px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90%}
+#toast.show{opacity:1}
+.lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script type="module">
+/*! noble-ed25519 - MIT License (c) 2019 Paul Miller (paulmillr.com) */
+const P = 2n ** 255n - 19n; // ed25519 is twisted edwards curve
+const N = 2n ** 252n + 27742317777372353535851937790883648493n; // curve's (group) order
+const Gx = 0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an; // base point x
+const Gy = 0x6666666666666666666666666666666666666666666666666666666666666658n; // base point y
+const CURVE = {
+    a: -1n, // where a=-1, d = -(121665/121666) == -(121665 * inv(121666)) mod P
+    d: 37095705934669439343138083508754565189542113879843219016388785533085940283555n,
+    p: P, n: N, h: 8, Gx, Gy // field prime, curve (group) order, cofactor
+};
+const err = (m = '') => { throw new Error(m); }; // error helper, messes-up stack trace
+const str = (s) => typeof s === 'string'; // is string
+const isu8 = (a) => (a instanceof Uint8Array ||
+    (a != null && typeof a === 'object' && a.constructor.name === 'Uint8Array'));
+const au8 = (a, l) => // is Uint8Array (of specific length)
+ !isu8(a) || (typeof l === 'number' && l > 0 && a.length !== l) ?
+    err('Uint8Array of valid length expected') : a;
+const u8n = (data) => new Uint8Array(data); // creates Uint8Array
+const toU8 = (a, len) => au8(str(a) ? h2b(a) : u8n(au8(a)), len); // norm(hex/u8a) to u8a
+const mod = (a, b = P) => { let r = a % b; return r >= 0n ? r : b + r; }; // mod division
+const isPoint = (p) => (p instanceof Point ? p : err('Point expected')); // is xyzt point
+class Point {
+    constructor(ex, ey, ez, et) {
+        this.ex = ex;
+        this.ey = ey;
+        this.ez = ez;
+        this.et = et;
+    }
+    static fromAffine(p) { return new Point(p.x, p.y, 1n, mod(p.x * p.y)); }
+    static fromHex(hex, zip215 = false) {
+        const { d } = CURVE;
+        hex = toU8(hex, 32);
+        const normed = hex.slice(); // copy the array to not mess it up
+        const lastByte = hex[31];
+        normed[31] = lastByte & ~0x80; // adjust first LE byte = last BE byte
+        const y = b2n_LE(normed); // decode as little-endian, convert to num
+        if (zip215 && !(0n <= y && y < 2n ** 256n))
+            err('bad y coord 1'); // zip215=true  [1..2^256-1]
+        if (!zip215 && !(0n <= y && y < P))
+            err('bad y coord 2'); // zip215=false [1..P-1]
+        const y2 = mod(y * y); // y²
+        const u = mod(y2 - 1n); // u=y²-1
+        const v = mod(d * y2 + 1n); // v=dy²+1
+        let { isValid, value: x } = uvRatio(u, v); // (uv³)(uv⁷)^(p-5)/8; square root
+        if (!isValid)
+            err('bad y coordinate 3'); // not square root: bad point
+        const isXOdd = (x & 1n) === 1n; // adjust sign of x coordinate
+        const isLastByteOdd = (lastByte & 0x80) !== 0; // x_0, last bit
+        if (!zip215 && x === 0n && isLastByteOdd)
+            err('bad y coord 3'); // x=0 and x_0 = 1
+        if (isLastByteOdd !== isXOdd)
+            x = mod(-x);
+        return new Point(x, y, 1n, mod(x * y)); // Z=1, T=xy
+    }
+    get x() { return this.toAffine().x; } // .x, .y will call expensive toAffine.
+    get y() { return this.toAffine().y; } // Should be used with care.
+    equals(other) {
+        const { ex: X1, ey: Y1, ez: Z1 } = this;
+        const { ex: X2, ey: Y2, ez: Z2 } = isPoint(other); // isPoint() checks class equality
+        const X1Z2 = mod(X1 * Z2), X2Z1 = mod(X2 * Z1);
+        const Y1Z2 = mod(Y1 * Z2), Y2Z1 = mod(Y2 * Z1);
+        return X1Z2 === X2Z1 && Y1Z2 === Y2Z1;
+    }
+    is0() { return this.equals(I); }
+    negate() {
+        return new Point(mod(-this.ex), this.ey, this.ez, mod(-this.et));
+    }
+    double() {
+        const { ex: X1, ey: Y1, ez: Z1 } = this; // Cost: 4M + 4S + 1*a + 6add + 1*2
+        const { a } = CURVE; // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#doubling-dbl-2008-hwcd
+        const A = mod(X1 * X1);
+        const B = mod(Y1 * Y1);
+        const C = mod(2n * mod(Z1 * Z1));
+        const D = mod(a * A);
+        const x1y1 = X1 + Y1;
+        const E = mod(mod(x1y1 * x1y1) - A - B);
+        const G = D + B;
+        const F = G - C;
+        const H = D - B;
+        const X3 = mod(E * F);
+        const Y3 = mod(G * H);
+        const T3 = mod(E * H);
+        const Z3 = mod(F * G);
+        return new Point(X3, Y3, Z3, T3);
+    }
+    add(other) {
+        const { ex: X1, ey: Y1, ez: Z1, et: T1 } = this; // Cost: 8M + 1*k + 8add + 1*2.
+        const { ex: X2, ey: Y2, ez: Z2, et: T2 } = isPoint(other); // doesn't check if other on-curve
+        const { a, d } = CURVE; // http://hyperelliptic.org/EFD/g1p/auto-twisted-extended-1.html#addition-add-2008-hwcd-3
+        const A = mod(X1 * X2);
+        const B = mod(Y1 * Y2);
+        const C = mod(T1 * d * T2);
+        const D = mod(Z1 * Z2);
+        const E = mod((X1 + Y1) * (X2 + Y2) - A - B);
+        const F = mod(D - C);
+        const G = mod(D + C);
+        const H = mod(B - a * A);
+        const X3 = mod(E * F);
+        const Y3 = mod(G * H);
+        const T3 = mod(E * H);
+        const Z3 = mod(F * G);
+        return new Point(X3, Y3, Z3, T3);
+    }
+    mul(n, safe = true) {
+        if (n === 0n)
+            return safe === true ? err('cannot multiply by 0') : I;
+        if (!(typeof n === 'bigint' && 0n < n && n < N))
+            err('invalid scalar, must be < L');
+        if (!safe && this.is0() || n === 1n)
+            return this; // safe=true bans 0. safe=false allows 0.
+        if (this.equals(G))
+            return wNAF(n).p; // use wNAF precomputes for base points
+        let p = I, f = G; // init result point & fake point
+        for (let d = this; n > 0n; d = d.double(), n >>= 1n) { // double-and-add ladder
+            if (n & 1n)
+                p = p.add(d); // if bit is present, add to point
+            else if (safe)
+                f = f.add(d); // if not, add to fake for timing safety
+        }
+        return p;
+    }
+    multiply(scalar) { return this.mul(scalar); } // Aliases for compatibilty
+    clearCofactor() { return this.mul(BigInt(CURVE.h), false); } // multiply by cofactor
+    isSmallOrder() { return this.clearCofactor().is0(); } // check if P is small order
+    isTorsionFree() {
+        let p = this.mul(N / 2n, false).double(); // ensures the point is not "bad".
+        if (N % 2n)
+            p = p.add(this); // P^(N+1)             // P*N == (P*(N/2))*2+P
+        return p.is0();
+    }
+    toAffine() {
+        const { ex: x, ey: y, ez: z } = this; // (x, y, z, t) ∋ (x=x/z, y=y/z, t=xy)
+        if (this.equals(I))
+            return { x: 0n, y: 1n }; // fast-path for zero point
+        const iz = invert(z); // z^-1: invert z
+        if (mod(z * iz) !== 1n)
+            err('invalid inverse'); // (z * z^-1) must be 1, otherwise bad math
+        return { x: mod(x * iz), y: mod(y * iz) }; // x = x*z^-1; y = y*z^-1
+    }
+    toRawBytes() {
+        const { x, y } = this.toAffine(); // convert to affine 2d point
+        const b = n2b_32LE(y); // encode number to 32 bytes
+        b[31] |= x & 1n ? 0x80 : 0; // store sign in first LE byte
+        return b;
+    }
+    toHex() { return b2h(this.toRawBytes()); } // encode to hex string
+}
+Point.BASE = new Point(Gx, Gy, 1n, mod(Gx * Gy)); // Generator / Base point
+Point.ZERO = new Point(0n, 1n, 1n, 0n); // Identity / Zero point
+const { BASE: G, ZERO: I } = Point; // Generator, identity points
+const padh = (num, pad) => num.toString(16).padStart(pad, '0');
+const b2h = (b) => Array.from(b).map(e => padh(e, 2)).join(''); // bytes to hex
+const h2b = (hex) => {
+    const l = hex.length; // error if not string,
+    if (!str(hex) || l % 2)
+        err('hex invalid 1'); // or has odd length like 3, 5.
+    const arr = u8n(l / 2); // create result array
+    for (let i = 0; i < arr.length; i++) {
+        const j = i * 2;
+        const h = hex.slice(j, j + 2); // hexByte. slice is faster than substr
+        const b = Number.parseInt(h, 16); // byte, created from string part
+        if (Number.isNaN(b) || b < 0)
+            err('hex invalid 2'); // byte must be valid 0 <= byte < 256
+        arr[i] = b;
+    }
+    return arr;
+};
+const n2b_32LE = (num) => h2b(padh(num, 32 * 2)).reverse(); // number to bytes LE
+const b2n_LE = (b) => BigInt('0x' + b2h(u8n(au8(b)).reverse())); // bytes LE to num
+const concatB = (...arrs) => {
+    const r = u8n(arrs.reduce((sum, a) => sum + au8(a).length, 0)); // create u8a of summed length
+    let pad = 0; // walk through each array,
+    arrs.forEach(a => { r.set(a, pad); pad += a.length; }); // ensure they have proper type
+    return r;
+};
+const invert = (num, md = P) => {
+    if (num === 0n || md <= 0n)
+        err('no inverse n=' + num + ' mod=' + md); // no neg exponent for now
+    let a = mod(num, md), b = md, x = 0n, y = 1n, u = 1n, v = 0n;
+    while (a !== 0n) { // uses euclidean gcd algorithm
+        const q = b / a, r = b % a; // not constant-time
+        const m = x - u * q, n = y - v * q;
+        b = a, a = r, x = u, y = v, u = m, v = n;
+    }
+    return b === 1n ? mod(x, md) : err('no inverse'); // b is gcd at this point
+};
+const pow2 = (x, power) => {
+    let r = x;
+    while (power-- > 0n) {
+        r *= r;
+        r %= P;
+    }
+    return r;
+};
+const pow_2_252_3 = (x) => {
+    const x2 = (x * x) % P; // x^2,       bits 1
+    const b2 = (x2 * x) % P; // x^3,       bits 11
+    const b4 = (pow2(b2, 2n) * b2) % P; // x^(2^4-1), bits 1111
+    const b5 = (pow2(b4, 1n) * x) % P; // x^(2^5-1), bits 11111
+    const b10 = (pow2(b5, 5n) * b5) % P; // x^(2^10)
+    const b20 = (pow2(b10, 10n) * b10) % P; // x^(2^20)
+    const b40 = (pow2(b20, 20n) * b20) % P; // x^(2^40)
+    const b80 = (pow2(b40, 40n) * b40) % P; // x^(2^80)
+    const b160 = (pow2(b80, 80n) * b80) % P; // x^(2^160)
+    const b240 = (pow2(b160, 80n) * b80) % P; // x^(2^240)
+    const b250 = (pow2(b240, 10n) * b10) % P; // x^(2^250)
+    const pow_p_5_8 = (pow2(b250, 2n) * x) % P; // < To pow to (p+3)/8, multiply it by x.
+    return { pow_p_5_8, b2 };
+};
+const RM1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752n; // √-1
+const uvRatio = (u, v) => {
+    const v3 = mod(v * v * v); // v³
+    const v7 = mod(v3 * v3 * v); // v⁷
+    const pow = pow_2_252_3(u * v7).pow_p_5_8; // (uv⁷)^(p-5)/8
+    let x = mod(u * v3 * pow); // (uv³)(uv⁷)^(p-5)/8
+    const vx2 = mod(v * x * x); // vx²
+    const root1 = x; // First root candidate
+    const root2 = mod(x * RM1); // Second root candidate; RM1 is √-1
+    const useRoot1 = vx2 === u; // If vx² = u (mod p), x is a square root
+    const useRoot2 = vx2 === mod(-u); // If vx² = -u, set x <-- x * 2^((p-1)/4)
+    const noRoot = vx2 === mod(-u * RM1); // There is no valid root, vx² = -u√-1
+    if (useRoot1)
+        x = root1;
+    if (useRoot2 || noRoot)
+        x = root2; // We return root2 anyway, for const-time
+    if ((mod(x) & 1n) === 1n)
+        x = mod(-x); // edIsNegative
+    return { isValid: useRoot1 || useRoot2, value: x };
+};
+const modL_LE = (hash) => mod(b2n_LE(hash), N); // modulo L; but little-endian
+let _shaS;
+const sha512a = (...m) => etc.sha512Async(...m); // Async SHA512
+const sha512s = (...m) => // Sync SHA512, not set by default
+ typeof _shaS === 'function' ? _shaS(...m) : err('etc.sha512Sync not set');
+const hash2extK = (hashed) => {
+    const head = hashed.slice(0, 32); // slice creates a copy, unlike subarray
+    head[0] &= 248; // Clamp bits: 0b1111_1000,
+    head[31] &= 127; // 0b0111_1111,
+    head[31] |= 64; // 0b0100_0000
+    const prefix = hashed.slice(32, 64); // private key "prefix"
+    const scalar = modL_LE(head); // modular division over curve order
+    const point = G.mul(scalar); // public key point
+    const pointBytes = point.toRawBytes(); // point serialized to Uint8Array
+    return { head, prefix, scalar, point, pointBytes };
+};
+// RFC8032 5.1.5; getPublicKey async, sync. Hash priv key and extract point.
+const getExtendedPublicKeyAsync = (priv) => sha512a(toU8(priv, 32)).then(hash2extK);
+const getExtendedPublicKey = (priv) => hash2extK(sha512s(toU8(priv, 32)));
+const getPublicKeyAsync = (priv) => getExtendedPublicKeyAsync(priv).then(p => p.pointBytes);
+const getPublicKey = (priv) => getExtendedPublicKey(priv).pointBytes;
+function hashFinish(asynchronous, res) {
+    if (asynchronous)
+        return sha512a(res.hashable).then(res.finish);
+    return res.finish(sha512s(res.hashable));
+}
+const _sign = (e, rBytes, msg) => {
+    const { pointBytes: P, scalar: s } = e;
+    const r = modL_LE(rBytes); // r was created outside, reduce it modulo L
+    const R = G.mul(r).toRawBytes(); // R = [r]B
+    const hashable = concatB(R, P, msg); // dom2(F, C) || R || A || PH(M)
+    const finish = (hashed) => {
+        const S = mod(r + modL_LE(hashed) * s, N); // S = (r + k * s) mod L; 0 <= s < l
+        return au8(concatB(R, n2b_32LE(S)), 64); // 64-byte sig: 32b R.x + 32b LE(S)
+    };
+    return { hashable, finish };
+};
+const signAsync = async (msg, privKey) => {
+    const m = toU8(msg); // RFC8032 5.1.6: sign msg with key async
+    const e = await getExtendedPublicKeyAsync(privKey); // pub,prfx
+    const rBytes = await sha512a(e.prefix, m); // r = SHA512(dom2(F, C) || prefix || PH(M))
+    return hashFinish(true, _sign(e, rBytes, m)); // gen R, k, S, then 64-byte signature
+};
+const sign = (msg, privKey) => {
+    const m = toU8(msg); // RFC8032 5.1.6: sign msg with key sync
+    const e = getExtendedPublicKey(privKey); // pub,prfx
+    const rBytes = sha512s(e.prefix, m); // r = SHA512(dom2(F, C) || prefix || PH(M))
+    return hashFinish(false, _sign(e, rBytes, m)); // gen R, k, S, then 64-byte signature
+};
+const dvo = { zip215: true };
+const _verify = (sig, msg, pub, opts = dvo) => {
+    msg = toU8(msg); // Message hex str/Bytes
+    sig = toU8(sig, 64); // Signature hex str/Bytes, must be 64 bytes
+    const { zip215 } = opts; // switch between zip215 and rfc8032 verif
+    let A, R, s, SB, hashable = new Uint8Array();
+    try {
+        A = Point.fromHex(pub, zip215); // public key A decoded
+        R = Point.fromHex(sig.slice(0, 32), zip215); // 0 <= R < 2^256: ZIP215 R can be >= P
+        s = b2n_LE(sig.slice(32, 64)); // Decode second half as an integer S
+        SB = G.mul(s, false); // in the range 0 <= s < L
+        hashable = concatB(R.toRawBytes(), A.toRawBytes(), msg); // dom2(F, C) || R || A || PH(M)
+    }
+    catch (error) { }
+    const finish = (hashed) => {
+        if (SB == null)
+            return false; // false if try-catch catched an error
+        if (!zip215 && A.isSmallOrder())
+            return false; // false for SBS: Strongly Binding Signature
+        const k = modL_LE(hashed); // decode in little-endian, modulo L
+        const RkA = R.add(A.mul(k, false)); // [8]R + [8][k]A'
+        return RkA.add(SB.negate()).clearCofactor().is0(); // [8][S]B = [8]R + [8][k]A'
+    };
+    return { hashable, finish };
+};
+// RFC8032 5.1.7: verification async, sync
+const verifyAsync = async (s, m, p, opts = dvo) => hashFinish(true, _verify(s, m, p, opts));
+const verify = (s, m, p, opts = dvo) => hashFinish(false, _verify(s, m, p, opts));
+const cr = () => // We support: 1) browsers 2) node.js 19+
+ typeof globalThis === 'object' && 'crypto' in globalThis ? globalThis.crypto : undefined;
+const etc = {
+    bytesToHex: b2h, hexToBytes: h2b, concatBytes: concatB,
+    mod, invert,
+    randomBytes: (len = 32) => {
+        const crypto = cr(); // Can be shimmed in node.js <= 18 to prevent error:
+        // import { webcrypto } from 'node:crypto';
+        // if (!globalThis.crypto) globalThis.crypto = webcrypto;
+        if (!crypto || !crypto.getRandomValues)
+            err('crypto.getRandomValues must be defined');
+        return crypto.getRandomValues(u8n(len));
+    },
+    sha512Async: async (...messages) => {
+        const crypto = cr();
+        if (!crypto || !crypto.subtle)
+            err('crypto.subtle or etc.sha512Async must be defined');
+        const m = concatB(...messages);
+        return u8n(await crypto.subtle.digest('SHA-512', m.buffer));
+    },
+    sha512Sync: undefined, // Actual logic below
+};
+Object.defineProperties(etc, { sha512Sync: {
+        configurable: false, get() { return _shaS; }, set(f) { if (!_shaS)
+            _shaS = f; },
+    } });
+const utils = {
+    getExtendedPublicKeyAsync, getExtendedPublicKey,
+    randomPrivateKey: () => etc.randomBytes(32),
+    precompute(w = 8, p = G) { p.multiply(3n); w; return p; }, // no-op
+};
+const W = 8; // Precomputes-related code. W = window size
+const precompute = () => {
+    const points = []; // 10x sign(), 2x verify(). To achieve this,
+    const windows = 256 / W + 1; // app needs to spend 40ms+ to calculate
+    let p = G, b = p; // a lot of points related to base point G.
+    for (let w = 0; w < windows; w++) { // Points are stored in array and used
+        b = p; // any time Gx multiplication is done.
+        points.push(b); // They consume 16-32 MiB of RAM.
+        for (let i = 1; i < 2 ** (W - 1); i++) {
+            b = b.add(p);
+            points.push(b);
+        }
+        p = b.double(); // Precomputes don't speed-up getSharedKey,
+    } // which multiplies user point by scalar,
+    return points; // when precomputes are using base point
+};
+let Gpows = undefined; // precomputes for base point G
+const wNAF = (n) => {
+    // Compared to other point mult methods,
+    const comp = Gpows || (Gpows = precompute()); // stores 2x less points using subtraction
+    const neg = (cnd, p) => { let n = p.negate(); return cnd ? n : p; }; // negate
+    let p = I, f = G; // f must be G, or could become I in the end
+    const windows = 1 + 256 / W; // W=8 17 windows
+    const wsize = 2 ** (W - 1); // W=8 128 window size
+    const mask = BigInt(2 ** W - 1); // W=8 will create mask 0b11111111
+    const maxNum = 2 ** W; // W=8 256
+    const shiftBy = BigInt(W); // W=8 8
+    for (let w = 0; w < windows; w++) {
+        const off = w * wsize;
+        let wbits = Number(n & mask); // extract W bits.
+        n >>= shiftBy; // shift number by W bits.
+        if (wbits > wsize) {
+            wbits -= maxNum;
+            n += 1n;
+        } // split if bits > max: +224 => 256-32
+        const off1 = off, off2 = off + Math.abs(wbits) - 1; // offsets, evaluate both
+        const cnd1 = w % 2 !== 0, cnd2 = wbits < 0; // conditions, evaluate both
+        if (wbits === 0) {
+            f = f.add(neg(cnd1, comp[off1])); // bits are 0: add garbage to fake point
+        }
+        else { //          ^ can't add off2, off2 = I
+            p = p.add(neg(cnd2, comp[off2])); // bits are 1: add to result point
+        }
+    }
+    return { p, f }; // return both real and fake points for JIT
+}; // !! you can disable precomputes by commenting-out call of the wNAF() inside Point#mul()
+export { getPublicKey, getPublicKeyAsync, sign, verify, // Remove the export to easily use in REPL
+signAsync, verifyAsync, CURVE, etc, utils, Point as ExtendedPoint }; // envs like browser console
+
+
+// ======================================================================
+// HUY PHONE CARE — bản quyền ký số (Ed25519), cùng khóa công khai với app PC
+// ======================================================================
+const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
+const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
+const REVOKE_URL = "";            // link Raw tới revoked.json trên GitHub (để trống = không kiểm tra thu hồi)
+const PRODUCT = "MOBILE";         // chỉ nhận key được tạo với gói MOBILE
+const APP_VERSION = "1.0.0";
+
+const $ = (s, r = document) => r.querySelector(s);
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const b64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), c => c.charCodeAt(0));
+const enc = s => new TextEncoder().encode(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function deviceId() {
+  let id = store.get("hpc_dev");
+  if (!/^[0-9A-F]{16}$/.test(id || "")) {
+    const a = crypto.getRandomValues(new Uint8Array(8));
+    id = [...a].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+    store.set("hpc_dev", id);
+  }
+  return id;
+}
+const fmtId = id => id.match(/.{4}/g).join("-");
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.j); toast.j = setTimeout(() => t.classList.remove("show"), 2600); }
+async function copy(txt, ok = "Đã copy") { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch {} a.remove(); } toast(ok); }
+
+// ---------------- bản quyền ----------------
+async function verifyKey(raw, dev) {
+  const key = String(raw || "").replace(/\s+/g, "");
+  const p = key.split(".");
+  if (p.length !== 3 || p[0] !== "HUY1") return [null, "Key sai định dạng. Hãy copy đủ cả chuỗi key."];
+  let payload, sig, info;
+  try { payload = b64(p[1]); sig = b64(p[2]); info = JSON.parse(new TextDecoder().decode(payload)); } catch { return [null, "Key sai định dạng. Hãy copy đủ cả chuỗi key."]; }
+  const msg = new Uint8Array([...enc("HUY1."), ...payload]);
+  let ok = false;
+  try { ok = await verifyAsync(sig, msg, b64(PUBLIC_KEY_B64)); } catch { ok = false; }
+  if (!ok) return [null, "Key không hợp lệ (sai chữ ký)."];
+  if (String(info.plan || "").toUpperCase() !== PRODUCT) return [null, "Đây không phải key của bản điện thoại. Hãy xin shop key gói MOBILE."];
+  if (String(info.hwid || "").toUpperCase() !== dev) return [null, "Key này đã gắn với một thiết bị khác nên không dùng được trên máy này."];
+  const now = Math.floor(Date.now() / 1000);
+  if (info.exp && info.exp < now) return [null, "Key đã hết hạn. Liên hệ shop để gia hạn."];
+  const last = store.get("hpc_last", 0);
+  if (info.exp && now < last - 86400) return [null, "Phát hiện đồng hồ máy bị chỉnh lùi. Hãy đặt lại đúng giờ."];
+  store.set("hpc_last", Math.max(last, now));
+  return [info, null];
+}
+async function isRevoked(id) {
+  const mark = new Set(store.get("hpc_rv", []));
+  if (REVOKE_URL) {
+    try {
+      const r = await fetch(REVOKE_URL, { cache: "no-store" });
+      const list = await r.json();
+      if (Array.isArray(list)) {
+        list.forEach(x => mark.add(x));
+        store.set("hpc_rv", [...mark].filter(x => list.includes(x)));     // gỡ khỏi danh sách thu hồi thì mở lại
+        return list.includes(id);
+      }
+    } catch { /* offline: dùng ghi nhớ lần trước */ }
+  }
+  return mark.has(id);
+}
+const expText = i => !i.exp ? "Vĩnh viễn" : (() => { const d = Math.floor((i.exp * 1000 - Date.now()) / 864e5); return d >= 0 ? `Còn ${d} ngày (${new Date(i.exp * 1000).toLocaleDateString("vi-VN")})` : "Đã hết hạn"; })();
+
+// ---------------- màn hình kích hoạt ----------------
+function showActivation(dev, reason) {
+  $("#app").innerHTML = `<div class="wrap lock">
+    <div class="top"><div class="logo">H</div><div><h1>Huy Phone Care</h1><div class="sub">Kích hoạt bản quyền</div></div></div>
+    ${reason ? `<div class="card" style="border-color:var(--yel)"><b>⚠️ ${esc(reason)}</b></div>` : ""}
+    <div class="card"><h2>Bước 1 — Gửi mã thiết bị cho shop</h2>
+      <div class="code" id="devc">${fmtId(dev)}</div>
+      <div style="height:10px"></div><button class="btn ghost" id="cpd">📋 Copy mã thiết bị</button></div>
+    <div class="card"><h2>Bước 2 — Dán key shop gửi lại</h2>
+      <textarea id="key" placeholder="HUY1...."></textarea>
+      <div style="height:10px"></div><button class="btn" id="go">🔓 Kích hoạt</button>
+      <div class="msg" id="am"></div></div>
+    <div class="note">Mỗi key chỉ dùng được trên 1 thiết bị. Mua key tại ${esc("SHOP HUY VIP")}. <a style="color:var(--acc)" href="${SUPPORT_URL}" target="_blank" rel="noopener">Liên hệ hỗ trợ</a></div></div>`;
+  $("#cpd").onclick = () => copy(dev, "Đã copy mã thiết bị");
+  $("#go").onclick = async () => {
+    const m = $("#am"), raw = $("#key").value;
+    if (!raw.trim()) { m.className = "msg err"; m.textContent = "Hãy dán key vào ô trên."; return; }
+    $("#go").disabled = true; m.className = "msg"; m.textContent = "Đang kiểm tra...";
+    const [info, err] = await verifyKey(raw, dev);
+    if (info && await isRevoked(info.id)) { m.className = "msg err"; m.textContent = "Key này đã bị thu hồi."; $("#go").disabled = false; return; }
+    if (!info) { m.className = "msg err"; m.textContent = "⛔ " + err; $("#go").disabled = false; return; }
+    store.set("hpc_key", raw.replace(/\s+/g, ""));
+    m.className = "msg good"; m.textContent = `✅ Kích hoạt thành công cho ${info.name || ""}!`;
+    setTimeout(() => boot(), 700);
+  };
+}
+
+// ---------------- dữ liệu máy (chỉ những gì trình duyệt cho phép đọc) ----------------
+const isAndroid = /Android/i.test(navigator.userAgent), isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function deviceFacts() {
+  const f = {};
+  f.cores = navigator.hardwareConcurrency || null;
+  f.ram = navigator.deviceMemory ? `≥ ${navigator.deviceMemory} GB` : null;
+  f.screen = `${screen.width}×${screen.height} @${(window.devicePixelRatio || 1).toFixed(1)}x`;
+  const c = navigator.connection; if (c) f.net = `${c.effectiveType || "?"}${c.downlink ? " • ~" + c.downlink + " Mbps" : ""}`;
+  try { if (navigator.getBattery) { const b = await navigator.getBattery(); f.bat = Math.round(b.level * 100); f.chg = b.charging; } } catch {}
+  const m = navigator.userAgent.match(/Android ([\d.]+)/); f.os = m ? "Android " + m[1] : isIOS ? "iOS" : (navigator.platform || "?");
+  return f;
+}
+
+// ---------------- việc chăm sóc máy (có nút mở thẳng trang Cài đặt trên Android) ----------------
+const intent = a => `intent:#Intent;action=${a};end`;
+const TASKS = [
+  { id: "storage", t: "Giải phóng bộ nhớ trong", d: "Máy đầy bộ nhớ sẽ chậm và giật. Nên để trống ít nhất 15–20%. Xóa video/ảnh trùng, file tải về cũ.", path: "Cài đặt → Lưu trữ", a: "android.settings.INTERNAL_STORAGE_SETTINGS", w: 18 },
+  { id: "cache", t: "Xóa cache của app nặng", d: "Mở danh sách app, chọn app dùng nhiều (Facebook, TikTok, Chrome, Zalo...) → Bộ nhớ → Xóa bộ nhớ đệm (KHÔNG chọn Xóa dữ liệu).", path: "Cài đặt → Ứng dụng → (chọn app) → Bộ nhớ", a: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 14 },
+  { id: "unused", t: "Gỡ app ít dùng", d: "App cài nhưng không dùng vẫn ăn bộ nhớ, đôi khi chạy ngầm. Gỡ những app bạn quên lâu rồi.", path: "Cài đặt → Ứng dụng", a: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 12 },
+  { id: "battery", t: "Hạn chế app chạy ngầm ăn pin", d: "Đặt app ít quan trọng ở chế độ 'Tối ưu hóa/Hạn chế' để chúng không tự thức dậy liên tục.", path: "Cài đặt → Pin → Giới hạn sử dụng nền", a: "android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS", w: 12 },
+  { id: "sync", t: "Tắt đồng bộ không cần thiết", d: "Tắt đồng bộ tự động của tài khoản/app bạn ít dùng để đỡ tốn pin và mạng.", path: "Cài đặt → Tài khoản → Đồng bộ", a: "android.settings.SYNC_SETTINGS", w: 8 },
+  { id: "anim", t: "Giảm hiệu ứng chuyển cảnh", d: "Bật Tùy chọn nhà phát triển → đặt 3 mục 'Tỷ lệ hoạt ảnh' về 0.5x. Máy cảm giác nhanh hơn rõ rệt. (Muốn bật Tùy chọn nhà phát triển: Giới thiệu điện thoại → bấm 7 lần vào Số bản dựng.)", path: "Cài đặt → Tùy chọn nhà phát triển", a: "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", w: 12 },
+  { id: "update", t: "Cập nhật hệ thống & app", d: "Bản cập nhật thường vá lỗi chậm máy và lỗ hổng bảo mật. Cập nhật qua Wi-Fi.", path: "Cài đặt → Cập nhật phần mềm", a: "android.settings.SETTINGS", w: 12 },
+  { id: "reboot", t: "Khởi động lại máy (1 tuần/lần)", d: "Khởi động lại giải phóng RAM và dọn các tiến trình bị kẹt. Rất đơn giản nhưng hiệu quả.", path: "", a: "", w: 12 },
+];
+const done = () => store.get("hpc_tasks", {});
+const score = () => { const d = done(); return Math.min(100, TASKS.reduce((s, t) => s + (d[t.id] ? t.w : 0), 0)); };
+
+function ringSvg(v) {
+  const r = 50, c = 2 * Math.PI * r, col = v >= 80 ? "#22D3A0" : v >= 50 ? "#FBBF24" : "#F87171";
+  return `<svg class="ring" viewBox="0 0 120 120"><circle cx="60" cy="60" r="${r}" fill="none" stroke="var(--card2)" stroke-width="12"/>
+  ${v > 0 ? `<circle cx="60" cy="60" r="${r}" fill="none" stroke="${col}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${c * v / 100} ${c}" transform="rotate(-90 60 60)"/>` : ""}
+  <text x="60" y="64" text-anchor="middle" font-size="30" font-weight="800" fill="var(--txt)">${v}</text><text x="60" y="84" text-anchor="middle" font-size="11" fill="var(--dim)">/ 100</text></svg>`;
+}
+
+// ---------------- app chính ----------------
+function shell(info, dev) {
+  $("#app").innerHTML = `<div class="wrap">
+    <div class="top"><div class="logo">H</div><div class="sp"><h1>Huy Phone Care</h1><div class="sub">Xin chào, ${esc(info.name || "bạn")}</div></div><span class="chip ok">MOBILE</span></div>
+    <section class="scr on" id="s-home"></section><section class="scr" id="s-care"></section><section class="scr" id="s-tools"></section><section class="scr" id="s-help"></section></div>
+    <nav class="tabs"><button data-t="home" class="on"><span>🏠</span>Tổng quan</button><button data-t="care"><span>🧹</span>Chăm sóc</button><button data-t="tools"><span>🛠️</span>Công cụ</button><button data-t="help"><span>💬</span>Hỗ trợ</button></nav>`;
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
+  renderHome(); renderCare(); renderTools(); renderHelp(info, dev);
+}
+function go(t) {
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
+  scrollTo(0, 0);
+}
+async function renderHome() {
+  const s = score(), f = await deviceFacts();
+  const sc = s >= 80 ? "Máy đang được chăm sóc tốt" : s >= 50 ? "Làm thêm vài việc để máy mượt hơn" : "Máy cần được chăm sóc";
+  $("#s-home").innerHTML = `<div class="card"><div class="row">${ringSvg(s)}<div class="sp"><h2>Điểm chăm sóc máy</h2><div class="sub">${sc}</div>
+    <div style="height:12px"></div><button class="btn sm" id="gc">Bắt đầu chăm sóc →</button></div></div>
+    <div class="note">Điểm tính theo các việc chăm sóc bạn đã làm ở tab Chăm sóc. App web không đọc được bộ nhớ/hệ thống của điện thoại nên không tự "quét rác" — mỗi việc đều có nút mở thẳng trang Cài đặt tương ứng.</div></div>
+    <div class="card"><h2>Thông tin máy</h2><div class="grid" style="margin-top:10px">
+      <div class="mini"><span>Hệ điều hành</span><b>${esc(f.os)}</b></div>
+      <div class="mini"><span>Pin</span><b>${f.bat != null ? f.bat + "%" + (f.chg ? " ⚡" : "") : "—"}</b></div>
+      <div class="mini"><span>RAM (ước tính)</span><b>${esc(f.ram || "—")}</b></div>
+      <div class="mini"><span>CPU</span><b>${f.cores ? f.cores + " nhân" : "—"}</b></div>
+      <div class="mini"><span>Màn hình</span><b style="font-size:14px">${esc(f.screen)}</b></div>
+      <div class="mini"><span>Mạng</span><b style="font-size:14px">${esc(f.net || "—")}</b></div></div></div>`;
+  $("#gc").onclick = () => go("care");
+}
+function renderCare() {
+  const d = done();
+  $("#s-care").innerHTML = `<div class="card"><h2>Việc chăm sóc máy</h2><div class="sub">Tick khi làm xong. Nút xanh mở thẳng trang Cài đặt (chỉ có trên Android).</div>
+    <div style="margin-top:8px">${TASKS.map(t => `<div class="task"><input type="checkbox" data-id="${t.id}" ${d[t.id] ? "checked" : ""}>
+      <div><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>${t.path ? `<div class="path">📍 ${esc(t.path)}</div>` : ""}
+      ${t.a && isAndroid ? `<a href="${intent(t.a)}">Mở cài đặt →</a>` : ""}</div></div>`).join("")}</div>
+    <div style="height:8px"></div><button class="btn ghost" id="rs">Làm lại từ đầu</button></div>`;
+  document.querySelectorAll("#s-care input").forEach(i => i.onchange = () => { const x = done(); x[i.dataset.id] = i.checked; store.set("hpc_tasks", x); renderHome(); });
+  $("#rs").onclick = () => { store.del("hpc_tasks"); renderCare(); renderHome(); toast("Đã đặt lại"); };
+}
+function renderTools() {
+  $("#s-tools").innerHTML = `<div class="card"><h2>📶 Đo tốc độ mạng</h2><div class="sub">Tải thử một file nhỏ để ước tính tốc độ. Tốn khoảng 5 MB dữ liệu.</div>
+    <div class="big" id="sp" style="margin:10px 0">— Mbps</div><div class="sub" id="sp2"></div><div style="height:10px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
+    <div class="card"><h2>⏱️ Đo độ trễ (ping)</h2><div class="sub">Thời gian phản hồi đến máy chủ Cloudflare. Dưới 50 ms là tốt cho game.</div>
+    <div class="big" id="pg" style="margin:10px 0">— ms</div><div class="sub" id="pg2"></div><div style="height:10px"></div><button class="btn" id="bp">Đo ping</button></div>
+    <div class="card"><h2>🔋 Mẹo giữ pin</h2><div class="note" style="margin-top:6px;color:var(--dim)">• Giảm độ sáng, bật độ sáng tự động.<br>• Tắt Bluetooth/GPS khi không dùng.<br>• Dùng chế độ tối nếu màn hình OLED.<br>• Tránh sạc lên 100% qua đêm thường xuyên; giữ pin khoảng 20–80%.<br>• Tránh để máy nóng khi vừa sạc vừa chơi game.</div></div>`;
+  $("#bs").onclick = async () => {
+    const b = $("#bs"); b.disabled = true; $("#sp").textContent = "Đang đo..."; $("#sp2").textContent = "";
+    try {
+      const t0 = performance.now(), r = await fetch("https://speed.cloudflare.com/__down?bytes=5000000&r=" + Math.random(), { cache: "no-store" });
+      const buf = await r.arrayBuffer(), s = (performance.now() - t0) / 1000, mbps = buf.byteLength * 8 / s / 1e6;
+      $("#sp").textContent = mbps.toFixed(1) + " Mbps"; $("#sp2").textContent = mbps >= 25 ? "Mạng nhanh" : mbps >= 8 ? "Mạng đủ dùng" : "Mạng chậm";
+    } catch { $("#sp").textContent = "— Mbps"; $("#sp2").textContent = "Không đo được. Kiểm tra kết nối mạng."; }
+    b.disabled = false;
+  };
+  $("#bp").onclick = async () => {
+    const b = $("#bp"); b.disabled = true; $("#pg").textContent = "Đang đo..."; const v = [];
+    for (let i = 0; i < 5; i++) { const t = performance.now(); try { await fetch("https://www.cloudflare.com/cdn-cgi/trace?r=" + Math.random(), { mode: "no-cors", cache: "no-store" }); v.push(performance.now() - t); } catch {} }
+    if (v.length) { const avg = v.reduce((a, c) => a + c, 0) / v.length; $("#pg").textContent = Math.round(avg) + " ms"; $("#pg2").textContent = avg < 50 ? "Rất tốt" : avg < 100 ? "Ổn" : "Hơi cao"; }
+    else { $("#pg").textContent = "— ms"; $("#pg2").textContent = "Không đo được. Kiểm tra kết nối mạng."; }
+    b.disabled = false;
+  };
+}
+function renderHelp(info, dev) {
+  $("#s-help").innerHTML = `<div class="card" style="text-align:center"><div style="font-size:44px">🆘</div><h2>Gặp lỗi? Shop hỗ trợ ngay</h2><div class="sub">Bấm nút bên dưới để mở trang hỗ trợ.</div>
+    <div style="height:12px"></div><a class="btn" style="display:block;text-decoration:none;text-align:center" href="${SUPPORT_URL}" target="_blank" rel="noopener">💬 Mở trang hỗ trợ</a>
+    <div style="height:8px"></div><button class="btn ghost" id="ci">📋 Copy thông tin thiết bị gửi shop</button></div>
+    <div class="card"><h2>Bản quyền</h2>
+      <div class="mini" style="margin-top:8px"><span>Khách hàng</span><b style="font-size:15px">${esc(info.name || "")}</b></div>
+      <div class="grid" style="margin-top:8px"><div class="mini"><span>Mã key</span><b style="font-size:14px">${esc(info.id || "")}</b></div><div class="mini"><span>Hạn dùng</span><b style="font-size:14px">${esc(expText(info))}</b></div></div>
+      <div class="mini" style="margin-top:8px"><span>Mã thiết bị</span><b style="font-size:15px">${fmtId(dev)}</b></div>
+      <div style="height:10px"></div><button class="btn red" id="da">Gỡ kích hoạt trên thiết bị này</button>
+      <div class="note">Key chỉ chạy trên đúng thiết bị đã kích hoạt. Xóa dữ liệu trình duyệt sẽ tạo mã thiết bị mới — khi đó hãy liên hệ shop.</div></div>
+    <div class="note" style="text-align:center">Huy Phone Care v${APP_VERSION} • SHOP HUY VIP${(window.matchMedia("(display-mode: standalone)").matches ? "" : " • Mẹo: menu ⋮ → Thêm vào màn hình chính")}</div>`;
+  $("#ci").onclick = () => copy(`Huy Phone Care v${APP_VERSION}\nKhách: ${info.name}  |  Key: ${info.id}\nThiết bị: ${fmtId(dev)}\n${navigator.userAgent}\nMàn hình: ${screen.width}x${screen.height}`, "Đã copy, hãy dán cho shop");
+  $("#da").onclick = () => { if (confirm("Gỡ kích hoạt trên thiết bị này? Bạn sẽ cần nhập lại key.")) { store.del("hpc_key"); boot(); } };
+}
+
+// ---------------- khởi động ----------------
+async function boot() {
+  const dev = deviceId(), raw = store.get("hpc_key");
+  if (!raw) return showActivation(dev, "");
+  const [info, err] = await verifyKey(raw, dev);
+  if (!info) { store.del("hpc_key"); return showActivation(dev, err); }
+  if (await isRevoked(info.id)) { store.del("hpc_key"); return showActivation(dev, "Key này đã bị thu hồi."); }
+  shell(info, dev);
+  setInterval(async () => { const [i2] = await verifyKey(store.get("hpc_key"), dev); if (!i2 || await isRevoked(i2.id)) boot(); }, 20 * 60 * 1000);
+}
+if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+boot();
+</script>
+</body>
+</html>
