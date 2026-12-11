@@ -11,108 +11,112 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Huy Phone Care</title>
 <style>
-:root{--bg:#070B16;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.08);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--red:#FB7185;--yel:#FBBF24;--r:24px}
+:root{--bg:#050810;--card:rgba(255,255,255,.03);--card2:rgba(255,255,255,.06);--line:rgba(255,255,255,.08);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--vio:#8B5CF6;--red:#FB7185;--yel:#FBBF24;--r:24px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:dark}
-html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;padding-bottom:calc(100px + env(safe-area-inset-bottom));background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.25),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.15),transparent 55%),var(--bg);background-attachment:fixed;overflow-x:hidden}
-.wrap{max-width:480px;margin:0 auto;padding:18px 18px 8px}
-h1{font-size:20px;margin:0;letter-spacing:-.4px;font-weight:800}
-h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
+body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;min-height:100vh;overflow-x:hidden;padding-bottom:calc(120px + env(safe-area-inset-bottom));background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.15),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.1),transparent 55%)}
+.wrap{max-width:480px;margin:0 auto;padding:24px 20px 10px}
+h1{font-size:22px;margin:0;letter-spacing:-.5px;font-weight:800}
+h2{font-size:16px;margin:0 0 6px;letter-spacing:-.2px;font-weight:700}
 .sub{color:var(--dim);font-size:13px;margin:2px 0 0}
-.top{display:flex;align-items:center;gap:12px;margin:2px 0 20px}
-.logo-img{height:36px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(56,189,248,.4))}
+.top{display:flex;align-items:center;gap:14px;margin:0 0 24px}
+.logo-img{height:38px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(56,189,248,.5))}
 .logo-old{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#032419;font-size:20px;box-shadow:0 8px 24px rgba(45,226,176,.3)}
 .logo-big{max-width:260px;width:100%;height:auto;margin:0 auto 16px;display:block;filter:drop-shadow(0 8px 24px rgba(56,189,248,.6))}
 
-/* Thẻ Card */
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
-.hero{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#0E9F8A 0%,#2563EB 55%,#7C3AED 100%);box-shadow:0 16px 40px rgba(37,99,235,.3)}
-.hero::before{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.15);filter:blur(20px)}
+/* Thẻ Card kính mờ */
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:20px;margin-bottom:16px;backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.hero{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#0E9F8A 0%,#2563EB 55%,#7C3AED 100%);box-shadow:0 16px 50px rgba(37,99,235,.4)}
+.hero::before{content:"";position:absolute;right:-50px;top:-50px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.2);filter:blur(30px)}
 .hero>*{position:relative;z-index:1}
 
-.btn{appearance:none;border:0;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:800;font-size:15px;padding:16px 20px;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 8px 24px rgba(45,226,176,.25);display:flex;align-items:center;justify-content:center;gap:8px}
-.btn:active{transform:scale(.96);box-shadow:0 4px 12px rgba(45,226,176,.2)}
-.btn.white{background:#fff;color:#1E3A8A;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.btn{appearance:none;border:0;border-radius:16px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:800;font-size:15px;padding:16px 20px;cursor:pointer;width:100%;transition:all .2s;box-shadow:0 8px 24px rgba(45,226,176,.3);display:flex;align-items:center;justify-content:center;gap:10px}
+.btn:active{transform:scale(.96)}
+.btn.white{background:#fff;color:#1E3A8A;box-shadow:0 8px 24px rgba(0,0,0,.2)}
 .btn.ghost{background:var(--card2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
 .btn.red{background:rgba(251,113,133,.1);color:var(--red);border:1px solid rgba(251,113,133,.3);box-shadow:none}
-.btn:disabled{opacity:.5;pointer-events:none}
-.btn-big{padding:20px;font-size:17px;border-radius:20px;letter-spacing:.5px}
-.btn-big svg{width:22px;height:22px}
 
 .row{display:flex;align-items:center;gap:14px}.sp{flex:1;min-width:0}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.mini{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;position:relative;overflow:hidden}
-.mini .ic{width:32px;height:32px;border-radius:12px;display:grid;place-items:center;margin-bottom:10px}
-.mini .ic svg{width:18px;height:18px}
-.mini span{font-size:12px;color:var(--dim);font-weight:600}.mini b{display:block;font-size:18px;margin-top:2px;letter-spacing:-.3px}
-.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s}
-.chip{display:inline-block;font-size:11px;font-weight:800;padding:6px 12px;border-radius:99px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
-.chip.ok{background:rgba(45,226,176,.12);color:var(--acc);border-color:rgba(45,226,176,.3)}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:16px;position:relative;overflow:hidden}
+.mini .ic{width:34px;height:34px;border-radius:12px;display:grid;place-items:center;margin-bottom:12px}
+.mini .ic svg{width:20px;height:20px}
+.mini span{font-size:12px;color:var(--dim);font-weight:600}.mini b{display:block;font-size:18px;margin-top:4px;letter-spacing:-.3px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:10px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:6px 14px;border-radius:99px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+.chip.ok{background:rgba(45,226,176,.15);color:var(--acc);border-color:rgba(45,226,176,.4)}
 
 /* Nhiệm vụ */
 .task{display:flex;gap:14px;align-items:flex-start;padding:16px;border-radius:20px;background:var(--card2);border:1px solid var(--line);margin-bottom:12px;transition:.3s}
 .task.done{opacity:.5}.task.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
-.task .ic{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:none}.task .ic svg{width:22px;height:22px}
-.task .t{font-weight:700;font-size:15px;color:var(--txt)}.task .d{font-size:13px;color:var(--dim);margin-top:4px;line-height:1.5}
-.task .path{font-size:12px;color:var(--mut);margin-top:8px;font-style:italic}
+.task .ic{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;flex:none}.task .ic svg{width:24px;height:24px}
+.task .t{font-weight:700;font-size:15px}.task .d{font-size:13px;color:var(--dim);margin-top:4px;line-height:1.5}
 .task a{display:inline-flex;align-items:center;margin-top:12px;font-size:12px;font-weight:800;color:#032419;text-decoration:none;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:8px 16px;border-radius:99px;cursor:pointer}
 .chk{appearance:none;width:28px;height:28px;border-radius:50%;border:2px solid var(--mut);flex:none;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:.2s;background:transparent}
 .chk:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
 .chk:checked::after{content:"";width:7px;height:12px;border:solid #032419;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 
-/* --- MENU DYNAMIC ISLAND (SIÊU XỊN) --- */
-.tabs-container{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;z-index:50;pointer-events:none}
-.tabs{background:rgba(17,24,43,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:40px;display:flex;padding:6px;gap:6px;box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);pointer-events:auto;transition:all .4s cubic-bezier(.4,0,.2,1)}
-.tabs button{background:none;border:0;color:var(--mut);font-size:13px;font-weight:700;padding:12px 14px;cursor:pointer;border-radius:30px;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;white-space:nowrap}
-.tabs button svg{width:22px;height:22px;flex:none;transition:transform .3s}
-.tabs button span{max-width:0;opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);display:inline-block;transform:translateX(-10px)}
-.tabs button.on{color:#032419;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:12px 20px;box-shadow:0 4px 16px rgba(45,226,176,.4)}
-.tabs button.on span{max-width:100px;opacity:1;transform:translateX(0);margin-left:8px}
-.tabs button.on svg{transform:scale(1.1)}
+/* --- CURVED NEON DOCK MENU --- */
+.nav-dock{position:fixed;bottom:0;left:0;right:0;height:100px;z-index:50;pointer-events:none;display:flex;justify-content:center}
+.dock-bg{position:absolute;bottom:0;width:100%;max-width:520px;height:80px;background:rgba(10,15,30,.85);backdrop-filter:blur(30px);-webkit-backdrop-filter:blur(30px);border-top:1px solid rgba(255,255,255,.1);border-radius:36px 36px 0 0;box-shadow:0 -10px 40px rgba(0,0,0,.5)}
+.dock-items{position:relative;display:flex;justify-content:space-around;align-items:flex-end;width:100%;max-width:480px;padding:0 10px 15px;pointer-events:auto}
+.dock-btn{flex:1;background:none;border:0;display:flex;flex-direction:column;align-items:center;gap:4px;color:var(--mut);cursor:pointer;transition:.3s;padding-bottom:8px}
+.dock-btn svg{width:24px;height:24px;transition:.3s}
+.dock-btn span{font-size:10.5px;font-weight:700;opacity:0;transform:translateY(10px);transition:.3s}
+.dock-btn.on{color:var(--acc);transform:translateY(-4px)}
+.dock-btn.on span{opacity:1;transform:translateY(0)}
+.dock-btn.on svg{filter:drop-shadow(0 0 8px var(--acc))}
+/* Nút Tối Ưu Ở Giữa */
+.dock-center{flex:1;display:flex;justify-content:center;position:relative;top:-24px}
+.dock-center button{width:64px;height:64px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));border:4px solid var(--bg);box-shadow:0 10px 30px rgba(45,226,176,.4);display:grid;place-items:center;cursor:pointer;transition:.3s;animation:pulse 2s infinite}
+.dock-center button svg{width:32px;height:32px;stroke:#032419}
+.dock-center button:active{transform:scale(.9)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(45,226,176,.4)}70%{box-shadow:0 0 0 15px rgba(45,226,176,0)}100%{box-shadow:0 0 0 0 rgba(45,226,176,0)}}
 
 .scr{display:none}.scr.on{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
-@keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-textarea{width:100%;background:rgba(0,0,0,.3);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;min-height:100px;resize:vertical;font-family:ui-monospace,Consolas,monospace;outline:0;transition:border .2s}
+@keyframes up{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+
+/* Tools, Perms */
+textarea{width:100%;background:rgba(0,0,0,.3);color:var(--txt);border:1px solid var(--line);border-radius:16px;padding:14px;font-size:13px;min-height:100px;font-family:monospace;outline:0}
 textarea:focus{border-color:var(--acc)}
-.code{font-family:ui-monospace,Consolas,monospace;font-size:20px;letter-spacing:1.5px;text-align:center;background:rgba(0,0,0,.3);border:1px dashed rgba(45,226,176,.4);padding:18px;border-radius:18px;font-weight:800;color:var(--acc)}
+.code{font-family:monospace;font-size:20px;letter-spacing:1.5px;text-align:center;background:rgba(0,0,0,.3);border:1px dashed rgba(45,226,176,.4);padding:20px;border-radius:18px;font-weight:800;color:var(--acc)}
 .msg{font-size:13px;margin-top:12px;min-height:18px;font-weight:600}.err{color:var(--red)}.good{color:var(--acc)}
 .note{font-size:12px;color:var(--mut);line-height:1.6;margin-top:12px}
 .step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:900;font-size:12px;margin-right:8px}
-#toast{position:fixed;left:50%;bottom:calc(110px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(17,24,43,.95);border:1px solid var(--line);padding:12px 20px;border-radius:99px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+#toast{position:fixed;left:50%;bottom:120px;transform:translateX(-50%) translateY(10px);background:rgba(17,24,43,.95);border:1px solid var(--line);padding:14px 24px;border-radius:99px;font-size:13px;font-weight:700;opacity:0;pointer-events:none;transition:.3s;z-index:99;max-width:90%;box-shadow:0 10px 30px rgba(0,0,0,.5)}
 #toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
 .lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
-.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
-.tip{display:flex;gap:10px;font-size:13px;color:var(--dim);line-height:1.5;padding:8px 0}
+.meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:12px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
 
-/* Nút Cấp Quyền */
-.perm-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
-.perm-item .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
-.perm-item .ic svg{width:18px;height:18px}
-.perm-item .t{font-weight:700;font-size:14px}
-.perm-item .d{font-size:11.5px;color:var(--mut);margin-top:2px}
-.perm-item button{padding:8px 12px;font-size:12px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;cursor:pointer;transition:.2s}
+/* Quyền */
+.perm-item{display:flex;align-items:center;gap:12px;padding:14px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:18px;margin-bottom:12px}
+.perm-item .ic{width:40px;height:40px;border-radius:14px;display:grid;place-items:center;flex:none}
+.perm-item .ic svg{width:20px;height:20px}
+.perm-item button{padding:10px 16px;font-size:12px;border-radius:12px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;cursor:pointer}
 .perm-item button.granted{background:rgba(45,226,176,.15);color:var(--acc);border-color:rgba(45,226,176,.4)}
 
-/* Vẽ cảm ứng */
-#drawPad{width:100%;height:200px;background:rgba(0,0,0,.3);border:2px dashed var(--line);border-radius:16px;touch-action:none;cursor:crosshair;margin-bottom:12px}
+/* Canvas */
+#drawPad{width:100%;height:220px;background:rgba(0,0,0,.4);border:2px dashed var(--line);border-radius:20px;touch-action:none;cursor:crosshair;margin-bottom:14px}
 
-/* Optimize overlay */
-#optOverlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(7,11,22,.95) 0%,rgba(7,11,22,.99) 100%);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
+/* Radar (Tối ưu) */
+.radar{width:160px;height:160px;margin:0 auto;border-radius:50%;border:2px solid var(--acc);position:relative;overflow:hidden;box-shadow:0 0 30px rgba(45,226,176,.2)}
+.radar::before{content:"";position:absolute;top:0;left:0;width:100%;height:100%;background:conic-gradient(from 0deg, transparent 0%, rgba(45,226,176,.4) 25%, transparent 25%);animation:rotate 1.5s linear infinite;border-radius:50%}
+.radar::after{content:"";position:absolute;top:50%;left:50%;width:10px;height:10px;background:var(--acc);border-radius:50%;transform:translate(-50%,-50%);box-shadow:0 0 10px var(--acc)}
+@keyframes rotate{to{transform:rotate(360deg)}}
+
+/* Overlay */
+#optOverlay{position:fixed;inset:0;background:rgba(5,8,16,.95);backdrop-filter:blur(20px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px}
 #optOverlay.show{display:flex}
-#optOverlay .optInner{width:100%;max-width:400px;text-align:center;animation:up .4s cubic-bezier(.2,.8,.2,1)}
-#optTitle{font-size:22px;font-weight:800;margin:24px 0 8px;letter-spacing:-.4px}
-#optSub{font-size:13px;color:var(--dim);margin-bottom:24px;min-height:18px}
-.optStep{display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:10px;font-size:13px;font-weight:600;color:var(--mut);opacity:0;transform:translateX(-10px);animation:stepIn .4s forwards}
-.optStep.done{color:var(--txt);border-color:rgba(45,226,176,.3);background:rgba(45,226,176,.08)}
-.optStep .dot{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none;transition:.3s}
-.optStep.done .dot{background:linear-gradient(135deg,var(--acc),var(--acc2))}
-.optStep.done .dot svg{width:14px;height:14px;stroke:#032419;stroke-width:4}
+#optOverlay .optInner{width:100%;max-width:400px;text-align:center}
+.optStep{display:flex;align-items:center;gap:12px;padding:14px 18px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);margin-bottom:12px;font-size:13px;font-weight:600;color:var(--mut);opacity:0;transform:translateX(-10px);animation:stepIn .4s forwards}
+.optStep.done{color:var(--txt);border-color:rgba(45,226,176,.4);background:rgba(45,226,176,.1)}
+.optStep .dot{width:24px;height:24px;border-radius:50%;background:rgba(255,255,255,.08);display:grid;place-items:center;flex:none}
+.optStep.done .dot{background:var(--acc)}
+.optStep.done .dot svg{width:14px;height:14px;stroke:#000;stroke-width:4}
 @keyframes stepIn{to{opacity:1;transform:none}}
-@keyframes checkPop{0%{transform:scale(0) rotate(-45deg);opacity:0}60%{transform:scale(1.1) rotate(5deg);opacity:1}100%{transform:scale(1) rotate(0);opacity:1}}
-.successCircle{width:110px;height:110px;margin:0 auto 20px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 20px 60px rgba(45,226,176,.5);animation:checkPop .6s cubic-bezier(.2,1.2,.4,1)}
-.successCircle svg{width:56px;height:56px;stroke:#032419;stroke-width:4;fill:none;stroke-linecap:round;stroke-linejoin:round}
-.optActions{display:flex;flex-direction:column;gap:12px;margin-top:24px}
+.successCircle{width:120px;height:120px;margin:0 auto 24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;box-shadow:0 20px 60px rgba(45,226,176,.6);animation:pop .6s cubic-bezier(.2,1.2,.4,1)}
+.successCircle svg{width:60px;height:60px;stroke:#000;stroke-width:4;fill:none}
+@keyframes pop{0%{transform:scale(0)}80%{transform:scale(1.1)}100%{transform:scale(1)}}
 </style>
 </head>
 <body>
@@ -125,13 +129,12 @@ textarea:focus{border-color:var(--acc)}
 const P=2n**255n-19n,N=2n**252n+27742317777372353535851937790883648493n,Gx=0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an,Gy=0x6666666666666666666666666666666666666666666666666666666666666658n,CURVE={a:-1n,d:37095705934669439343138083508754565189542113879843219016388785533085940283555n,p:P,n:N,h:8,Gx,Gy};const err=(m='')=>{throw new Error(m)},str=s=>typeof s==='string',isu8=a=>a instanceof Uint8Array||(a!=null&&typeof a==='object'&&a.constructor.name==='Uint8Array'),au8=(a,l)=>!isu8(a)||(typeof l==='number'&&l>0&&a.length!==l)?err('bad u8'):a,u8n=d=>new Uint8Array(d),toU8=(a,l)=>au8(str(a)?h2b(a):u8n(au8(a)),l),mod=(a,b=P)=>{let r=a%b;return r>=0n?r:b+r},isPoint=p=>p instanceof Point?p:err('Point');class Point{constructor(ex,ey,ez,et){this.ex=ex;this.ey=ey;this.ez=ez;this.et=et}static fromAffine(p){return new Point(p.x,p.y,1n,mod(p.x*p.y))}static fromHex(hex,zip=false){const{d}=CURVE;hex=toU8(hex,32);const n=hex.slice(),lb=hex[31];n[31]=lb&~0x80;const y=b2n_LE(n);if(zip&&!(0n<=y&&y<2n**256n))err('y1');if(!zip&&!(0n<=y&&y<P))err('y2');const y2=mod(y*y),u=mod(y2-1n),v=mod(d*y2+1n);let{isValid,value:x}=uvRatio(u,v);if(!isValid)err('y3');const isOdd=(x&1n)===1n,lbOdd=(lb&0x80)!==0;if(!zip&&x===0n&&lbOdd)err('y3');if(lbOdd!==isOdd)x=mod(-x);return new Point(x,y,1n,mod(x*y))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(o){const{ex:X1,ey:Y1,ez:Z1}=this,{ex:X2,ey:Y2,ez:Z2}=isPoint(o);return mod(X1*Z2)===mod(X2*Z1)&&mod(Y1*Z2)===mod(Y2*Z1)}is0(){return this.equals(I)}negate(){return new Point(mod(-this.ex),this.ey,this.ez,mod(-this.et))}double(){const{ex:X1,ey:Y1,ez:Z1}=this,{a}=CURVE,A=mod(X1*X1),B=mod(Y1*Y1),C=mod(2n*mod(Z1*Z1)),D=mod(a*A),xy=X1+Y1,E=mod(mod(xy*xy)-A-B),G=D+B,F=G-C,H=D-B;return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}add(o){const{ex:X1,ey:Y1,ez:Z1,et:T1}=this,{ex:X2,ey:Y2,ez:Z2,et:T2}=isPoint(o),{a,d}=CURVE,A=mod(X1*X2),B=mod(Y1*Y2),C=mod(T1*d*T2),D=mod(Z1*Z2),E=mod((X1+Y1)*(X2+Y2)-A-B),F=mod(D-C),G=mod(D+C),H=mod(B-a*A);return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}mul(n,safe=true){if(n===0n)return safe===true?err('x0'):I;if(!(typeof n==='bigint'&&0n<n&&n<N))err('xL');if(!safe&&this.is0()||n===1n)return this;if(this.equals(G))return wNAF(n).p;let p=I,f=G;for(let d=this;n>0n;d=d.double(),n>>=1n){if(n&1n)p=p.add(d);else if(safe)f=f.add(d)}return p}multiply(s){return this.mul(s)}clearCofactor(){return this.mul(BigInt(CURVE.h),false)}isSmallOrder(){return this.clearCofactor().is0()}toAffine(){const{ex:x,ey:y,ez:z}=this;if(this.equals(I))return{x:0n,y:1n};const iz=invert(z);if(mod(z*iz)!==1n)err('inv');return{x:mod(x*iz),y:mod(y*iz)}}toRawBytes(){const{x,y}=this.toAffine(),b=n2b_32LE(y);b[31]|=x&1n?0x80:0;return b}toHex(){return b2h(this.toRawBytes())}}Point.BASE=new Point(Gx,Gy,1n,mod(Gx*Gy));Point.ZERO=new Point(0n,1n,1n,0n);const{BASE:G,ZERO:I}=Point,padh=(n,p)=>n.toString(16).padStart(p,'0'),b2h=b=>Array.from(b).map(e=>padh(e,2)).join(''),h2b=hex=>{const l=hex.length;if(!str(hex)||l%2)err('h1');const a=u8n(l/2);for(let i=0;i<a.length;i++){const j=i*2,b=Number.parseInt(hex.slice(j,j+2),16);if(Number.isNaN(b)||b<0)err('h2');a[i]=b}return a},n2b_32LE=n=>h2b(padh(n,64)).reverse(),b2n_LE=b=>BigInt('0x'+b2h(u8n(au8(b)).reverse())),concatB=(...a)=>{const r=u8n(a.reduce((s,x)=>s+au8(x).length,0));let p=0;a.forEach(x=>{r.set(x,p);p+=x.length});return r},invert=(n,md=P)=>{if(n===0n||md<=0n)err('noinv');let a=mod(n,md),b=md,x=0n,y=1n,u=1n,v=0n;while(a!==0n){const q=b/a,r=b%a,m=x-u*q,nn=y-v*q;b=a;a=r;x=u;y=v;u=m;v=nn}return b===1n?mod(x,md):err('noinv')},pow2=(x,p)=>{let r=x;while(p-->0n){r*=r;r%=P}return r},pow_2_252_3=x=>{const x2=x*x%P,b2=x2*x%P,b4=pow2(b2,2n)*b2%P,b5=pow2(b4,1n)*x%P,b10=pow2(b5,5n)*b5%P,b20=pow2(b10,10n)*b10%P,b40=pow2(b20,20n)*b20%P,b80=pow2(b40,40n)*b40%P,b160=pow2(b80,80n)*b80%P,b240=pow2(b160,80n)*b80%P,b250=pow2(b240,10n)*b10%P;return{pow_p_5_8:pow2(b250,2n)*x%P,b2}},RM1=19681161376707505956807079304988542015446066515923890162744021073123829784752n,uvRatio=(u,v)=>{const v3=mod(v*v*v),v7=mod(v3*v3*v),pow=pow_2_252_3(u*v7).pow_p_5_8;let x=mod(u*v3*pow);const vx2=mod(v*x*x),r1=x,r2=mod(x*RM1),use1=vx2===u,use2=vx2===mod(-u),noR=vx2===mod(-u*RM1);if(use1)x=r1;if(use2||noR)x=r2;if((mod(x)&1n)===1n)x=mod(-x);return{isValid:use1||use2,value:x}},modL_LE=h=>mod(b2n_LE(h),N);let _shaS;const sha512a=(...m)=>etc.sha512Async(...m),sha512s=(...m)=>typeof _shaS==='function'?_shaS(...m):err('nosha'),hash2extK=h=>{const head=h.slice(0,32);head[0]&=248;head[31]&=127;head[31]|=64;const prefix=h.slice(32,64),scalar=modL_LE(head),point=G.mul(scalar),pointBytes=point.toRawBytes();return{head,prefix,scalar,point,pointBytes}},getExtPubA=priv=>sha512a(toU8(priv,32)).then(hash2extK),getExtPub=priv=>hash2extK(sha512s(toU8(priv,32))),getPublicKeyAsync=priv=>getExtPubA(priv).then(p=>p.pointBytes),getPublicKey=priv=>getExtPub(priv).pointBytes;function hashFinish(a,r){if(a)return sha512a(r.hashable).then(r.finish);return r.finish(sha512s(r.hashable))}const _sign=(e,rBytes,msg)=>{const{pointBytes:Pp,scalar:s}=e,r=modL_LE(rBytes),R=G.mul(r).toRawBytes(),hashable=concatB(R,Pp,msg),finish=hashed=>{const S=mod(r+modL_LE(hashed)*s,N);return au8(concatB(R,n2b_32LE(S)),64)};return{hashable,finish}},signAsync=async(msg,priv)=>{const m=toU8(msg),e=await getExtPubA(priv),rb=await sha512a(e.prefix,m);return hashFinish(true,_sign(e,rb,m))},sign=(msg,priv)=>{const m=toU8(msg),e=getExtPub(priv),rb=sha512s(e.prefix,m);return hashFinish(false,_sign(e,rb,m))},dvo={zip215:true},_verify=(sig,msg,pub,opts=dvo)=>{msg=toU8(msg);sig=toU8(sig,64);const{zip215}=opts;let A,R,s,SB,hashable=new Uint8Array();try{A=Point.fromHex(pub,zip215);R=Point.fromHex(sig.slice(0,32),zip215);s=b2n_LE(sig.slice(32,64));SB=G.mul(s,false);hashable=concatB(R.toRawBytes(),A.toRawBytes(),msg)}catch(e){}const finish=hashed=>{if(SB==null)return false;if(!zip215&&A.isSmallOrder())return false;const k=modL_LE(hashed),RkA=R.add(A.mul(k,false));return RkA.add(SB.negate()).clearCofactor().is0()};return{hashable,finish}},verifyAsync=async(s,m,p,o=dvo)=>hashFinish(true,_verify(s,m,p,o)),verify=(s,m,p,o=dvo)=>hashFinish(false,_verify(s,m,p,o)),cr=()=>typeof globalThis==='object'&&'crypto'in globalThis?globalThis.crypto:undefined,etc={bytesToHex:b2h,hexToBytes:h2b,concatBytes:concatB,mod,invert,randomBytes:(len=32)=>{const c=cr();if(!c||!c.getRandomValues)err('rand');return c.getRandomValues(u8n(len))},sha512Async:async(...m)=>{const c=cr();if(!c||!c.subtle)err('sha');const mm=concatB(...m);return u8n(await c.subtle.digest('SHA-512',mm.buffer))},sha512Sync:undefined};Object.defineProperties(etc,{sha512Sync:{configurable:false,get(){return _shaS},set(f){if(!_shaS)_shaS=f}}});const utils={getExtendedPublicKeyAsync:getExtPubA,getExtendedPublicKey:getExtPub,randomPrivateKey:()=>etc.randomBytes(32)};const W=8,precompute=()=>{const pts=[],win=256/W+1;let p=G,b=p;for(let w=0;w<win;w++){b=p;pts.push(b);for(let i=1;i<2**(W-1);i++){b=b.add(p);pts.push(b)}p=b.double()}return pts};let Gpows;const wNAF=n=>{const comp=Gpows||(Gpows=precompute()),neg=(c,p)=>{let n=p.negate();return c?n:p};let p=I,f=G;const win=1+256/W,wsize=2**(W-1),mask=BigInt(2**W-1),maxNum=2**W,shiftBy=BigInt(W);for(let w=0;w<win;w++){const off=w*wsize;let wb=Number(n&mask);n>>=shiftBy;if(wb>wsize){wb-=maxNum;n+=1n}const off1=off,off2=off+Math.abs(wb)-1,cnd1=w%2!==0,cnd2=wb<0;if(wb===0)f=f.add(neg(cnd1,comp[off1]));else p=p.add(neg(cnd2,comp[off2]))}return{p,f}};
 
 // ======================================================================
-// HUY PHONE CARE v4.0 - FULL CHỨC NĂNG & CẤP QUYỀN
+// HUY PHONE CARE v5.0 - MEGA UPDATE
 // ======================================================================
 const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
 const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
-const REVOKE_URL = ""; 
 const PRODUCT = "MOBILE";
-const APP_VERSION = "4.0.0";
+const APP_VERSION = "5.0.0";
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -140,14 +143,7 @@ const store = {
   set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
-
-// BẢO VỆ DỮ LIỆU QUAN TRỌNG
-const PROTECTED_KEYS = new Set([
-  "hpc_key", "hpc_dev", "hpc_tasks", "hpc_last", 
-  "hpc_installed", "hpc_rv", "hpc_last_opt", 
-  "hpc_ios_dismissed", "hpc_install_dismissed"
-]);
-
+const PROTECTED_KEYS = new Set(["hpc_key","hpc_dev","hpc_tasks","hpc_last","hpc_installed","hpc_rv","hpc_last_opt","hpc_ios_dismissed","hpc_install_dismissed","hpc_persisted"]);
 const b64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), c => c.charCodeAt(0));
 const enc = s => new TextEncoder().encode(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -169,24 +165,19 @@ async function copy(txt, ok = "Đã copy") { try { await navigator.clipboard.wri
 async function verifyKey(raw, dev) {
   const key = String(raw || "").replace(/\s+/g, "");
   const p = key.split(".");
-  if (p.length !== 3 || p[0] !== "HUY1") return [null, "Key sai định dạng. Hãy copy đủ cả chuỗi key."];
+  if (p.length !== 3 || p[0] !== "HUY1") return [null, "Key sai định dạng."];
   let payload, sig, info;
   try { payload = b64(p[1]); sig = b64(p[2]); info = JSON.parse(new TextDecoder().decode(payload)); } catch { return [null, "Key sai định dạng."]; }
   const msg = new Uint8Array([...enc("HUY1."), ...payload]);
   let ok = false;
   try { ok = await verifyAsync(sig, msg, b64(PUBLIC_KEY_B64)); } catch { ok = false; }
-  if (!ok) return [null, "Key không hợp lệ (sai chữ ký)."];
+  if (!ok) return [null, "Key không hợp lệ."];
   if (String(info.plan || "").toUpperCase() !== PRODUCT) return [null, "Key không phải gói MOBILE."];
   if (String(info.hwid || "").toUpperCase() !== dev) return [null, "Key đã gắn thiết bị khác."];
   const now = Math.floor(Date.now() / 1000);
   if (info.exp && info.exp < now) return [null, "Key đã hết hạn."];
   store.set("hpc_last", Math.max(store.get("hpc_last", 0), now));
   return [info, null];
-}
-async function isRevoked(id) {
-  if (!REVOKE_URL) return false;
-  try { const r = await fetch(REVOKE_URL, { cache: "no-store" }); const list = await r.json(); return Array.isArray(list) && list.includes(id); }
-  catch { return false; }
 }
 const expText = i => !i.exp ? "Vĩnh viễn" : (() => { const d = Math.floor((i.exp * 1000 - Date.now()) / 864e5); return d >= 0 ? `Còn ${d} ngày` : "Đã hết hạn"; })();
 
@@ -213,7 +204,6 @@ function showActivation(dev, reason) {
     if (!raw.trim()) { m.className = "msg err"; m.textContent = "Dán key vào ô trên."; return; }
     $("#go").disabled = true; m.className = "msg"; m.textContent = "Đang kiểm tra...";
     const [info, err] = await verifyKey(raw, dev);
-    if (info && await isRevoked(info.id)) { m.className = "msg err"; m.textContent = "Key bị thu hồi."; $("#go").disabled = false; return; }
     if (!info) { m.className = "msg err"; m.textContent = "⛔ " + err; $("#go").disabled = false; return; }
     store.set("hpc_key", raw.replace(/\s+/g, ""));
     m.className = "msg good"; m.textContent = `✅ Kích hoạt thành công!`;
@@ -251,13 +241,13 @@ function openSetting(action, fallback = "android.settings.SETTINGS") {
 
 // ---------- Tasks ----------
 const TASKS = [
-  { id: "storage", i: "store", c: "#38BDF8", t: "Giải phóng bộ nhớ trong", d: "Máy đầy sẽ chậm. Xóa video/ảnh trùng, file tải về cũ. Nên trống 15-20%.", path: "Cài đặt → Lưu trữ", act: "android.settings.INTERNAL_STORAGE_SETTINGS", w: 18 },
-  { id: "cache", i: "cache", c: "#2DE2B0", t: "Xóa cache app nặng", d: "Chọn app (FB, TikTok, Zalo...) → Bộ nhớ → Xóa bộ nhớ đệm (KHÔNG chọn Xóa dữ liệu).", path: "Cài đặt → Ứng dụng", act: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 14 },
-  { id: "unused", i: "trash", c: "#FB7185", t: "Gỡ app ít dùng", d: "App cài mà không dùng vẫn ăn bộ nhớ, đôi khi chạy ngầm.", path: "Cài đặt → Ứng dụng", act: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 12 },
-  { id: "battery", i: "bat", c: "#FBBF24", t: "Hạn chế app chạy ngầm", d: "Đặt app ít quan trọng ở 'Tối ưu hóa/Hạn chế'.", path: "Cài đặt → Pin", act: "android.settings.BATTERY_SAVER_SETTINGS", w: 12 },
-  { id: "sync", i: "sync", c: "#A78BFA", t: "Tắt đồng bộ thừa", d: "Tắt đồng bộ tự động của app ít dùng.", path: "Cài đặt → Tài khoản", act: "android.settings.SYNC_SETTINGS", w: 8 },
-  { id: "anim", i: "anim", c: "#F472B6", t: "Giảm hiệu ứng chuyển cảnh", d: "Bật Tùy chọn nhà phát triển → 3 mục 'Tỷ lệ hoạt ảnh' về 0.5x.", path: "Cài đặt → Tùy chọn nhà phát triển", act: "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", w: 12 },
-  { id: "reboot", i: "power", c: "#34D399", t: "Khởi động lại", d: "Khởi động lại giải phóng RAM, dọn tiến trình kẹt. (1 tuần/lần).", path: "", act: "", w: 12 },
+  { id: "storage", i: "store", c: "#38BDF8", t: "Giải phóng bộ nhớ trong", d: "Máy đầy sẽ chậm. Xóa video/ảnh trùng, file tải về cũ. Nên trống 15-20%.", path: "Cài đặt → Lưu trữ", act: "android.settings.INTERNAL_STORAGE_SETTINGS" },
+  { id: "cache", i: "cache", c: "#2DE2B0", t: "Xóa cache app nặng", d: "Chọn app (FB, TikTok, Zalo...) → Bộ nhớ → Xóa bộ nhớ đệm (KHÔNG chọn Xóa dữ liệu).", path: "Cài đặt → Ứng dụng", act: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS" },
+  { id: "unused", i: "trash", c: "#FB7185", t: "Gỡ app ít dùng", d: "App cài mà không dùng vẫn ăn bộ nhớ, đôi khi chạy ngầm.", path: "Cài đặt → Ứng dụng", act: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS" },
+  { id: "battery", i: "bat", c: "#FBBF24", t: "Hạn chế app chạy ngầm", d: "Đặt app ít quan trọng ở 'Tối ưu hóa/Hạn chế'.", path: "Cài đặt → Pin", act: "android.settings.BATTERY_SAVER_SETTINGS" },
+  { id: "sync", i: "sync", c: "#A78BFA", t: "Tắt đồng bộ thừa", d: "Tắt đồng bộ tự động của app ít dùng.", path: "Cài đặt → Tài khoản", act: "android.settings.SYNC_SETTINGS" },
+  { id: "anim", i: "anim", c: "#F472B6", t: "Giảm hiệu ứng chuyển cảnh", d: "Bật Tùy chọn nhà phát triển → 3 mục 'Tỷ lệ hoạt ảnh' về 0.5x.", path: "Cài đặt → Tùy chọn nhà phát triển", act: "android.settings.APPLICATION_DEVELOPMENT_SETTINGS" },
+  { id: "reboot", i: "power", c: "#34D399", t: "Khởi động lại", d: "Khởi động lại giải phóng RAM, dọn tiến trình kẹt. (1 tuần/lần).", path: "", act: "" },
 ];
 const done = () => store.get("hpc_tasks", {});
 function computeScore() {
@@ -277,13 +267,14 @@ const ICONS = {
   net: '<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>', os: '<path d="M7 3h10v18H7zM11 18h2"/>',
   store: '<path d="M4 7h16l-1 12H5zM9 7a3 3 0 016 0"/>', cache: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
   trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', sync: '<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>',
-  anim: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', upd: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', power: '<path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/>',
+  anim: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', power: '<path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/>',
   bolt: '<path d="M13 2L3 14h8l-1 8 10-12h-8z" fill="currentColor" stroke="none"/>',
-  shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
   bell: '<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>',
   vibrate: '<rect x="8" y="2" width="8" height="20" rx="1"/><path d="M4 8v8M20 8v8M1 11v2M23 11v2"/>',
   draw: '<path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
-  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
+  lock: '<rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>',
+  volume: '<polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"/>'
 };
 const ic = (n, c = "currentColor") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 const tone = c => `background:${c}22;color:${c}`;
@@ -298,25 +289,40 @@ function ringSvg(v, label, sub, big = false) {
 const animateRings = () => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".ring .arc").forEach(a => a.setAttribute("stroke-dasharray", `${a.dataset.to} ${a.dataset.c}`))));
 
 // ---------- Shell ----------
-const TABS = [["home", "Tổng quan"], ["care", "Chăm sóc"], ["tools", "Công cụ"], ["help", "Hỗ trợ"]];
 function shell(info, dev) {
   $("#app").innerHTML = `<div class="wrap">
     <div class="top">
       <img src="logo.png" alt="GHUY" class="logo-img" onerror="this.style.display='none'; document.getElementById('fallbackHeader').style.display='grid';">
       <div id="fallbackHeader" class="logo-old" style="display:none">H</div>
       <div class="sp"><h1>Huy Phone Care</h1><div class="sub">Chào ${esc(info.name || "bạn")} 👋</div></div>
-      <span class="chip ok">VIP</span>
+      <span class="chip ok">PRO</span>
     </div>
     <section class="scr on" id="s-home"></section><section class="scr" id="s-care"></section><section class="scr" id="s-tools"></section><section class="scr" id="s-help"></section></div>
     
-    <div class="tabs-container">
-      <nav class="tabs">${TABS.map(([k, n], i) => `<button data-t="${k}" class="${i ? "" : "on"}">${ic(k)}<span>${n}</span></button>`).join("")}</nav>
+    <!-- MENU CONG NEON DOCK -->
+    <div class="nav-dock">
+      <div class="dock-bg"></div>
+      <div class="dock-items">
+        <button class="dock-btn on" data-t="home">${ic("home")}<span>Tổng quan</span></button>
+        <button class="dock-btn" data-t="care">${ic("care")}<span>Chăm sóc</span></button>
+        
+        <div class="dock-center">
+          <button id="btnCenterOpt" title="Tối ưu ngay">${ic("bolt")}</button>
+        </div>
+        
+        <button class="dock-btn" data-t="tools">${ic("tools")}<span>Công cụ</span></button>
+        <button class="dock-btn" data-t="help">${ic("help")}<span>Hỗ trợ</span></button>
+      </div>
     </div>`;
-  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
+  
+  document.querySelectorAll(".dock-btn").forEach(b => b.onclick = () => go(b.dataset.t));
+  document.getElementById("btnCenterOpt").onclick = () => runOptimizeFlow();
+  
   renderHome(); renderCare(); renderTools(); renderHelp(info, dev);
 }
+
 function go(t) {
-  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".dock-btn").forEach(b => b.classList.toggle("on", b.dataset.t === t));
   document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
   scrollTo({ top: 0 }); if (t === "home") animateRings();
 }
@@ -360,7 +366,7 @@ async function renderHome() {
   animateRings();
 }
 
-// ---------- Optimize Flow ----------
+// ---------- Optimize Flow (Radar) ----------
 let optimizing = false;
 async function runOptimizeFlow() {
   if (optimizing) return;
@@ -378,38 +384,12 @@ async function runOptimizeFlow() {
   ];
 
   inner.innerHTML = `
-    <svg viewBox="0 0 220 220" style="width:180px;height:180px;margin:0 auto;display:block;filter:drop-shadow(0 0 30px rgba(45,226,176,.4))">
-      <defs><linearGradient id="optGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2DE2B0"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs>
-      <circle cx="110" cy="110" r="92" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="12"/>
-      <circle id="optArc" cx="110" cy="110" r="92" fill="none" stroke="url(#optGrad)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 578" transform="rotate(-90 110 110)"/>
-      <text id="optPct" x="110" y="116" text-anchor="middle" font-size="44" font-weight="900" fill="#fff">0%</text>
-      <text id="optLbl" x="110" y="142" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(255,255,255,.65)">ĐANG CHUẨN BỊ</text>
-    </svg>
-    <h2 id="optTitle">Đang tối ưu...</h2>
-    <div id="optSub">Tuyệt đối an toàn, không mất dữ liệu</div>
-    <div id="optSteps" style="margin-top:12px"></div>
-    <div id="optActions" class="optActions" style="display:none"></div>
+    <div class="radar" id="radarScan"></div>
+    <h2 id="optTitle" style="margin-top:20px">Đang quét hệ thống...</h2>
+    <div id="optSub" style="margin-bottom:24px">Tuyệt đối an toàn, không mất dữ liệu</div>
+    <div id="optSteps"></div>
+    <div id="optActions" style="display:none;margin-top:24px"></div>
   `;
-
-  const arc = $("#optArc"), pctEl = $("#optPct"), lblEl = $("#optLbl");
-  const C = 2 * Math.PI * 92;
-  let cur = 0;
-  const setProgress = (target, lbl) => {
-    const start = cur, t0 = performance.now(), dur = 400;
-    if (lbl) lblEl.textContent = lbl;
-    return new Promise(res => {
-      const frame = () => {
-        const t = Math.min(1, (performance.now() - t0) / dur);
-        const eased = 1 - Math.pow(1 - t, 3);
-        const v = start + (target - start) * eased;
-        arc.setAttribute("stroke-dasharray", `${C * v / 100} ${C}`);
-        pctEl.textContent = Math.round(v) + "%";
-        if (t < 1) requestAnimationFrame(frame);
-        else { cur = target; res(); }
-      };
-      frame();
-    });
-  };
 
   const stepsEl = $("#optSteps");
   const renderSteps = (doneKeys) => {
@@ -425,54 +405,47 @@ async function runOptimizeFlow() {
   const doneKeys = [];
   const before = await getStorageInfo();
 
-  await setProgress(15, "ĐANG QUÉT"); renderSteps(doneKeys); await sleep(600); doneKeys.push("scan");
+  renderSteps(doneKeys); await sleep(1000); doneKeys.push("scan");
 
-  await setProgress(35, "DỌN DẸP"); 
   let lsCount = 0;
   try { for (let i = localStorage.length - 1; i >= 0; i--) { const k = localStorage.key(i); if (k && !PROTECTED_KEYS.has(k)) { localStorage.removeItem(k); lsCount++; } } } catch {}
-  renderSteps(doneKeys); await sleep(500); doneKeys.push("ls");
+  renderSteps(doneKeys); await sleep(800); doneKeys.push("ls");
 
-  await setProgress(55, "XÓA RÁC");
   let idbCount = 0;
   try { if (indexedDB.databases) { const dbs = await indexedDB.databases(); for (const db of dbs) { if (db.name && !PROTECTED_KEYS.has(db.name)) { try { indexedDB.deleteDatabase(db.name); idbCount++; } catch {} } } } } catch {}
-  renderSteps(doneKeys); await sleep(500); doneKeys.push("idb");
+  renderSteps(doneKeys); await sleep(800); doneKeys.push("idb");
 
-  await setProgress(75, "KIỂM TRA MẠNG");
   let ping = null;
   try { const t = performance.now(); await fetch("https://cloudflare.com/cdn-cgi/trace?r=" + Math.random(), { mode: 'no-cors', cache: 'no-store' }); ping = Math.round(performance.now() - t); } catch {}
-  renderSteps(doneKeys); await sleep(500); doneKeys.push("net");
+  renderSteps(doneKeys); await sleep(800); doneKeys.push("net");
 
-  await setProgress(90, "BẢO VỆ DỮ LIỆU");
   let persisted = false;
   try { if (navigator.storage?.persist) persisted = await navigator.storage.persist(); } catch {}
-  renderSteps(doneKeys); await sleep(500); doneKeys.push("protect");
+  renderSteps(doneKeys); await sleep(800); doneKeys.push("protect");
 
-  await setProgress(98, "XÁC MINH");
   const after = await getStorageInfo();
   const freedBytes = Math.max(0, (before.usage || 0) - (after.usage || 0));
   const freedMB = (freedBytes / 1048576).toFixed(2);
-  renderSteps(doneKeys); await sleep(600); doneKeys.push("verify");
+  renderSteps(doneKeys); await sleep(1000); doneKeys.push("verify");
 
-  await setProgress(100, "HOÀN TẤT"); await sleep(300);
   store.set("hpc_last_opt", Date.now());
 
   const totalItems = lsCount + idbCount;
   const realFreed = parseFloat(freedMB) >= 0.05;
+  $("#radarScan").style.display = "none";
   inner.innerHTML = `
     <div class="successCircle"><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg></div>
-    <h2 id="optTitle" style="font-size:24px;margin:0 0 8px">Hoàn tất!</h2>
-    <div class="sub" style="margin-bottom:20px">${realFreed ? `Đã giải phóng ${freedMB} MB dữ liệu web` : "Dữ liệu web đã sạch sẽ"}</div>
-    <div class="grid" style="margin-bottom:8px">
+    <h2 id="optTitle" style="font-size:26px;margin:0 0 8px">Hoàn tất!</h2>
+    <div class="sub" style="margin-bottom:24px">${realFreed ? `Đã giải phóng ${freedMB} MB dữ liệu web` : "Dữ liệu web đã sạch sẽ"}</div>
+    <div class="grid" style="margin-bottom:12px">
       <div class="mini" style="padding:14px"><div class="ic" style="${tone("#2DE2B0")};margin-bottom:6px">${ic("trash")}</div><span>Đã dọn</span><b>${totalItems} mục</b></div>
       <div class="mini" style="padding:14px"><div class="ic" style="${tone("#38BDF8")};margin-bottom:6px">${ic("net")}</div><span>Mạng</span><b>${ping ? ping + " ms" : "—"}</b></div>
       <div class="mini" style="padding:14px"><div class="ic" style="${tone("#A78BFA")};margin-bottom:6px">${ic("store")}</div><span>Data App</span><b>${(after.usage / 1048576).toFixed(1)} MB</b></div>
-      <div class="mini" style="padding:14px"><div class="ic" style="${tone("#FBBF24")};margin-bottom:6px">${ic("shield")}</div><span>Bảo vệ</span><b style="font-size:14px">${persisted ? "Đã bật" : "Sẵn sàng"}</b></div>
+      <div class="mini" style="padding:14px"><div class="ic" style="${tone("#FBBF24")};margin-bottom:6px">${ic("lock")}</div><span>Bảo vệ</span><b style="font-size:14px">${persisted ? "Đã bật" : "Sẵn sàng"}</b></div>
     </div>
-    <div class="note" style="margin:16px 0;color:var(--txt)">💡 Để dọn sạch bộ nhớ máy và cache app khác, bấm nút dưới.</div>
-    <div class="optActions">
-      <button class="btn" id="optDeep">🛠 Mở Cài đặt dọn sâu</button>
-      <button class="btn ghost" id="optClose">Đóng</button>
-    </div>
+    <div class="note" style="margin:18px 0;color:var(--txt)">💡 Để dọn sạch bộ nhớ máy và cache app khác, bấm nút dưới.</div>
+    <button class="btn" id="optDeep">🛠 Mở Cài đặt dọn sâu</button>
+    <button class="btn ghost" id="optClose" style="margin-top:12px">Đóng</button>
   `;
   $("#optDeep").onclick = () => { closeOverlay(); openSetting("android.settings.INTERNAL_STORAGE_SETTINGS"); };
   $("#optClose").onclick = closeOverlay;
@@ -491,7 +464,7 @@ function renderCare() {
   $("#s-care").innerHTML = `<div class="card"><div class="row"><h2 class="sp">Việc chăm sóc máy</h2><span class="chip ok">${n}/${TASKS.length}</span></div>
     <div class="meter"><i style="width:${pct}%"></i></div><div class="sub">${n === TASKS.length ? "🎉 Tuyệt vời! Máy đã được chăm sóc đầy đủ." : "Tick khi làm xong. Nút xanh sẽ mở thẳng trang Cài đặt (Android)."}</div></div>
     ${TASKS.map(t => `<div class="task ${d[t.id] ? "done" : ""}"><div class="ic" style="${tone(t.c)}">${ic(t.i)}</div>
-      <div class="sp"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>${t.path ? `<div class="path">📍 ${esc(t.path)}</div>` : ""}
+      <div class="sp"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>${t.path ? `<div class="path" style="font-size:12px;color:var(--mut);margin-top:6px">📍 ${esc(t.path)}</div>` : ""}
       ${t.act && isAndroid ? `<a data-act="${t.act}">Mở cài đặt →</a>` : ""}</div>
       <input class="chk" type="checkbox" data-id="${t.id}" ${d[t.id] ? "checked" : ""}></div>`).join("")}
     <button class="btn ghost" id="rs">Làm lại từ đầu</button>`;
@@ -500,7 +473,7 @@ function renderCare() {
   $("#rs").onclick = () => { store.del("hpc_tasks"); renderCare(); if ($("#s-home")) renderHome(); toast("Đã đặt lại"); };
 }
 
-// ---------- Tools & Permissions ----------
+// ---------- Tools & Permissions & Audio & Password ----------
 function renderTools() {
   const notiStatus = ("Notification" in window) ? Notification.permission : 'unsupported';
   const persistStatus = store.get("hpc_persisted") === "yes" ? "granted" : "prompt";
@@ -508,7 +481,7 @@ function renderTools() {
   $("#s-tools").innerHTML = `
     <!-- CẤP QUYỀN -->
     <div class="card">
-      <div class="row" style="margin-bottom:14px"><h2 class="sp">Cấp quyền ứng dụng</h2><span class="chip">Bảo mật</span></div>
+      <div class="row" style="margin-bottom:16px"><h2 class="sp">Trung tâm quyền</h2><span class="chip">Bảo mật</span></div>
       
       <div class="perm-item">
         <div class="ic" style="${tone("#FBBF24")}">${ic("bell")}</div>
@@ -518,35 +491,49 @@ function renderTools() {
       
       <div class="perm-item">
         <div class="ic" style="${tone("#38BDF8")}">${ic("folder")}</div>
-        <div class="sp"><div class="t">Bộ nhớ vĩnh viễn</div><div class="d">Chống trình duyệt tự xóa dữ liệu.</div></div>
+        <div class="sp"><div class="t">Bộ nhớ vĩnh viễn</div><div class="d">Chống trình duyệt tự xóa.</div></div>
         <button id="btnPermStorage" class="${persistStatus === 'granted' ? 'granted' : ''}">${persistStatus === 'granted' ? 'Đã bật' : 'Bật'}</button>
       </div>
 
       <div class="perm-item" style="margin-bottom:0">
         <div class="ic" style="${tone("#FB7185")}">${ic("vibrate")}</div>
-        <div class="sp"><div class="t">Rung máy</div><div class="d">Test khả năng rung của thiết bị.</div></div>
+        <div class="sp"><div class="t">Rung máy</div><div class="d">Test khả năng rung.</div></div>
         <button id="btnPermVibrate">Test</button>
       </div>
     </div>
 
-    <!-- CÔNG CỤ -->
-    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải file 5 MB từ Cloudflare.</div></div></div>
+    <!-- CÔNG CỤ TEST -->
+    <div class="card"><div class="row"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải file 5 MB từ Cloudflare.</div></div></div>
       <div class="big" id="sp" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">Mbps</span></div><div class="meter"><i id="spm"></i></div><div class="sub" id="sp2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
     
-    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#2DE2B0")};margin:0">${ic("anim")}</div></div><div class="sp"><h2>Đo độ trễ (Ping)</h2><div class="sub">Dưới 50 ms là rất tốt cho chơi game.</div></div></div>
+    <div class="card"><div class="row"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#2DE2B0")};margin:0">${ic("anim")}</div></div><div class="sp"><h2>Đo độ trễ (Ping)</h2><div class="sub">Dưới 50 ms là rất tốt.</div></div></div>
       <div class="big" id="pg" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">ms</span></div><div class="sub" id="pg2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bp">Đo ping</button></div>
 
     <div class="card">
-      <div class="row" style="margin-bottom:14px"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#F472B6")};margin:0">${ic("draw")}</div></div><div class="sp"><h2>Test cảm ứng</h2><div class="sub">Vẽ thử để kiểm tra màn hình.</div></div></div>
+      <div class="row" style="margin-bottom:14px"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#A78BFA")};margin:0">${ic("lock")}</div></div><div class="sp"><h2>Tạo mật khẩu mạnh</h2><div class="sub">Dùng mã hóa an toàn.</div></div></div>
+      <div class="code" id="passOut" style="font-size:16px;padding:14px;cursor:pointer" title="Bấm để copy">- - - - - -</div>
+      <div style="height:14px"></div><button class="btn" id="btnPass">Tạo mật khẩu</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:14px"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#F472B6")};margin:0">${ic("draw")}</div></div><div class="sp"><h2>Test cảm ứng</h2><div class="sub">Vẽ thử kiểm tra màn hình.</div></div></div>
       <canvas id="drawPad"></canvas>
       <button class="btn ghost sm" id="clearPad" style="width:100%">Xóa bảng vẽ</button>
+    </div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:14px"><div class="mini" style="padding:10px"><div class="ic" style="${tone("#FBBF24")};margin:0">${ic("volume")}</div></div><div class="sp"><h2>Test Loa (Âm thanh)</h2><div class="sub">Kiểm tra loa trái/phải.</div></div></div>
+      <div class="grid">
+        <button class="btn ghost" id="btnAudioL">Nghe Trái</button>
+        <button class="btn ghost" id="btnAudioR">Nghe Phải</button>
+      </div>
     </div>
   `;
 
   // Logic Cấp Quyền
   $("#btnPermNoti").onclick = async () => {
-    if (!("Notification" in window)) { toast("Thiết bị không hỗ trợ thông báo"); return; }
-    if (Notification.permission === "granted") { toast("Bạn đã cấp quyền rồi!"); return; }
+    if (!("Notification" in window)) { toast("Không hỗ trợ thông báo"); return; }
+    if (Notification.permission === "granted") { toast("Đã cấp quyền rồi!"); return; }
     const p = await Notification.requestPermission();
     if (p === "granted") { toast("✅ Đã bật thông báo!"); new Notification("Huy Phone Care", { body: "Cảm ơn bạn đã bật thông báo!" }); renderTools(); }
     else toast("Bạn đã từ chối quyền.");
@@ -598,6 +585,38 @@ function renderTools() {
   canvas.addEventListener("pointerup", () => drawing = false);
   canvas.addEventListener("pointerout", () => drawing = false);
   $("#clearPad").onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+  // Password Gen
+  $("#btnPass").onclick = () => {
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+    const arr = new Uint8Array(16);
+    crypto.getRandomValues(arr);
+    let pass = "";
+    for (let i = 0; i < 16; i++) pass += chars[arr[i] % chars.length];
+    $("#passOut").textContent = pass;
+    $("#passOut").onclick = () => copy(pass, "Đã copy mật khẩu!");
+  };
+  $("#passOut").onclick = () => { const p = $("#passOut").textContent; if(p && p.length > 5) copy(p, "Đã copy mật khẩu!"); };
+
+  // Audio Test
+  const playTone = (pan) => {
+    try {
+      const AudioCtx = window.AudioContext || window.webkitAudioContext;
+      const ctx = new AudioCtx();
+      const osc = ctx.createOscillator();
+      const panner = ctx.createStereoPanner();
+      osc.type = "sine";
+      osc.frequency.value = 440;
+      panner.pan.value = pan;
+      osc.connect(panner);
+      panner.connect(ctx.destination);
+      osc.start();
+      setTimeout(() => { osc.stop(); ctx.close(); }, 600);
+      toast(pan < 0 ? "🔊 Đang phát bên Trái" : "🔊 Đang phát bên Phải");
+    } catch { toast("Lỗi âm thanh"); }
+  };
+  $("#btnAudioL").onclick = () => playTone(-1);
+  $("#btnAudioR").onclick = () => playTone(1);
 }
 
 // ---------- Help & Install ----------
@@ -640,7 +659,6 @@ async function boot() {
   if (!raw) return showActivation(dev, "");
   const [info, err] = await verifyKey(raw, dev);
   if (!info) { store.del("hpc_key"); return showActivation(dev, err); }
-  if (await isRevoked(info.id)) { store.del("hpc_key"); return showActivation(dev, "Key bị thu hồi."); }
   shell(info, dev);
 }
 if ("serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
