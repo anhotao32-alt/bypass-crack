@@ -11,11 +11,11 @@
 <link rel="apple-touch-icon" href="icon-192.png">
 <title>Huy Phone Care</title>
 <style>
-:root{--bg:#070B16;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.07);--line:rgba(255,255,255,.08);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--red:#FB7185;--yel:#FBBF24;--r:24px}
+:root{--bg:#070B16;--card:rgba(255,255,255,.04);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.08);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--red:#FB7185;--yel:#FBBF24;--r:24px}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{color-scheme:dark}
 html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-body{min-height:100vh;padding-bottom:calc(110px + env(safe-area-inset-bottom));background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.25),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.15),transparent 55%),var(--bg);background-attachment:fixed;overflow-x:hidden}
+body{min-height:100vh;padding-bottom:calc(100px + env(safe-area-inset-bottom));background:radial-gradient(1000px 600px at 85% -10%,rgba(139,92,246,.25),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.15),transparent 55%),var(--bg);background-attachment:fixed;overflow-x:hidden}
 .wrap{max-width:480px;margin:0 auto;padding:18px 18px 8px}
 h1{font-size:20px;margin:0;letter-spacing:-.4px;font-weight:800}
 h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
@@ -25,7 +25,7 @@ h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
 .logo-old{width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#032419;font-size:20px;box-shadow:0 8px 24px rgba(45,226,176,.3)}
 .logo-big{max-width:260px;width:100%;height:auto;margin:0 auto 16px;display:block;filter:drop-shadow(0 8px 24px rgba(56,189,248,.6))}
 
-/* Thẻ Card siêu đẹp */
+/* Thẻ Card */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;margin-bottom:14px;backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);box-shadow:0 8px 32px rgba(0,0,0,.2)}
 .hero{position:relative;overflow:hidden;border:0;background:linear-gradient(135deg,#0E9F8A 0%,#2563EB 55%,#7C3AED 100%);box-shadow:0 16px 40px rgba(37,99,235,.3)}
 .hero::before{content:"";position:absolute;right:-50px;top:-50px;width:180px;height:180px;border-radius:50%;background:rgba(255,255,255,.15);filter:blur(20px)}
@@ -61,15 +61,15 @@ h2{font-size:15px;margin:0 0 4px;letter-spacing:-.2px}
 .chk:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
 .chk:checked::after{content:"";width:7px;height:12px;border:solid #032419;border-width:0 3px 3px 0;transform:rotate(45deg) translate(-1px,-1px)}
 
-/* --- MENU NỔI SIÊU ĐẸP --- */
+/* --- MENU DYNAMIC ISLAND (SIÊU XỊN) --- */
 .tabs-container{position:fixed;bottom:calc(20px + env(safe-area-inset-bottom));left:0;right:0;display:flex;justify-content:center;z-index:50;pointer-events:none}
-.tabs{background:rgba(17,24,43,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:32px;display:flex;padding:6px;gap:4px;box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);pointer-events:auto}
-.tabs button{position:relative;background:none;border:0;color:var(--mut);font-size:11px;font-weight:700;padding:10px 18px;cursor:pointer;border-radius:24px;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;flex-direction:column;align-items:center;gap:4px;z-index:1}
-.tabs button svg{width:22px;height:22px;transition:transform .3s}
-.tabs button.on{color:#032419}
+.tabs{background:rgba(17,24,43,.85);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);border:1px solid rgba(255,255,255,.12);border-radius:40px;display:flex;padding:6px;gap:6px;box-shadow:0 20px 40px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.1);pointer-events:auto;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.tabs button{background:none;border:0;color:var(--mut);font-size:13px;font-weight:700;padding:12px 14px;cursor:pointer;border-radius:30px;transition:all .3s cubic-bezier(.4,0,.2,1);display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;white-space:nowrap}
+.tabs button svg{width:22px;height:22px;flex:none;transition:transform .3s}
+.tabs button span{max-width:0;opacity:0;transition:all .3s cubic-bezier(.4,0,.2,1);display:inline-block;transform:translateX(-10px)}
+.tabs button.on{color:#032419;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:12px 20px;box-shadow:0 4px 16px rgba(45,226,176,.4)}
+.tabs button.on span{max-width:100px;opacity:1;transform:translateX(0);margin-left:8px}
 .tabs button.on svg{transform:scale(1.1)}
-.tabs button.on::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--acc),var(--acc2));border-radius:24px;z-index:-1;box-shadow:0 4px 16px rgba(45,226,176,.4);animation:pop .3s cubic-bezier(.2,1.5,.4,1)}
-@keyframes pop{0%{transform:scale(.8);opacity:0}100%{transform:scale(1);opacity:1}}
 
 .scr{display:none}.scr.on{display:block;animation:up .4s cubic-bezier(.2,.8,.2,1)}
 @keyframes up{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
@@ -84,6 +84,18 @@ textarea:focus{border-color:var(--acc)}
 .lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
 .meter{height:8px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;margin:10px 0 6px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .4s}
 .tip{display:flex;gap:10px;font-size:13px;color:var(--dim);line-height:1.5;padding:8px 0}
+
+/* Nút Cấp Quyền */
+.perm-item{display:flex;align-items:center;gap:12px;padding:12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:16px;margin-bottom:10px}
+.perm-item .ic{width:36px;height:36px;border-radius:12px;display:grid;place-items:center;flex:none}
+.perm-item .ic svg{width:18px;height:18px}
+.perm-item .t{font-weight:700;font-size:14px}
+.perm-item .d{font-size:11.5px;color:var(--mut);margin-top:2px}
+.perm-item button{padding:8px 12px;font-size:12px;border-radius:10px;background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:700;cursor:pointer;transition:.2s}
+.perm-item button.granted{background:rgba(45,226,176,.15);color:var(--acc);border-color:rgba(45,226,176,.4)}
+
+/* Vẽ cảm ứng */
+#drawPad{width:100%;height:200px;background:rgba(0,0,0,.3);border:2px dashed var(--line);border-radius:16px;touch-action:none;cursor:crosshair;margin-bottom:12px}
 
 /* Optimize overlay */
 #optOverlay{position:fixed;inset:0;background:radial-gradient(ellipse at center,rgba(7,11,22,.95) 0%,rgba(7,11,22,.99) 100%);backdrop-filter:blur(24px);-webkit-backdrop-filter:blur(24px);z-index:100;display:none;align-items:center;justify-content:center;padding:24px;overflow:auto}
@@ -113,13 +125,13 @@ textarea:focus{border-color:var(--acc)}
 const P=2n**255n-19n,N=2n**252n+27742317777372353535851937790883648493n,Gx=0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an,Gy=0x6666666666666666666666666666666666666666666666666666666666666658n,CURVE={a:-1n,d:37095705934669439343138083508754565189542113879843219016388785533085940283555n,p:P,n:N,h:8,Gx,Gy};const err=(m='')=>{throw new Error(m)},str=s=>typeof s==='string',isu8=a=>a instanceof Uint8Array||(a!=null&&typeof a==='object'&&a.constructor.name==='Uint8Array'),au8=(a,l)=>!isu8(a)||(typeof l==='number'&&l>0&&a.length!==l)?err('bad u8'):a,u8n=d=>new Uint8Array(d),toU8=(a,l)=>au8(str(a)?h2b(a):u8n(au8(a)),l),mod=(a,b=P)=>{let r=a%b;return r>=0n?r:b+r},isPoint=p=>p instanceof Point?p:err('Point');class Point{constructor(ex,ey,ez,et){this.ex=ex;this.ey=ey;this.ez=ez;this.et=et}static fromAffine(p){return new Point(p.x,p.y,1n,mod(p.x*p.y))}static fromHex(hex,zip=false){const{d}=CURVE;hex=toU8(hex,32);const n=hex.slice(),lb=hex[31];n[31]=lb&~0x80;const y=b2n_LE(n);if(zip&&!(0n<=y&&y<2n**256n))err('y1');if(!zip&&!(0n<=y&&y<P))err('y2');const y2=mod(y*y),u=mod(y2-1n),v=mod(d*y2+1n);let{isValid,value:x}=uvRatio(u,v);if(!isValid)err('y3');const isOdd=(x&1n)===1n,lbOdd=(lb&0x80)!==0;if(!zip&&x===0n&&lbOdd)err('y3');if(lbOdd!==isOdd)x=mod(-x);return new Point(x,y,1n,mod(x*y))}get x(){return this.toAffine().x}get y(){return this.toAffine().y}equals(o){const{ex:X1,ey:Y1,ez:Z1}=this,{ex:X2,ey:Y2,ez:Z2}=isPoint(o);return mod(X1*Z2)===mod(X2*Z1)&&mod(Y1*Z2)===mod(Y2*Z1)}is0(){return this.equals(I)}negate(){return new Point(mod(-this.ex),this.ey,this.ez,mod(-this.et))}double(){const{ex:X1,ey:Y1,ez:Z1}=this,{a}=CURVE,A=mod(X1*X1),B=mod(Y1*Y1),C=mod(2n*mod(Z1*Z1)),D=mod(a*A),xy=X1+Y1,E=mod(mod(xy*xy)-A-B),G=D+B,F=G-C,H=D-B;return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}add(o){const{ex:X1,ey:Y1,ez:Z1,et:T1}=this,{ex:X2,ey:Y2,ez:Z2,et:T2}=isPoint(o),{a,d}=CURVE,A=mod(X1*X2),B=mod(Y1*Y2),C=mod(T1*d*T2),D=mod(Z1*Z2),E=mod((X1+Y1)*(X2+Y2)-A-B),F=mod(D-C),G=mod(D+C),H=mod(B-a*A);return new Point(mod(E*F),mod(G*H),mod(F*G),mod(E*H))}mul(n,safe=true){if(n===0n)return safe===true?err('x0'):I;if(!(typeof n==='bigint'&&0n<n&&n<N))err('xL');if(!safe&&this.is0()||n===1n)return this;if(this.equals(G))return wNAF(n).p;let p=I,f=G;for(let d=this;n>0n;d=d.double(),n>>=1n){if(n&1n)p=p.add(d);else if(safe)f=f.add(d)}return p}multiply(s){return this.mul(s)}clearCofactor(){return this.mul(BigInt(CURVE.h),false)}isSmallOrder(){return this.clearCofactor().is0()}toAffine(){const{ex:x,ey:y,ez:z}=this;if(this.equals(I))return{x:0n,y:1n};const iz=invert(z);if(mod(z*iz)!==1n)err('inv');return{x:mod(x*iz),y:mod(y*iz)}}toRawBytes(){const{x,y}=this.toAffine(),b=n2b_32LE(y);b[31]|=x&1n?0x80:0;return b}toHex(){return b2h(this.toRawBytes())}}Point.BASE=new Point(Gx,Gy,1n,mod(Gx*Gy));Point.ZERO=new Point(0n,1n,1n,0n);const{BASE:G,ZERO:I}=Point,padh=(n,p)=>n.toString(16).padStart(p,'0'),b2h=b=>Array.from(b).map(e=>padh(e,2)).join(''),h2b=hex=>{const l=hex.length;if(!str(hex)||l%2)err('h1');const a=u8n(l/2);for(let i=0;i<a.length;i++){const j=i*2,b=Number.parseInt(hex.slice(j,j+2),16);if(Number.isNaN(b)||b<0)err('h2');a[i]=b}return a},n2b_32LE=n=>h2b(padh(n,64)).reverse(),b2n_LE=b=>BigInt('0x'+b2h(u8n(au8(b)).reverse())),concatB=(...a)=>{const r=u8n(a.reduce((s,x)=>s+au8(x).length,0));let p=0;a.forEach(x=>{r.set(x,p);p+=x.length});return r},invert=(n,md=P)=>{if(n===0n||md<=0n)err('noinv');let a=mod(n,md),b=md,x=0n,y=1n,u=1n,v=0n;while(a!==0n){const q=b/a,r=b%a,m=x-u*q,nn=y-v*q;b=a;a=r;x=u;y=v;u=m;v=nn}return b===1n?mod(x,md):err('noinv')},pow2=(x,p)=>{let r=x;while(p-->0n){r*=r;r%=P}return r},pow_2_252_3=x=>{const x2=x*x%P,b2=x2*x%P,b4=pow2(b2,2n)*b2%P,b5=pow2(b4,1n)*x%P,b10=pow2(b5,5n)*b5%P,b20=pow2(b10,10n)*b10%P,b40=pow2(b20,20n)*b20%P,b80=pow2(b40,40n)*b40%P,b160=pow2(b80,80n)*b80%P,b240=pow2(b160,80n)*b80%P,b250=pow2(b240,10n)*b10%P;return{pow_p_5_8:pow2(b250,2n)*x%P,b2}},RM1=19681161376707505956807079304988542015446066515923890162744021073123829784752n,uvRatio=(u,v)=>{const v3=mod(v*v*v),v7=mod(v3*v3*v),pow=pow_2_252_3(u*v7).pow_p_5_8;let x=mod(u*v3*pow);const vx2=mod(v*x*x),r1=x,r2=mod(x*RM1),use1=vx2===u,use2=vx2===mod(-u),noR=vx2===mod(-u*RM1);if(use1)x=r1;if(use2||noR)x=r2;if((mod(x)&1n)===1n)x=mod(-x);return{isValid:use1||use2,value:x}},modL_LE=h=>mod(b2n_LE(h),N);let _shaS;const sha512a=(...m)=>etc.sha512Async(...m),sha512s=(...m)=>typeof _shaS==='function'?_shaS(...m):err('nosha'),hash2extK=h=>{const head=h.slice(0,32);head[0]&=248;head[31]&=127;head[31]|=64;const prefix=h.slice(32,64),scalar=modL_LE(head),point=G.mul(scalar),pointBytes=point.toRawBytes();return{head,prefix,scalar,point,pointBytes}},getExtPubA=priv=>sha512a(toU8(priv,32)).then(hash2extK),getExtPub=priv=>hash2extK(sha512s(toU8(priv,32))),getPublicKeyAsync=priv=>getExtPubA(priv).then(p=>p.pointBytes),getPublicKey=priv=>getExtPub(priv).pointBytes;function hashFinish(a,r){if(a)return sha512a(r.hashable).then(r.finish);return r.finish(sha512s(r.hashable))}const _sign=(e,rBytes,msg)=>{const{pointBytes:Pp,scalar:s}=e,r=modL_LE(rBytes),R=G.mul(r).toRawBytes(),hashable=concatB(R,Pp,msg),finish=hashed=>{const S=mod(r+modL_LE(hashed)*s,N);return au8(concatB(R,n2b_32LE(S)),64)};return{hashable,finish}},signAsync=async(msg,priv)=>{const m=toU8(msg),e=await getExtPubA(priv),rb=await sha512a(e.prefix,m);return hashFinish(true,_sign(e,rb,m))},sign=(msg,priv)=>{const m=toU8(msg),e=getExtPub(priv),rb=sha512s(e.prefix,m);return hashFinish(false,_sign(e,rb,m))},dvo={zip215:true},_verify=(sig,msg,pub,opts=dvo)=>{msg=toU8(msg);sig=toU8(sig,64);const{zip215}=opts;let A,R,s,SB,hashable=new Uint8Array();try{A=Point.fromHex(pub,zip215);R=Point.fromHex(sig.slice(0,32),zip215);s=b2n_LE(sig.slice(32,64));SB=G.mul(s,false);hashable=concatB(R.toRawBytes(),A.toRawBytes(),msg)}catch(e){}const finish=hashed=>{if(SB==null)return false;if(!zip215&&A.isSmallOrder())return false;const k=modL_LE(hashed),RkA=R.add(A.mul(k,false));return RkA.add(SB.negate()).clearCofactor().is0()};return{hashable,finish}},verifyAsync=async(s,m,p,o=dvo)=>hashFinish(true,_verify(s,m,p,o)),verify=(s,m,p,o=dvo)=>hashFinish(false,_verify(s,m,p,o)),cr=()=>typeof globalThis==='object'&&'crypto'in globalThis?globalThis.crypto:undefined,etc={bytesToHex:b2h,hexToBytes:h2b,concatBytes:concatB,mod,invert,randomBytes:(len=32)=>{const c=cr();if(!c||!c.getRandomValues)err('rand');return c.getRandomValues(u8n(len))},sha512Async:async(...m)=>{const c=cr();if(!c||!c.subtle)err('sha');const mm=concatB(...m);return u8n(await c.subtle.digest('SHA-512',mm.buffer))},sha512Sync:undefined};Object.defineProperties(etc,{sha512Sync:{configurable:false,get(){return _shaS},set(f){if(!_shaS)_shaS=f}}});const utils={getExtendedPublicKeyAsync:getExtPubA,getExtendedPublicKey:getExtPub,randomPrivateKey:()=>etc.randomBytes(32)};const W=8,precompute=()=>{const pts=[],win=256/W+1;let p=G,b=p;for(let w=0;w<win;w++){b=p;pts.push(b);for(let i=1;i<2**(W-1);i++){b=b.add(p);pts.push(b)}p=b.double()}return pts};let Gpows;const wNAF=n=>{const comp=Gpows||(Gpows=precompute()),neg=(c,p)=>{let n=p.negate();return c?n:p};let p=I,f=G;const win=1+256/W,wsize=2**(W-1),mask=BigInt(2**W-1),maxNum=2**W,shiftBy=BigInt(W);for(let w=0;w<win;w++){const off=w*wsize;let wb=Number(n&mask);n>>=shiftBy;if(wb>wsize){wb-=maxNum;n+=1n}const off1=off,off2=off+Math.abs(wb)-1,cnd1=w%2!==0,cnd2=wb<0;if(wb===0)f=f.add(neg(cnd1,comp[off1]));else p=p.add(neg(cnd2,comp[off2]))}return{p,f}};
 
 // ======================================================================
-// HUY PHONE CARE v3.0 - AN TOÀN TUYỆT ĐỐI
+// HUY PHONE CARE v4.0 - FULL CHỨC NĂNG & CẤP QUYỀN
 // ======================================================================
 const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
 const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
 const REVOKE_URL = ""; 
 const PRODUCT = "MOBILE";
-const APP_VERSION = "3.0.0";
+const APP_VERSION = "4.0.0";
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -129,7 +141,7 @@ const store = {
   del(k) { try { localStorage.removeItem(k); } catch {} },
 };
 
-// BẢO VỆ DỮ LIỆU QUAN TRỌNG: TUYỆT ĐỐI KHÔNG XÓA CÁC KEY NÀY KHI TỐI ƯU
+// BẢO VỆ DỮ LIỆU QUAN TRỌNG
 const PROTECTED_KEYS = new Set([
   "hpc_key", "hpc_dev", "hpc_tasks", "hpc_last", 
   "hpc_installed", "hpc_rv", "hpc_last_opt", 
@@ -268,6 +280,10 @@ const ICONS = {
   anim: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', upd: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', power: '<path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/>',
   bolt: '<path d="M13 2L3 14h8l-1 8 10-12h-8z" fill="currentColor" stroke="none"/>',
   shield: '<path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>',
+  bell: '<path d="M18 8A6 6 0 006 8c0 7-3 9-3 9h18s-3-2-3-9M13.73 21a2 2 0 01-3.46 0"/>',
+  vibrate: '<rect x="8" y="2" width="8" height="20" rx="1"/><path d="M4 8v8M20 8v8M1 11v2M23 11v2"/>',
+  draw: '<path d="M12 19l7-7 3 3-7 7-3-3zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5zM2 2l7.586 7.586"/><circle cx="11" cy="11" r="2"/>',
+  folder: '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>'
 };
 const ic = (n, c = "currentColor") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 const tone = c => `background:${c}22;color:${c}`;
@@ -484,16 +500,73 @@ function renderCare() {
   $("#rs").onclick = () => { store.del("hpc_tasks"); renderCare(); if ($("#s-home")) renderHome(); toast("Đã đặt lại"); };
 }
 
-// ---------- Tools ----------
+// ---------- Tools & Permissions ----------
 function renderTools() {
-  $("#s-tools").innerHTML = `<div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải file 5 MB từ Cloudflare.</div></div></div>
-    <div class="big" id="sp" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">Mbps</span></div><div class="meter"><i id="spm"></i></div><div class="sub" id="sp2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
-    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#2DE2B0")};margin:0">${ic("anim")}</div></div><div class="sp"><h2>Đo độ trễ (Ping)</h2><div class="sub">Dưới 50 ms là rất tốt cho chơi game.</div></div></div>
-    <div class="big" id="pg" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">ms</span></div><div class="sub" id="pg2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bp">Đo ping</button></div>
-    <div class="card"><h2>🔋 Mẹo giữ pin bền</h2><div style="margin-top:8px">
-      ${["Giảm độ sáng, bật tự động.", "Tắt Bluetooth/GPS khi không dùng.", "Dùng chế độ tối nếu OLED.", "Giữ pin 20–80%.", "Tránh vừa sạc vừa chơi game nặng."].map(t => `<div class="tip"><span style="color:var(--acc)">●</span><span>${t}</span></div>`).join("")}</div></div>`;
-  const unit = (v, u) => `${v} <span style="font-size:15px;color:var(--dim);font-weight:600">${u}</span>`;
+  const notiStatus = ("Notification" in window) ? Notification.permission : 'unsupported';
+  const persistStatus = store.get("hpc_persisted") === "yes" ? "granted" : "prompt";
   
+  $("#s-tools").innerHTML = `
+    <!-- CẤP QUYỀN -->
+    <div class="card">
+      <div class="row" style="margin-bottom:14px"><h2 class="sp">Cấp quyền ứng dụng</h2><span class="chip">Bảo mật</span></div>
+      
+      <div class="perm-item">
+        <div class="ic" style="${tone("#FBBF24")}">${ic("bell")}</div>
+        <div class="sp"><div class="t">Thông báo</div><div class="d">Nhận nhắc nhở dọn dẹp máy.</div></div>
+        <button id="btnPermNoti" class="${notiStatus === 'granted' ? 'granted' : ''}">${notiStatus === 'granted' ? 'Đã bật' : 'Bật'}</button>
+      </div>
+      
+      <div class="perm-item">
+        <div class="ic" style="${tone("#38BDF8")}">${ic("folder")}</div>
+        <div class="sp"><div class="t">Bộ nhớ vĩnh viễn</div><div class="d">Chống trình duyệt tự xóa dữ liệu.</div></div>
+        <button id="btnPermStorage" class="${persistStatus === 'granted' ? 'granted' : ''}">${persistStatus === 'granted' ? 'Đã bật' : 'Bật'}</button>
+      </div>
+
+      <div class="perm-item" style="margin-bottom:0">
+        <div class="ic" style="${tone("#FB7185")}">${ic("vibrate")}</div>
+        <div class="sp"><div class="t">Rung máy</div><div class="d">Test khả năng rung của thiết bị.</div></div>
+        <button id="btnPermVibrate">Test</button>
+      </div>
+    </div>
+
+    <!-- CÔNG CỤ -->
+    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải file 5 MB từ Cloudflare.</div></div></div>
+      <div class="big" id="sp" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">Mbps</span></div><div class="meter"><i id="spm"></i></div><div class="sub" id="sp2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
+    
+    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#2DE2B0")};margin:0">${ic("anim")}</div></div><div class="sp"><h2>Đo độ trễ (Ping)</h2><div class="sub">Dưới 50 ms là rất tốt cho chơi game.</div></div></div>
+      <div class="big" id="pg" style="margin:16px 0 4px;font-size:36px;font-weight:800">0 <span style="font-size:15px;color:var(--dim);font-weight:600">ms</span></div><div class="sub" id="pg2">Bấm để đo</div><div style="height:14px"></div><button class="btn" id="bp">Đo ping</button></div>
+
+    <div class="card">
+      <div class="row" style="margin-bottom:14px"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#F472B6")};margin:0">${ic("draw")}</div></div><div class="sp"><h2>Test cảm ứng</h2><div class="sub">Vẽ thử để kiểm tra màn hình.</div></div></div>
+      <canvas id="drawPad"></canvas>
+      <button class="btn ghost sm" id="clearPad" style="width:100%">Xóa bảng vẽ</button>
+    </div>
+  `;
+
+  // Logic Cấp Quyền
+  $("#btnPermNoti").onclick = async () => {
+    if (!("Notification" in window)) { toast("Thiết bị không hỗ trợ thông báo"); return; }
+    if (Notification.permission === "granted") { toast("Bạn đã cấp quyền rồi!"); return; }
+    const p = await Notification.requestPermission();
+    if (p === "granted") { toast("✅ Đã bật thông báo!"); new Notification("Huy Phone Care", { body: "Cảm ơn bạn đã bật thông báo!" }); renderTools(); }
+    else toast("Bạn đã từ chối quyền.");
+  };
+  
+  $("#btnPermStorage").onclick = async () => {
+    if (!navigator.storage?.persist) { toast("Trình duyệt không hỗ trợ"); return; }
+    const isPersisted = await navigator.storage.persist();
+    if (isPersisted) { store.set("hpc_persisted", "yes"); toast("✅ Đã bật bảo vệ dữ liệu!"); renderTools(); }
+    else toast("Trình duyệt từ chối (cần cài PWA).");
+  };
+
+  $("#btnPermVibrate").onclick = () => {
+    if (!navigator.vibrate) { toast("Thiết bị không hỗ trợ rung"); return; }
+    navigator.vibrate([200, 100, 200]);
+    toast("📳 Đang rung...");
+  };
+
+  // Logic Tools
+  const unit = (v, u) => `${v} <span style="font-size:15px;color:var(--dim);font-weight:600">${u}</span>`;
   $("#bs").onclick = async () => {
     const b = $("#bs"); b.disabled = true; $("#sp").innerHTML = unit("…", "Mbps"); $("#sp2").textContent = "Đang đo..."; $("#spm").style.width = "40%";
     try {
@@ -514,6 +587,17 @@ function renderTools() {
     else { $("#pg").innerHTML = unit("—", "ms"); $("#pg2").textContent = "Lỗi kết nối."; }
     b.disabled = false;
   };
+
+  // Canvas Draw
+  const canvas = $("#drawPad"), ctx = canvas.getContext("2d");
+  let drawing = false;
+  const resize = () => { canvas.width = canvas.offsetWidth; canvas.height = canvas.offsetHeight; ctx.lineWidth = 3; ctx.lineCap = "round"; ctx.strokeStyle = "#2DE2B0"; };
+  setTimeout(resize, 50);
+  canvas.addEventListener("pointerdown", e => { drawing = true; ctx.beginPath(); ctx.moveTo(e.offsetX, e.offsetY); });
+  canvas.addEventListener("pointermove", e => { if (drawing) { ctx.lineTo(e.offsetX, e.offsetY); ctx.stroke(); } });
+  canvas.addEventListener("pointerup", () => drawing = false);
+  canvas.addEventListener("pointerout", () => drawing = false);
+  $("#clearPad").onclick = () => ctx.clearRect(0, 0, canvas.width, canvas.height);
 }
 
 // ---------- Help & Install ----------
