@@ -7,9 +7,9 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <link rel="manifest" href="manifest.webmanifest">
-<!-- Đã trỏ icon sang logo.png -->
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
+<!-- Trỏ icon chuẩn vuông cho trình duyệt và iOS -->
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
 <title>Huy Phone Care</title>
 <style>
 :root{--bg:#070B16;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.10);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--vio:#8B5CF6;--red:#FB7185;--yel:#FBBF24;--r:22px}
@@ -21,7 +21,7 @@ body{min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));ba
 h1{font-size:21px;margin:0;letter-spacing:-.3px}h2{font-size:16px;margin:0 0 4px;letter-spacing:-.2px}
 .sub{color:var(--dim);font-size:13px;margin:2px 0 0}
 .top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
-/* CSS cho logo ảnh */
+/* CSS cho logo hiển thị trong app */
 .logo-img{height:40px;width:auto;object-fit:contain;filter:drop-shadow(0 4px 12px rgba(56,189,248,.5))}
 .logo-big{max-width:280px;width:100%;height:auto;margin:0 auto 16px;display:block;filter:drop-shadow(0 8px 24px rgba(56,189,248,.6))}
 .logo-old{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#032419;font-size:21px;box-shadow:0 8px 24px rgba(45,226,176,.35)}
@@ -110,7 +110,7 @@ const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
 const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
 const REVOKE_URL = "";
 const PRODUCT = "MOBILE";
-const APP_VERSION = "2.0.1";
+const APP_VERSION = "2.0.3";
 
 const $ = (s, r = document) => r.querySelector(s);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
@@ -166,8 +166,9 @@ const expText = i => !i.exp ? "Vĩnh viễn" : (() => { const d = Math.floor((i.
 function showActivation(dev, reason) {
   $("#app").innerHTML = `<div class="wrap lock">
     <div style="text-align:center;margin-bottom:22px">
-      <!-- Đã thay bằng ảnh logo -->
-      <img src="logo.png" alt="GHUY Logo" class="logo-big">
+      <img src="logo.png" alt="GHUY Logo" class="logo-big" onerror="this.style.display='none'; document.getElementById('fallbackBig').style.display='grid';">
+      <div id="fallbackBig" class="logo-old" style="display:none; width:72px; height:72px; font-size:34px; border-radius:24px; margin:0 auto 16px;">H</div>
+      
       <div class="sub" style="font-size:15px;font-weight:700;color:var(--txt)">Kích hoạt để bắt đầu</div>
     </div>
     ${reason ? `<div class="card" style="border-color:rgba(251,191,36,.5)"><b style="color:var(--yel)">⚠️ ${esc(reason)}</b></div>` : ""}
@@ -278,8 +279,9 @@ const TABS = [["home", "Tổng quan"], ["care", "Chăm sóc"], ["tools", "Công 
 function shell(info, dev) {
   $("#app").innerHTML = `<div class="wrap">
     <div class="top">
-      <!-- Đã thay bằng ảnh logo nhỏ ở header -->
-      <img src="logo.png" alt="GHUY" class="logo-img">
+      <img src="logo.png" alt="GHUY" class="logo-img" onerror="this.style.display='none'; document.getElementById('fallbackHeader').style.display='grid';">
+      <div id="fallbackHeader" class="logo-old" style="display:none">H</div>
+
       <div class="sp"><h1>Huy Phone Care</h1><div class="sub">Xin chào, ${esc(info.name || "bạn")} 👋</div></div>
       <span class="chip ok">MOBILE</span>
     </div>
