@@ -1,0 +1,55 @@
+HUY PHONE CARE PRO (ANDROID) - CÁCH TẠO FILE APK (không cần cài gì vào máy tính)
+===============================================================================
+GitHub sẽ tự "build" ra file APK cho bạn. Làm 1 lần, sau này sửa gì chỉ cần upload lại.
+
+BƯỚC 1. Tạo kho (repo) RIÊNG TƯ (PRIVATE)
+  - github.com -> nút "+" -> New repository
+  - Tên: huyphonecare-android   |  chọn **Private**  (QUAN TRỌNG, vì trong đó có chìa khóa ký app)
+  - Bấm Create repository.
+
+BƯỚC 2. Upload dự án
+  - Giải nén file zip này ra 1 thư mục.
+  - Vào repo -> "uploading an existing file" -> KÉO TOÀN BỘ nội dung bên trong thư mục (gồm app, .github, build.gradle, settings.gradle, gradle.properties) thả vào.
+  - Bấm "Commit changes".
+  - Nếu thư mục ".github" không lên (do bị ẩn): vào Add file -> Create new file, gõ tên
+        .github/workflows/build.yml
+    rồi dán nội dung file build.yml trong zip vào, bấm Commit.
+
+BƯỚC 3. Lấy APK
+  - Tab "Actions" -> chạy "Build APK" (đợi 3-6 phút, dấu tick xanh là xong).
+  - Bấm vào lần chạy đó -> kéo xuống mục "Artifacts" -> tải "HuyPhoneCare-APK" (file zip, bên trong có app-release.apk).
+  - Nếu dấu X đỏ: bấm vào lần chạy, copy dòng lỗi gửi cho mình.
+
+BƯỚC 4. Cài lên điện thoại
+  - Chép APK sang điện thoại, mở file, cho phép "Cài ứng dụng không rõ nguồn gốc".
+  - Máy có thể hiện cảnh báo Play Protect vì app xin quyền quản lý tệp -> chọn "Vẫn cài đặt".
+  - Mở app -> nhập key (tạo bằng keygen, chọn gói MOBILE) -> vào tab "Cài đặt" -> bấm "Cấp tất cả lần lượt".
+
+CÁC CHỨC NĂNG CHÍNH (không cần root)
+  - Tối ưu 1 chạm có 2 chế độ: NHANH (~10 giây) và MẠNH (thêm Quét sâu xóa cache + Ngủ đông app + tinh chỉnh nâng cao, 1-3 phút).
+  - Tối ưu 1 chạm: dọn rác an toàn -> Thùng rác 7 ngày, dừng app nền, hoạt ảnh nhanh, phân tích app.
+  - Quét sâu: tự bấm "Xóa bộ nhớ đệm" cho từng app, hoặc "Ngủ đông" (Buộc dừng). Cần bật Dịch vụ trợ năng 1 lần.
+    Không bao giờ bấm "Xóa dữ liệu". Tốt nhất trên Samsung/Pixel; Xiaomi/Oppo có thể bỏ qua một số app.
+  - Dọn dẹp: rác, file lớn, file trùng, ảnh chụp màn hình cũ, Thùng rác.
+  - Bảo mật: khóa màn hình, bản vá, trợ năng lạ, app cài ngoài kho, app xin nhiều quyền (KHÔNG phải diệt virus).
+  - Bộ nhớ, thời gian dùng, tiết kiệm pin 1 chạm, kiểm tra máy (11 bài), đo mạng.
+  - Khi khách cài: Cài đặt -> "Cấp tất cả lần lượt" (5 quyền).
+
+LƯU Ý KHI BÁN
+  - Key MOBILE dùng được cả bản web lẫn bản APK. Muốn bán APK giá cao hơn, cứ tạo key MOBILE và chỉ gửi file APK cho khách đã trả.
+  - File APK gửi cho khách phải ký bằng ĐÚNG chìa khóa này (huy.keystore), nếu không khách phải gỡ app cũ mới cài bản mới được và sẽ mất kích hoạt.
+  - KHÔNG để repo ở chế độ Public.
+  - Chưa thử trên điện thoại thật: hãy tự cài thử trên máy của bạn trước khi bán.
+
+
+=== BẢN GIAO DIỆN TÍM "ĐÊM MƯA" - TÍNH NĂNG MỚI ===
+- Giao diện tím, nền mưa (tắt được trong Quyền & cài đặt > Hiệu ứng mưa). Khi bấm Tối ưu, mưa chuyển thành "bão".
+- Nhật ký tối ưu dạng dòng lệnh hệ thống (OK / BỎ QUA).
+- Game Booster: dừng app nền, (tùy chọn) bật Không làm phiền, rồi mở game. Quay lại app là tự trả về như cũ.
+- DNS nhanh & chặn quảng cáo: Cloudflare / Google / AdGuard. Cần cấp 1 lần qua máy tính:
+  adb shell pm grant vn.huyvip.phonecare android.permission.WRITE_SECURE_SETTINGS
+  Có nút khôi phục mặc định.
+- Làm mát máy: dừng app nền + vẽ đồ thị nhiệt độ pin 1 phút. (Không điều khiển được quạt/CPU, Android không cho.)
+- Thông tin hệ thống: phần cứng, pin (chu kỳ sạc, dung lượng ước tính), thời gian bật máy, nút copy gửi shop.
+
+LƯU Ý TRUNG THỰC: chưa chạy thử trên điện thoại thật. Hãy cài thử trên 1-2 máy của bạn trước khi bán.
