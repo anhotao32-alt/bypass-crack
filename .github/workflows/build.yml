@@ -18,4 +18,3 @@ jobs:
         with:
           name: HuyPhoneCare-APK
           path: app/build/outputs/apk/release/*.apk
-
