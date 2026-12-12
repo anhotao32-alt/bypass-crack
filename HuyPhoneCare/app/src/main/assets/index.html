@@ -1,0 +1,1205 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070B16">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Huy Phone Care</title>
+<style>
+:root{--bg:#070B16;--card:rgba(255,255,255,.055);--card2:rgba(255,255,255,.08);--line:rgba(255,255,255,.10);--txt:#F4F7FB;--dim:#A3B1C6;--mut:#6F7F99;--acc:#2DE2B0;--acc2:#38BDF8;--vio:#8B5CF6;--red:#FB7185;--yel:#FBBF24;--r:22px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{color-scheme:dark}
+html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+body{min-height:100vh;padding-bottom:calc(96px + env(safe-area-inset-bottom));
+ background:radial-gradient(900px 500px at 85% -10%,rgba(139,92,246,.28),transparent 60%),radial-gradient(800px 500px at -10% 10%,rgba(45,226,176,.20),transparent 55%),var(--bg);background-attachment:fixed}
+.wrap{max-width:480px;margin:0 auto;padding:18px 16px 8px}
+h1{font-size:21px;margin:0;letter-spacing:-.3px}h2{font-size:16px;margin:0 0 4px;letter-spacing:-.2px}
+.sub{color:var(--dim);font-size:13px;margin:2px 0 0}
+.top{display:flex;align-items:center;gap:12px;margin:2px 0 18px}
+.logo{width:46px;height:46px;border-radius:15px;background:linear-gradient(135deg,var(--acc),var(--acc2));display:grid;place-items:center;font-weight:900;color:#032419;font-size:21px;box-shadow:0 8px 24px rgba(45,226,176,.35)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:12px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
+.hero{position:relative;overflow:hidden;border:0;padding:20px;background:linear-gradient(135deg,#0E9F8A 0%,#2563EB 55%,#7C3AED 100%);box-shadow:0 18px 40px rgba(37,99,235,.35)}
+.hero:before{content:"";position:absolute;right:-60px;top:-60px;width:200px;height:200px;border-radius:50%;background:rgba(255,255,255,.12)}
+.hero:after{content:"";position:absolute;left:-40px;bottom:-70px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.08)}
+.hero>*{position:relative;z-index:1}
+.btn{appearance:none;border:0;border-radius:15px;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:800;font-size:15px;padding:14px 18px;cursor:pointer;width:100%;transition:transform .12s,filter .12s;box-shadow:0 8px 22px rgba(45,226,176,.25)}
+.btn:active{transform:scale(.97)}.btn.sm{width:auto;padding:10px 16px;font-size:13px}
+.btn.white{background:#fff;color:#1E3A8A;box-shadow:0 8px 20px rgba(0,0,0,.2)}
+.btn.ghost{background:var(--card2);color:var(--txt);box-shadow:none;border:1px solid var(--line)}
+.btn.red{background:rgba(251,113,133,.12);color:var(--red);border:1px solid rgba(251,113,133,.4);box-shadow:none}
+.btn:disabled{opacity:.55}
+.row{display:flex;align-items:center;gap:14px}.sp{flex:1;min-width:0}
+.ring{width:128px;height:128px;flex:none;filter:drop-shadow(0 6px 18px rgba(0,0,0,.25))}
+.ring .arc{transition:stroke-dasharray 1.1s cubic-bezier(.2,.8,.2,1)}
+.big{font-size:38px;font-weight:800;letter-spacing:-1px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mini{background:var(--card2);border:1px solid var(--line);border-radius:16px;padding:12px 12px 13px;position:relative}
+.mini .ic{width:30px;height:30px;border-radius:10px;display:grid;place-items:center;margin-bottom:8px}
+.mini .ic svg{width:17px;height:17px}
+.mini span{font-size:11.5px;color:var(--dim)}.mini b{display:block;font-size:17px;margin-top:2px;letter-spacing:-.2px}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.1);overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;border-radius:9px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .9s cubic-bezier(.2,.8,.2,1)}
+.chip{display:inline-block;font-size:11px;font-weight:800;padding:4px 10px;border-radius:99px;background:var(--card2);color:var(--dim);border:1px solid var(--line)}
+.chip.ok{background:rgba(45,226,176,.14);color:var(--acc);border-color:rgba(45,226,176,.35)}
+.task{display:flex;gap:12px;align-items:flex-start;padding:14px;border-radius:18px;background:var(--card2);border:1px solid var(--line);margin-bottom:10px;transition:.2s}
+.task.done{opacity:.62}.task.done .t{text-decoration:line-through;text-decoration-color:var(--mut)}
+.task .ic{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;flex:none}.task .ic svg{width:21px;height:21px}
+.task .t{font-weight:700;font-size:14.5px}.task .d{font-size:12.5px;color:var(--dim);margin-top:3px;line-height:1.5}
+.task .path{font-size:11px;color:var(--mut);margin-top:6px}
+.task a{display:inline-block;margin-top:9px;font-size:12px;font-weight:800;color:#032419;text-decoration:none;background:linear-gradient(135deg,var(--acc),var(--acc2));padding:7px 13px;border-radius:99px}
+.chk{appearance:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--mut);flex:none;margin:2px 0 0;cursor:pointer;display:grid;place-items:center;transition:.2s;background:transparent}
+.chk:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}
+.chk:checked:after{content:"";width:6px;height:11px;border:solid #032419;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}
+.tabs{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(448px,calc(100% - 28px));background:rgba(17,24,43,.82);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:26px;display:flex;padding:7px;z-index:5;box-shadow:0 14px 40px rgba(0,0,0,.45)}
+.tabs button{flex:1;background:none;border:0;color:var(--mut);font-size:10.5px;font-weight:700;padding:8px 0 7px;cursor:pointer;border-radius:20px;transition:.2s}
+.tabs button svg{display:block;width:22px;height:22px;margin:0 auto 3px}
+.tabs button.on{color:#032419;background:linear-gradient(135deg,var(--acc),var(--acc2))}
+.scr{display:none}.scr.on{display:block;animation:up .35s cubic-bezier(.2,.8,.2,1)}
+@keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+textarea{width:100%;background:rgba(0,0,0,.28);color:var(--txt);border:1px solid var(--line);border-radius:14px;padding:12px;font:inherit;font-size:12.5px;min-height:96px;resize:vertical;font-family:ui-monospace,Consolas,monospace;outline:0}
+textarea:focus{border-color:var(--acc)}
+.code{font-family:ui-monospace,Consolas,monospace;font-size:21px;letter-spacing:1.5px;text-align:center;background:rgba(0,0,0,.28);border:1px dashed rgba(45,226,176,.5);padding:16px;border-radius:16px;font-weight:800;color:var(--acc)}
+.msg{font-size:13px;margin-top:10px;min-height:18px}.err{color:var(--red)}.good{color:var(--acc)}
+.note{font-size:12px;color:var(--mut);line-height:1.55;margin-top:10px}
+.step{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;font-weight:900;font-size:12px;margin-right:8px}
+#toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(10px);background:rgba(17,24,43,.95);border:1px solid var(--line);padding:11px 18px;border-radius:99px;font-size:13px;opacity:0;pointer-events:none;transition:.25s;z-index:9;max-width:90%}
+#toast.show{opacity:1;transform:translateX(-50%)}
+.lock{min-height:100vh;display:flex;flex-direction:column;justify-content:center}
+.meter{height:10px;border-radius:99px;background:rgba(255,255,255,.1);overflow:hidden;margin:8px 0 4px}.meter i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--acc),var(--acc2));transition:width .3s}
+.tip{display:flex;gap:10px;font-size:13px;color:var(--dim);line-height:1.5;padding:7px 0}
+.ov{position:fixed;inset:0;z-index:50;background:var(--bg);background-image:radial-gradient(700px 400px at 90% -10%,rgba(139,92,246,.25),transparent 60%);display:flex;flex-direction:column;animation:up .25s}
+.ovh{display:flex;align-items:center;gap:12px;padding:14px 16px;border-bottom:1px solid var(--line);font-size:16px}
+.ovh .x{width:36px;height:36px;border-radius:12px;border:1px solid var(--line);background:var(--card2);color:var(--txt);font-size:16px;cursor:pointer}
+.ovb{flex:1;overflow:auto;padding:16px;max-width:480px;width:100%;margin:0 auto}
+.tgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tt{position:relative;text-align:left;background:var(--card2);border:1px solid var(--line);border-radius:18px;padding:14px;color:var(--txt);cursor:pointer;font:inherit;transition:transform .12s}
+.tt:active{transform:scale(.97)}.tt .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;margin-bottom:9px}.tt .ic svg{width:20px;height:20px}
+.tt b{display:block;font-size:14px}.tt span.s{font-size:11.5px;color:var(--dim);line-height:1.35;display:block;margin-top:2px}
+.dot{position:absolute;top:12px;right:12px;width:10px;height:10px;border-radius:50%;background:var(--mut)}.dot.pass{background:var(--acc);box-shadow:0 0 10px var(--acc)}.dot.fail{background:var(--red);box-shadow:0 0 10px var(--red)}
+.vd{display:flex;gap:10px;margin-top:16px}.vd .btn{flex:1}
+.bigv{font-size:44px;font-weight:800;letter-spacing:-1px;text-align:center;margin:12px 0 4px}
+.chart{display:flex;align-items:flex-end;gap:6px;height:70px;margin:12px 0 4px}.chart i{flex:1;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--acc2),var(--acc));min-height:4px;position:relative}
+.chart i em{position:absolute;top:-16px;left:50%;transform:translateX(-50%);font-style:normal;font-size:9.5px;color:var(--dim);white-space:nowrap}
+.pr{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--line);font-size:14px}.pr:first-child{border-top:0}
+.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:99px}.b-g{background:rgba(45,226,176,.15);color:var(--acc)}.b-y{background:rgba(251,191,36,.15);color:var(--yel)}.b-r{background:rgba(251,113,133,.15);color:var(--red)}
+details{background:var(--card2);border:1px solid var(--line);border-radius:16px;margin-bottom:8px;overflow:hidden}
+details summary{padding:13px 14px;font-weight:700;font-size:14px;cursor:pointer;list-style:none;display:flex;align-items:center;gap:10px}
+details summary::-webkit-details-marker{display:none}details summary:after{content:"›";margin-left:auto;color:var(--mut);font-size:20px;transition:.2s}details[open] summary:after{transform:rotate(90deg)}
+details .in{padding:0 14px 14px;font-size:13px;color:var(--dim);line-height:1.6}details .in ol{margin:6px 0 0;padding-left:20px}details .in li{margin:4px 0}
+.warn{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:var(--yel);border-radius:12px;padding:9px 12px;font-size:12.5px;margin-top:8px;line-height:1.5}
+.safe{display:flex;gap:12px;align-items:flex-start;background:rgba(45,226,176,.08);border-color:rgba(45,226,176,.3)}
+.sc{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}.sc a{display:block;text-align:center;text-decoration:none;color:var(--txt);font-size:11px;font-weight:600;background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:11px 4px}
+.sc a svg{display:block;width:22px;height:22px;margin:0 auto 5px}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0 10px}.chips button{border:1px solid var(--line);background:var(--card2);color:var(--dim);border-radius:99px;padding:7px 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}.chips button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419;border-color:transparent}
+.cells{display:grid;grid-template-columns:repeat(8,1fr);gap:3px;touch-action:none;user-select:none}.cells div{aspect-ratio:1/1.35;border-radius:5px;background:var(--card2)}.cells div.h{background:var(--acc)}
+.live{font-family:ui-monospace,Consolas,monospace;font-size:13px;line-height:1.9;background:rgba(0,0,0,.25);border-radius:14px;padding:12px;margin-top:10px}
+video{width:100%;border-radius:16px;background:#000;margin-top:10px;max-height:60vh}
+.tabs button{font-size:9.5px}
+/* ===== Bản Android (có HuyNative) ===== */
+body.nat::before,body.nat::after{content:"";position:fixed;z-index:-1;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+body.nat::before{width:320px;height:320px;left:-90px;top:8%;background:#0ea5a0;animation:fl1 14s ease-in-out infinite alternate}
+body.nat::after{width:300px;height:300px;right:-80px;bottom:12%;background:#6d28d9;animation:fl2 17s ease-in-out infinite alternate}
+@keyframes fl1{to{transform:translate(70px,120px) scale(1.2)}}@keyframes fl2{to{transform:translate(-80px,-110px) scale(1.15)}}
+.seg{display:flex;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px;margin-bottom:12px;overflow-x:auto}
+.seg button{flex:1;white-space:nowrap;background:none;border:0;color:var(--dim);font:inherit;font-size:12.5px;font-weight:700;padding:9px 10px;border-radius:12px;cursor:pointer;transition:.2s}
+.seg button.on{background:linear-gradient(135deg,var(--acc),var(--acc2));color:#032419}
+.ss{display:none}.ss.on{display:block;animation:up .3s}
+/* orb */
+.orbwrap{display:grid;place-items:center;padding:8px 0 4px}
+.orb{position:relative;width:236px;height:236px;border-radius:50%;cursor:pointer;-webkit-user-select:none;user-select:none}
+.orb .ra,.orb .rb{position:absolute;inset:0;border-radius:50%}
+.orb .ra{background:conic-gradient(from 0deg,var(--acc),var(--acc2),var(--vio),var(--acc));-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));mask:radial-gradient(farthest-side,transparent calc(100% - 7px),#000 calc(100% - 6px));animation:spin 7s linear infinite;filter:drop-shadow(0 0 14px rgba(45,226,176,.55))}
+.orb .rb{inset:14px;background:conic-gradient(from 180deg,transparent,rgba(56,189,248,.5),transparent 60%);-webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));animation:spin 4s linear infinite reverse}
+.orb .core{position:absolute;inset:30px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 30% 25%,#34f0c2,#0ea5a0 45%,#2563eb 100%);box-shadow:0 0 50px rgba(45,226,176,.45),inset 0 -10px 30px rgba(0,0,0,.25);animation:pulse 2.6s ease-in-out infinite;color:#032419}
+.orb .ol{font-size:25px;font-weight:900;letter-spacing:.5px;line-height:1.05}.orb .os{font-size:12px;font-weight:800;letter-spacing:3px;margin-top:4px;opacity:.8}
+.orb .pc{font-size:38px;font-weight:900;line-height:1}
+.orb:active .core{transform:scale(.96)}
+.orb.run .ra{animation-duration:1.4s}.orb.run .rb{animation-duration:.9s}.orb.run .core{animation:none;background:radial-gradient(circle at 30% 25%,#7dd3fc,#2563eb 60%,#6d28d9)}
+.orb.done .core{background:radial-gradient(circle at 30% 25%,#86efac,#16a34a 70%);animation:pop .6s}
+@keyframes spin{to{transform:rotate(360deg)}}@keyframes pulse{50%{transform:scale(1.035);box-shadow:0 0 70px rgba(45,226,176,.65),inset 0 -10px 30px rgba(0,0,0,.25)}}@keyframes pop{0%{transform:scale(.8)}60%{transform:scale(1.08)}100%{transform:scale(1)}}
+.stp{display:flex;align-items:center;gap:12px;padding:11px 4px;border-top:1px solid var(--line);font-size:14px;opacity:.45;transition:.3s}.stp:first-child{border-top:0}
+.stp.on,.stp.ok,.stp.sk{opacity:1}
+.stp .si{width:26px;height:26px;border-radius:50%;flex:none;display:grid;place-items:center;border:2px solid var(--mut);font-size:13px;font-weight:900}
+.stp.on .si{border-color:var(--acc2);border-top-color:transparent;animation:spin .8s linear infinite}
+.stp.ok .si{background:var(--acc);border-color:var(--acc);color:#032419;animation:pop .4s}.stp.sk .si{border-color:var(--yel);color:var(--yel)}
+.stp small{display:block;color:var(--dim);font-size:12px;margin-top:2px}
+.bigres{font-size:46px;font-weight:900;letter-spacing:-1.5px;text-align:center;background:linear-gradient(135deg,var(--acc),var(--acc2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.kv{display:flex;justify-content:space-between;gap:10px;padding:9px 0;border-top:1px solid var(--line);font-size:13.5px}.kv:first-child{border-top:0}.kv span{color:var(--dim)}.kv b{text-align:right}
+.perm{display:flex;gap:12px;align-items:center;padding:12px 0;border-top:1px solid var(--line)}.perm:first-child{border-top:0}
+.perm .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;flex:none}.perm .ic svg{width:20px;height:20px}
+.perm b{font-size:14px}.perm .d{font-size:12px;color:var(--dim);line-height:1.45;margin-top:2px}
+.perm .btn{width:auto;padding:9px 14px;font-size:12.5px}
+.row2{display:flex;gap:12px;align-items:center;padding:11px 0;border-top:1px solid var(--line)}.row2:first-child{border-top:0}
+.av{width:42px;height:42px;border-radius:13px;flex:none;display:grid;place-items:center;font-weight:900;font-size:17px;color:#fff}
+.row2 .nm{font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.row2 .sm{font-size:11.5px;color:var(--dim);margin-top:2px;line-height:1.4}
+.mb{border:1px solid var(--line);background:var(--card2);color:var(--txt);border-radius:10px;padding:7px 10px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}.mb.red{color:var(--red);border-color:rgba(251,113,133,.4)}.mb.on{background:rgba(45,226,176,.18);color:var(--acc);border-color:rgba(45,226,176,.5)}
+.cb{appearance:none;width:24px;height:24px;border-radius:8px;border:2px solid var(--mut);flex:none;cursor:pointer;display:grid;place-items:center;background:transparent}.cb:checked{background:linear-gradient(135deg,var(--acc),var(--acc2));border-color:transparent}.cb:checked:after{content:"";width:5px;height:10px;border:solid #032419;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px)}.cb:disabled{opacity:.4}
+.search{width:100%;background:var(--card2);border:1px solid var(--line);color:var(--txt);border-radius:14px;padding:12px 14px;font:inherit;font-size:14px;outline:0;margin-bottom:10px}.search:focus{border-color:var(--acc)}
+.donut{position:relative;width:150px;height:150px;margin:6px auto}.donut svg{width:100%;height:100%;transform:rotate(-90deg)}.donut .c{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.cf{position:fixed;inset:0;z-index:80;pointer-events:none}
+.radar{position:relative;width:150px;height:150px;margin:6px auto;border-radius:50%;border:2px solid rgba(56,189,248,.35);background:radial-gradient(circle,rgba(56,189,248,.12),transparent 70%)}
+.radar:before{content:"";position:absolute;inset:0;border-radius:50%;background:conic-gradient(from 0deg,rgba(45,226,176,.65),transparent 35%);animation:spin 1.3s linear infinite}
+.radar:after{content:"";position:absolute;inset:36px;border-radius:50%;border:1px solid rgba(56,189,248,.3)}
+.cmd{font-family:ui-monospace,Consolas,monospace;font-size:11.5px;background:rgba(0,0,0,.35);border:1px dashed var(--line);border-radius:12px;padding:10px;word-break:break-all;margin:8px 0;color:var(--acc)}
+@media (prefers-reduced-motion:reduce){body.nat::before,body.nat::after,.orb .ra,.orb .rb,.orb .core{animation:none!important}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="toast"></div>
+
+<script type="module">
+/*! noble-ed25519 - MIT License (c) 2019 Paul Miller (paulmillr.com) */
+const P = 2n ** 255n - 19n; // ed25519 is twisted edwards curve
+const N = 2n ** 252n + 27742317777372353535851937790883648493n; // curve's (group) order
+const Gx = 0x216936d3cd6e53fec0a4e231fdd6dc5c692cc7609525a7b2c9562d608f25d51an; // base point x
+const Gy = 0x6666666666666666666666666666666666666666666666666666666666666658n; // base point y
+const CURVE = {
+    a: -1n, // where a=-1, d = -(121665/121666) == -(121665 * inv(121666)) mod P
+    d: 37095705934669439343138083508754565189542113879843219016388785533085940283555n,
+    p: P, n: N, h: 8, Gx, Gy // field prime, curve (group) order, cofactor
+};
+const err = (m = '') => { throw new Error(m); }; // error helper, messes-up stack trace
+const str = (s) => typeof s === 'string'; // is string
+const isu8 = (a) => (a instanceof Uint8Array ||
+    (a != null && typeof a === 'object' && a.constructor.name === 'Uint8Array'));
+const au8 = (a, l) => // is Uint8Array (of specific length)
+ !isu8(a) || (typeof l === 'number' && l > 0 && a.length !== l) ?
+    err('Uint8Array of valid length expected') : a;
+const u8n = (data) => new Uint8Array(data); // creates Uint8Array
+const toU8 = (a, len) => au8(str(a) ? h2b(a) : u8n(au8(a)), len); // norm(hex/u8a) to u8a
+const mod = (a, b = P) => { let r = a % b; return r >= 0n ? r : b + r; }; // mod division
+const isPoint = (p) => (p instanceof Point ? p : err('Point expected')); // is xyzt point
+class Point {
+    constructor(ex, ey, ez, et) {
+        this.ex = ex;
+        this.ey = ey;
+        this.ez = ez;
+        this.et = et;
+    }
+    static fromAffine(p) { return new Point(p.x, p.y, 1n, mod(p.x * p.y)); }
+    static fromHex(hex, zip215 = false) {
+        const { d } = CURVE;
+        hex = toU8(hex, 32);
+        const normed = hex.slice(); // copy the array to not mess it up
+        const lastByte = hex[31];
+        normed[31] = lastByte & ~0x80; // adjust first LE byte = last BE byte
+        const y = b2n_LE(normed); // decode as little-endian, convert to num
+        if (zip215 && !(0n <= y && y < 2n ** 256n))
+            err('bad y coord 1'); // zip215=true  [1..2^256-1]
+        if (!zip215 && !(0n <= y && y < P))
+            err('bad y coord 2'); // zip215=false [1..P-1]
+        const y2 = mod(y * y); // y²
+        const u = mod(y2 - 1n); // u=y²-1
+        const v = mod(d * y2 + 1n); // v=dy²+1
+        let { isValid, value: x } = uvRatio(u, v); // (uv³)(uv⁷)^(p-5)/8; square root
+        if (!isValid)
+            err('bad y coordinate 3'); // not square root: bad point
+        const isXOdd = (x & 1n) === 1n; // adjust sign of x coordinate
+        const isLastByteOdd = (lastByte & 0x80) !== 0; // x_0, last bit
+        if (!zip215 && x === 0n && isLastByteOdd)
+            err('bad y coord 3'); // x=0 and x_0 = 1
+        if (isLastByteOdd !== isXOdd)
+            x = mod(-x);
+        return new Point(x, y, 1n, mod(x * y)); // Z=1, T=xy
+    }
+    get x() { return this.toAffine().x; } // .x, .y will call expensive toAffine.
+    get y() { return this.toAffine().y; } // Should be used with care.
+    equals(other) {
+        const { ex: X1, ey: Y1, ez: Z1 } = this;
+        const { ex: X2, ey: Y2, ez: Z2 } = isPoint(other); // isPoint() checks class equality
+        const X1Z2 = mod(X1 * Z2), X2Z1 = mod(X2 * Z1);
+        const Y1Z2 = mod(Y1 * Z2), Y2Z1 = mod(Y2 * Z1);
+        return X1Z2 === X2Z1 && Y1Z2 === Y2Z1;
+    }
+    is0() { return this.equals(I); }
+    negate() {
+        return new Point(mod(-this.ex), this.ey, this.ez, mod(-this.et));
+    }
+    double() {
+        const { ex: X1, ey: Y1, ez: Z1 } = this; // Cost: 4M + 4S + 1*a + 6add + 1*2
+        const { a } = CURVE; // https://hyperelliptic.org/EFD/g1p/auto-twisted-extended.html#doubling-dbl-2008-hwcd
+        const A = mod(X1 * X1);
+        const B = mod(Y1 * Y1);
+        const C = mod(2n * mod(Z1 * Z1));
+        const D = mod(a * A);
+        const x1y1 = X1 + Y1;
+        const E = mod(mod(x1y1 * x1y1) - A - B);
+        const G = D + B;
+        const F = G - C;
+        const H = D - B;
+        const X3 = mod(E * F);
+        const Y3 = mod(G * H);
+        const T3 = mod(E * H);
+        const Z3 = mod(F * G);
+        return new Point(X3, Y3, Z3, T3);
+    }
+    add(other) {
+        const { ex: X1, ey: Y1, ez: Z1, et: T1 } = this; // Cost: 8M + 1*k + 8add + 1*2.
+        const { ex: X2, ey: Y2, ez: Z2, et: T2 } = isPoint(other); // doesn't check if other on-curve
+        const { a, d } = CURVE; // http://hyperelliptic.org/EFD/g1p/auto-twisted-extended-1.html#addition-add-2008-hwcd-3
+        const A = mod(X1 * X2);
+        const B = mod(Y1 * Y2);
+        const C = mod(T1 * d * T2);
+        const D = mod(Z1 * Z2);
+        const E = mod((X1 + Y1) * (X2 + Y2) - A - B);
+        const F = mod(D - C);
+        const G = mod(D + C);
+        const H = mod(B - a * A);
+        const X3 = mod(E * F);
+        const Y3 = mod(G * H);
+        const T3 = mod(E * H);
+        const Z3 = mod(F * G);
+        return new Point(X3, Y3, Z3, T3);
+    }
+    mul(n, safe = true) {
+        if (n === 0n)
+            return safe === true ? err('cannot multiply by 0') : I;
+        if (!(typeof n === 'bigint' && 0n < n && n < N))
+            err('invalid scalar, must be < L');
+        if (!safe && this.is0() || n === 1n)
+            return this; // safe=true bans 0. safe=false allows 0.
+        if (this.equals(G))
+            return wNAF(n).p; // use wNAF precomputes for base points
+        let p = I, f = G; // init result point & fake point
+        for (let d = this; n > 0n; d = d.double(), n >>= 1n) { // double-and-add ladder
+            if (n & 1n)
+                p = p.add(d); // if bit is present, add to point
+            else if (safe)
+                f = f.add(d); // if not, add to fake for timing safety
+        }
+        return p;
+    }
+    multiply(scalar) { return this.mul(scalar); } // Aliases for compatibilty
+    clearCofactor() { return this.mul(BigInt(CURVE.h), false); } // multiply by cofactor
+    isSmallOrder() { return this.clearCofactor().is0(); } // check if P is small order
+    isTorsionFree() {
+        let p = this.mul(N / 2n, false).double(); // ensures the point is not "bad".
+        if (N % 2n)
+            p = p.add(this); // P^(N+1)             // P*N == (P*(N/2))*2+P
+        return p.is0();
+    }
+    toAffine() {
+        const { ex: x, ey: y, ez: z } = this; // (x, y, z, t) ∋ (x=x/z, y=y/z, t=xy)
+        if (this.equals(I))
+            return { x: 0n, y: 1n }; // fast-path for zero point
+        const iz = invert(z); // z^-1: invert z
+        if (mod(z * iz) !== 1n)
+            err('invalid inverse'); // (z * z^-1) must be 1, otherwise bad math
+        return { x: mod(x * iz), y: mod(y * iz) }; // x = x*z^-1; y = y*z^-1
+    }
+    toRawBytes() {
+        const { x, y } = this.toAffine(); // convert to affine 2d point
+        const b = n2b_32LE(y); // encode number to 32 bytes
+        b[31] |= x & 1n ? 0x80 : 0; // store sign in first LE byte
+        return b;
+    }
+    toHex() { return b2h(this.toRawBytes()); } // encode to hex string
+}
+Point.BASE = new Point(Gx, Gy, 1n, mod(Gx * Gy)); // Generator / Base point
+Point.ZERO = new Point(0n, 1n, 1n, 0n); // Identity / Zero point
+const { BASE: G, ZERO: I } = Point; // Generator, identity points
+const padh = (num, pad) => num.toString(16).padStart(pad, '0');
+const b2h = (b) => Array.from(b).map(e => padh(e, 2)).join(''); // bytes to hex
+const h2b = (hex) => {
+    const l = hex.length; // error if not string,
+    if (!str(hex) || l % 2)
+        err('hex invalid 1'); // or has odd length like 3, 5.
+    const arr = u8n(l / 2); // create result array
+    for (let i = 0; i < arr.length; i++) {
+        const j = i * 2;
+        const h = hex.slice(j, j + 2); // hexByte. slice is faster than substr
+        const b = Number.parseInt(h, 16); // byte, created from string part
+        if (Number.isNaN(b) || b < 0)
+            err('hex invalid 2'); // byte must be valid 0 <= byte < 256
+        arr[i] = b;
+    }
+    return arr;
+};
+const n2b_32LE = (num) => h2b(padh(num, 32 * 2)).reverse(); // number to bytes LE
+const b2n_LE = (b) => BigInt('0x' + b2h(u8n(au8(b)).reverse())); // bytes LE to num
+const concatB = (...arrs) => {
+    const r = u8n(arrs.reduce((sum, a) => sum + au8(a).length, 0)); // create u8a of summed length
+    let pad = 0; // walk through each array,
+    arrs.forEach(a => { r.set(a, pad); pad += a.length; }); // ensure they have proper type
+    return r;
+};
+const invert = (num, md = P) => {
+    if (num === 0n || md <= 0n)
+        err('no inverse n=' + num + ' mod=' + md); // no neg exponent for now
+    let a = mod(num, md), b = md, x = 0n, y = 1n, u = 1n, v = 0n;
+    while (a !== 0n) { // uses euclidean gcd algorithm
+        const q = b / a, r = b % a; // not constant-time
+        const m = x - u * q, n = y - v * q;
+        b = a, a = r, x = u, y = v, u = m, v = n;
+    }
+    return b === 1n ? mod(x, md) : err('no inverse'); // b is gcd at this point
+};
+const pow2 = (x, power) => {
+    let r = x;
+    while (power-- > 0n) {
+        r *= r;
+        r %= P;
+    }
+    return r;
+};
+const pow_2_252_3 = (x) => {
+    const x2 = (x * x) % P; // x^2,       bits 1
+    const b2 = (x2 * x) % P; // x^3,       bits 11
+    const b4 = (pow2(b2, 2n) * b2) % P; // x^(2^4-1), bits 1111
+    const b5 = (pow2(b4, 1n) * x) % P; // x^(2^5-1), bits 11111
+    const b10 = (pow2(b5, 5n) * b5) % P; // x^(2^10)
+    const b20 = (pow2(b10, 10n) * b10) % P; // x^(2^20)
+    const b40 = (pow2(b20, 20n) * b20) % P; // x^(2^40)
+    const b80 = (pow2(b40, 40n) * b40) % P; // x^(2^80)
+    const b160 = (pow2(b80, 80n) * b80) % P; // x^(2^160)
+    const b240 = (pow2(b160, 80n) * b80) % P; // x^(2^240)
+    const b250 = (pow2(b240, 10n) * b10) % P; // x^(2^250)
+    const pow_p_5_8 = (pow2(b250, 2n) * x) % P; // < To pow to (p+3)/8, multiply it by x.
+    return { pow_p_5_8, b2 };
+};
+const RM1 = 19681161376707505956807079304988542015446066515923890162744021073123829784752n; // √-1
+const uvRatio = (u, v) => {
+    const v3 = mod(v * v * v); // v³
+    const v7 = mod(v3 * v3 * v); // v⁷
+    const pow = pow_2_252_3(u * v7).pow_p_5_8; // (uv⁷)^(p-5)/8
+    let x = mod(u * v3 * pow); // (uv³)(uv⁷)^(p-5)/8
+    const vx2 = mod(v * x * x); // vx²
+    const root1 = x; // First root candidate
+    const root2 = mod(x * RM1); // Second root candidate; RM1 is √-1
+    const useRoot1 = vx2 === u; // If vx² = u (mod p), x is a square root
+    const useRoot2 = vx2 === mod(-u); // If vx² = -u, set x <-- x * 2^((p-1)/4)
+    const noRoot = vx2 === mod(-u * RM1); // There is no valid root, vx² = -u√-1
+    if (useRoot1)
+        x = root1;
+    if (useRoot2 || noRoot)
+        x = root2; // We return root2 anyway, for const-time
+    if ((mod(x) & 1n) === 1n)
+        x = mod(-x); // edIsNegative
+    return { isValid: useRoot1 || useRoot2, value: x };
+};
+const modL_LE = (hash) => mod(b2n_LE(hash), N); // modulo L; but little-endian
+let _shaS;
+const sha512a = (...m) => etc.sha512Async(...m); // Async SHA512
+const sha512s = (...m) => // Sync SHA512, not set by default
+ typeof _shaS === 'function' ? _shaS(...m) : err('etc.sha512Sync not set');
+const hash2extK = (hashed) => {
+    const head = hashed.slice(0, 32); // slice creates a copy, unlike subarray
+    head[0] &= 248; // Clamp bits: 0b1111_1000,
+    head[31] &= 127; // 0b0111_1111,
+    head[31] |= 64; // 0b0100_0000
+    const prefix = hashed.slice(32, 64); // private key "prefix"
+    const scalar = modL_LE(head); // modular division over curve order
+    const point = G.mul(scalar); // public key point
+    const pointBytes = point.toRawBytes(); // point serialized to Uint8Array
+    return { head, prefix, scalar, point, pointBytes };
+};
+// RFC8032 5.1.5; getPublicKey async, sync. Hash priv key and extract point.
+const getExtendedPublicKeyAsync = (priv) => sha512a(toU8(priv, 32)).then(hash2extK);
+const getExtendedPublicKey = (priv) => hash2extK(sha512s(toU8(priv, 32)));
+const getPublicKeyAsync = (priv) => getExtendedPublicKeyAsync(priv).then(p => p.pointBytes);
+const getPublicKey = (priv) => getExtendedPublicKey(priv).pointBytes;
+function hashFinish(asynchronous, res) {
+    if (asynchronous)
+        return sha512a(res.hashable).then(res.finish);
+    return res.finish(sha512s(res.hashable));
+}
+const _sign = (e, rBytes, msg) => {
+    const { pointBytes: P, scalar: s } = e;
+    const r = modL_LE(rBytes); // r was created outside, reduce it modulo L
+    const R = G.mul(r).toRawBytes(); // R = [r]B
+    const hashable = concatB(R, P, msg); // dom2(F, C) || R || A || PH(M)
+    const finish = (hashed) => {
+        const S = mod(r + modL_LE(hashed) * s, N); // S = (r + k * s) mod L; 0 <= s < l
+        return au8(concatB(R, n2b_32LE(S)), 64); // 64-byte sig: 32b R.x + 32b LE(S)
+    };
+    return { hashable, finish };
+};
+const signAsync = async (msg, privKey) => {
+    const m = toU8(msg); // RFC8032 5.1.6: sign msg with key async
+    const e = await getExtendedPublicKeyAsync(privKey); // pub,prfx
+    const rBytes = await sha512a(e.prefix, m); // r = SHA512(dom2(F, C) || prefix || PH(M))
+    return hashFinish(true, _sign(e, rBytes, m)); // gen R, k, S, then 64-byte signature
+};
+const sign = (msg, privKey) => {
+    const m = toU8(msg); // RFC8032 5.1.6: sign msg with key sync
+    const e = getExtendedPublicKey(privKey); // pub,prfx
+    const rBytes = sha512s(e.prefix, m); // r = SHA512(dom2(F, C) || prefix || PH(M))
+    return hashFinish(false, _sign(e, rBytes, m)); // gen R, k, S, then 64-byte signature
+};
+const dvo = { zip215: true };
+const _verify = (sig, msg, pub, opts = dvo) => {
+    msg = toU8(msg); // Message hex str/Bytes
+    sig = toU8(sig, 64); // Signature hex str/Bytes, must be 64 bytes
+    const { zip215 } = opts; // switch between zip215 and rfc8032 verif
+    let A, R, s, SB, hashable = new Uint8Array();
+    try {
+        A = Point.fromHex(pub, zip215); // public key A decoded
+        R = Point.fromHex(sig.slice(0, 32), zip215); // 0 <= R < 2^256: ZIP215 R can be >= P
+        s = b2n_LE(sig.slice(32, 64)); // Decode second half as an integer S
+        SB = G.mul(s, false); // in the range 0 <= s < L
+        hashable = concatB(R.toRawBytes(), A.toRawBytes(), msg); // dom2(F, C) || R || A || PH(M)
+    }
+    catch (error) { }
+    const finish = (hashed) => {
+        if (SB == null)
+            return false; // false if try-catch catched an error
+        if (!zip215 && A.isSmallOrder())
+            return false; // false for SBS: Strongly Binding Signature
+        const k = modL_LE(hashed); // decode in little-endian, modulo L
+        const RkA = R.add(A.mul(k, false)); // [8]R + [8][k]A'
+        return RkA.add(SB.negate()).clearCofactor().is0(); // [8][S]B = [8]R + [8][k]A'
+    };
+    return { hashable, finish };
+};
+// RFC8032 5.1.7: verification async, sync
+const verifyAsync = async (s, m, p, opts = dvo) => hashFinish(true, _verify(s, m, p, opts));
+const verify = (s, m, p, opts = dvo) => hashFinish(false, _verify(s, m, p, opts));
+const cr = () => // We support: 1) browsers 2) node.js 19+
+ typeof globalThis === 'object' && 'crypto' in globalThis ? globalThis.crypto : undefined;
+const etc = {
+    bytesToHex: b2h, hexToBytes: h2b, concatBytes: concatB,
+    mod, invert,
+    randomBytes: (len = 32) => {
+        const crypto = cr(); // Can be shimmed in node.js <= 18 to prevent error:
+        // import { webcrypto } from 'node:crypto';
+        // if (!globalThis.crypto) globalThis.crypto = webcrypto;
+        if (!crypto || !crypto.getRandomValues)
+            err('crypto.getRandomValues must be defined');
+        return crypto.getRandomValues(u8n(len));
+    },
+    sha512Async: async (...messages) => {
+        const crypto = cr();
+        if (!crypto || !crypto.subtle)
+            err('crypto.subtle or etc.sha512Async must be defined');
+        const m = concatB(...messages);
+        return u8n(await crypto.subtle.digest('SHA-512', m.buffer));
+    },
+    sha512Sync: undefined, // Actual logic below
+};
+Object.defineProperties(etc, { sha512Sync: {
+        configurable: false, get() { return _shaS; }, set(f) { if (!_shaS)
+            _shaS = f; },
+    } });
+const utils = {
+    getExtendedPublicKeyAsync, getExtendedPublicKey,
+    randomPrivateKey: () => etc.randomBytes(32),
+    precompute(w = 8, p = G) { p.multiply(3n); w; return p; }, // no-op
+};
+const W = 8; // Precomputes-related code. W = window size
+const precompute = () => {
+    const points = []; // 10x sign(), 2x verify(). To achieve this,
+    const windows = 256 / W + 1; // app needs to spend 40ms+ to calculate
+    let p = G, b = p; // a lot of points related to base point G.
+    for (let w = 0; w < windows; w++) { // Points are stored in array and used
+        b = p; // any time Gx multiplication is done.
+        points.push(b); // They consume 16-32 MiB of RAM.
+        for (let i = 1; i < 2 ** (W - 1); i++) {
+            b = b.add(p);
+            points.push(b);
+        }
+        p = b.double(); // Precomputes don't speed-up getSharedKey,
+    } // which multiplies user point by scalar,
+    return points; // when precomputes are using base point
+};
+let Gpows = undefined; // precomputes for base point G
+const wNAF = (n) => {
+    // Compared to other point mult methods,
+    const comp = Gpows || (Gpows = precompute()); // stores 2x less points using subtraction
+    const neg = (cnd, p) => { let n = p.negate(); return cnd ? n : p; }; // negate
+    let p = I, f = G; // f must be G, or could become I in the end
+    const windows = 1 + 256 / W; // W=8 17 windows
+    const wsize = 2 ** (W - 1); // W=8 128 window size
+    const mask = BigInt(2 ** W - 1); // W=8 will create mask 0b11111111
+    const maxNum = 2 ** W; // W=8 256
+    const shiftBy = BigInt(W); // W=8 8
+    for (let w = 0; w < windows; w++) {
+        const off = w * wsize;
+        let wbits = Number(n & mask); // extract W bits.
+        n >>= shiftBy; // shift number by W bits.
+        if (wbits > wsize) {
+            wbits -= maxNum;
+            n += 1n;
+        } // split if bits > max: +224 => 256-32
+        const off1 = off, off2 = off + Math.abs(wbits) - 1; // offsets, evaluate both
+        const cnd1 = w % 2 !== 0, cnd2 = wbits < 0; // conditions, evaluate both
+        if (wbits === 0) {
+            f = f.add(neg(cnd1, comp[off1])); // bits are 0: add garbage to fake point
+        }
+        else { //          ^ can't add off2, off2 = I
+            p = p.add(neg(cnd2, comp[off2])); // bits are 1: add to result point
+        }
+    }
+    return { p, f }; // return both real and fake points for JIT
+}; // !! you can disable precomputes by commenting-out call of the wNAF() inside Point#mul()
+export { getPublicKey, getPublicKeyAsync, sign, verify, // Remove the export to easily use in REPL
+signAsync, verifyAsync, CURVE, etc, utils, Point as ExtendedPoint }; // envs like browser console
+
+
+// ======================================================================
+// HUY PHONE CARE — bản quyền ký số (Ed25519), cùng khóa công khai với app PC
+// ======================================================================
+const PUBLIC_KEY_B64 = "Zd16DETS3Jsg8IxjB4N4wFKEq3yJSAs3xkUkr+qsbbs=";
+const SUPPORT_URL = "https://zyo.lol/xetangcuaem";
+const REVOKE_URL = "";            // link Raw tới revoked.json trên GitHub (để trống = không kiểm tra thu hồi)
+const PRODUCT = "MOBILE";         // chỉ nhận key được tạo với gói MOBILE
+const APP_VERSION = "2.0.0";
+
+const $ = (s, r = document) => r.querySelector(s);
+const store = {
+  get(k, d = null) { try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); } catch { return d; } },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch {} },
+  del(k) { try { localStorage.removeItem(k); } catch {} },
+};
+const b64 = s => Uint8Array.from(atob(s.replace(/-/g, "+").replace(/_/g, "/").padEnd(Math.ceil(s.length / 4) * 4, "=")), c => c.charCodeAt(0));
+const enc = s => new TextEncoder().encode(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+const NAT = window.HuyNative || null, _cb = {}; let _cid = 0;
+window.__nat = (id, json) => { const f = _cb[id]; delete _cb[id]; if (f) { try { f(JSON.parse(json)); } catch { f({ err: "parse" }); } } };
+const nat = (m, a = {}) => new Promise(res => { const id = String(++_cid); _cb[id] = res; try { NAT.async(id, m, JSON.stringify(a)); } catch (e) { delete _cb[id]; res({ err: String(e) }); } setTimeout(() => { if (_cb[id]) { delete _cb[id]; res({ err: "timeout" }); } }, 120000); });
+const natS = (m, a = {}) => { try { return JSON.parse(NAT.sync(m, JSON.stringify(a))); } catch { return null; } };
+function deviceId() {
+  if (NAT) { const r = natS("deviceId"); if (r && /^[0-9A-F]{16}$/.test(r.id || "")) return r.id; }
+  let id = store.get("hpc_dev");
+  if (!/^[0-9A-F]{16}$/.test(id || "")) {
+    const a = crypto.getRandomValues(new Uint8Array(8));
+    id = [...a].map(x => x.toString(16).padStart(2, "0")).join("").toUpperCase();
+    store.set("hpc_dev", id);
+  }
+  return id;
+}
+const fmtId = id => id.match(/.{4}/g).join("-");
+
+function toast(m) { const t = $("#toast"); t.textContent = m; t.classList.add("show"); clearTimeout(toast.j); toast.j = setTimeout(() => t.classList.remove("show"), 2600); }
+async function copy(txt, ok = "Đã copy") { try { await navigator.clipboard.writeText(txt); } catch { const a = document.createElement("textarea"); a.value = txt; document.body.appendChild(a); a.select(); try { document.execCommand("copy"); } catch {} a.remove(); } toast(ok); }
+
+// ---------------- bản quyền ----------------
+async function verifyKey(raw, dev) {
+  const key = String(raw || "").replace(/\s+/g, "");
+  const p = key.split(".");
+  if (p.length !== 3 || p[0] !== "HUY1") return [null, "Key sai định dạng. Hãy copy đủ cả chuỗi key."];
+  let payload, sig, info;
+  try { payload = b64(p[1]); sig = b64(p[2]); info = JSON.parse(new TextDecoder().decode(payload)); } catch { return [null, "Key sai định dạng. Hãy copy đủ cả chuỗi key."]; }
+  const msg = new Uint8Array([...enc("HUY1."), ...payload]);
+  let ok = false;
+  try { ok = await verifyAsync(sig, msg, b64(PUBLIC_KEY_B64)); } catch { ok = false; }
+  if (!ok) return [null, "Key không hợp lệ (sai chữ ký)."];
+  if (String(info.plan || "").toUpperCase() !== PRODUCT) return [null, "Đây không phải key của bản điện thoại. Hãy xin shop key gói MOBILE."];
+  if (String(info.hwid || "").toUpperCase() !== dev) return [null, "Key này đã gắn với một thiết bị khác nên không dùng được trên máy này."];
+  const now = Math.floor(Date.now() / 1000);
+  if (info.exp && info.exp < now) return [null, "Key đã hết hạn. Liên hệ shop để gia hạn."];
+  const last = store.get("hpc_last", 0);
+  if (info.exp && now < last - 86400) return [null, "Phát hiện đồng hồ máy bị chỉnh lùi. Hãy đặt lại đúng giờ."];
+  store.set("hpc_last", Math.max(last, now));
+  return [info, null];
+}
+async function isRevoked(id) {
+  const mark = new Set(store.get("hpc_rv", []));
+  if (REVOKE_URL) {
+    try {
+      const r = await fetch(REVOKE_URL, { cache: "no-store" });
+      const list = await r.json();
+      if (Array.isArray(list)) {
+        list.forEach(x => mark.add(x));
+        store.set("hpc_rv", [...mark].filter(x => list.includes(x)));     // gỡ khỏi danh sách thu hồi thì mở lại
+        return list.includes(id);
+      }
+    } catch { /* offline: dùng ghi nhớ lần trước */ }
+  }
+  return mark.has(id);
+}
+const expText = i => !i.exp ? "Vĩnh viễn" : (() => { const d = Math.floor((i.exp * 1000 - Date.now()) / 864e5); return d >= 0 ? `Còn ${d} ngày (${new Date(i.exp * 1000).toLocaleDateString("vi-VN")})` : "Đã hết hạn"; })();
+
+// ---------------- màn hình kích hoạt ----------------
+function showActivation(dev, reason) {
+  $("#app").innerHTML = `<div class="wrap lock">
+    <div style="text-align:center;margin-bottom:22px"><div class="logo" style="width:72px;height:72px;font-size:34px;border-radius:24px;margin:0 auto 14px">H</div>
+      <h1 style="font-size:26px">Huy Phone Care</h1><div class="sub">Kích hoạt bản quyền để bắt đầu</div></div>
+    ${reason ? `<div class="card" style="border-color:rgba(251,191,36,.5)"><b style="color:var(--yel)">⚠️ ${esc(reason)}</b></div>` : ""}
+    <div class="card"><h2><span class="step">1</span>Gửi mã thiết bị cho shop</h2><div style="height:10px"></div>
+      <div class="code" id="devc">${fmtId(dev)}</div>
+      <div style="height:10px"></div><button class="btn ghost" id="cpd">📋 Copy mã thiết bị</button></div>
+    <div class="card"><h2><span class="step">2</span>Dán key shop gửi lại</h2><div style="height:10px"></div>
+      <textarea id="key" placeholder="HUY1...."></textarea>
+      <div style="height:10px"></div><button class="btn" id="go">🔓 Kích hoạt</button>
+      <div class="msg" id="am"></div></div>
+    <div class="note" style="text-align:center">Mỗi key chỉ dùng được trên 1 thiết bị. Mua key tại SHOP HUY VIP.<br><a style="color:var(--acc)" href="${SUPPORT_URL}" target="_blank" rel="noopener">Liên hệ hỗ trợ</a></div></div>`;
+  $("#cpd").onclick = () => copy(dev, "Đã copy mã thiết bị");
+  $("#go").onclick = async () => {
+    const m = $("#am"), raw = $("#key").value;
+    if (!raw.trim()) { m.className = "msg err"; m.textContent = "Hãy dán key vào ô trên."; return; }
+    $("#go").disabled = true; m.className = "msg"; m.textContent = "Đang kiểm tra...";
+    const [info, err] = await verifyKey(raw, dev);
+    if (info && await isRevoked(info.id)) { m.className = "msg err"; m.textContent = "Key này đã bị thu hồi."; $("#go").disabled = false; return; }
+    if (!info) { m.className = "msg err"; m.textContent = "⛔ " + err; $("#go").disabled = false; return; }
+    store.set("hpc_key", raw.replace(/\s+/g, ""));
+    m.className = "msg good"; m.textContent = `✅ Kích hoạt thành công cho ${info.name || ""}!`;
+    setTimeout(() => boot(), 700);
+  };
+}
+
+// ---------------- dữ liệu máy (chỉ những gì trình duyệt cho phép đọc) ----------------
+const isAndroid = /Android/i.test(navigator.userAgent), isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+async function deviceFacts() {
+  const f = {};
+  f.cores = navigator.hardwareConcurrency || null;
+  f.ram = navigator.deviceMemory ? `≥ ${navigator.deviceMemory} GB` : null;
+  f.screen = `${screen.width}×${screen.height} @${(window.devicePixelRatio || 1).toFixed(1)}x`;
+  const c = navigator.connection; if (c) f.net = `${c.effectiveType || "?"}${c.downlink ? " • ~" + c.downlink + " Mbps" : ""}`;
+  try { if (navigator.getBattery) { const b = await navigator.getBattery(); f.bat = Math.round(b.level * 100); f.chg = b.charging; } } catch {}
+  const m = navigator.userAgent.match(/Android ([\d.]+)/); f.os = m ? "Android " + m[1] : isIOS ? "iOS" : (navigator.platform || "?");
+  return f;
+}
+
+// ---------------- việc chăm sóc máy (có nút mở thẳng trang Cài đặt trên Android) ----------------
+const intent = a => `intent:#Intent;action=${a};end`;
+const TASKS = [
+  { id: "storage", i: "store", c: "#38BDF8", t: "Giải phóng bộ nhớ trong", d: "Máy đầy bộ nhớ sẽ chậm và giật. Nên để trống ít nhất 15–20%. Xóa video/ảnh trùng, file tải về cũ.", path: "Cài đặt → Lưu trữ", a: "android.settings.INTERNAL_STORAGE_SETTINGS", w: 18 },
+  { id: "cache", i: "cache", c: "#2DE2B0", t: "Xóa cache của app nặng", d: "Mở danh sách app, chọn app dùng nhiều (Facebook, TikTok, Chrome, Zalo...) → Bộ nhớ → Xóa bộ nhớ đệm (KHÔNG chọn Xóa dữ liệu).", path: "Cài đặt → Ứng dụng → (chọn app) → Bộ nhớ", a: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 14 },
+  { id: "unused", i: "trash", c: "#FB7185", t: "Gỡ app ít dùng", d: "App cài nhưng không dùng vẫn ăn bộ nhớ, đôi khi chạy ngầm. Gỡ những app bạn quên lâu rồi.", path: "Cài đặt → Ứng dụng", a: "android.settings.MANAGE_ALL_APPLICATIONS_SETTINGS", w: 12 },
+  { id: "battery", i: "bat", c: "#FBBF24", t: "Hạn chế app chạy ngầm ăn pin", d: "Đặt app ít quan trọng ở chế độ 'Tối ưu hóa/Hạn chế' để chúng không tự thức dậy liên tục.", path: "Cài đặt → Pin → Giới hạn sử dụng nền", a: "android.settings.IGNORE_BATTERY_OPTIMIZATION_SETTINGS", w: 12 },
+  { id: "sync", i: "sync", c: "#A78BFA", t: "Tắt đồng bộ không cần thiết", d: "Tắt đồng bộ tự động của tài khoản/app bạn ít dùng để đỡ tốn pin và mạng.", path: "Cài đặt → Tài khoản → Đồng bộ", a: "android.settings.SYNC_SETTINGS", w: 8 },
+  { id: "anim", i: "anim", c: "#F472B6", t: "Giảm hiệu ứng chuyển cảnh", d: "Bật Tùy chọn nhà phát triển → đặt 3 mục 'Tỷ lệ hoạt ảnh' về 0.5x. Máy cảm giác nhanh hơn rõ rệt. (Muốn bật Tùy chọn nhà phát triển: Giới thiệu điện thoại → bấm 7 lần vào Số bản dựng.)", path: "Cài đặt → Tùy chọn nhà phát triển", a: "android.settings.APPLICATION_DEVELOPMENT_SETTINGS", w: 12 },
+  { id: "update", i: "upd", c: "#60A5FA", t: "Cập nhật hệ thống & app", d: "Bản cập nhật thường vá lỗi chậm máy và lỗ hổng bảo mật. Cập nhật qua Wi-Fi.", path: "Cài đặt → Cập nhật phần mềm", a: "android.settings.SETTINGS", w: 12 },
+  { id: "reboot", i: "power", c: "#34D399", t: "Khởi động lại máy (1 tuần/lần)", d: "Khởi động lại giải phóng RAM và dọn các tiến trình bị kẹt. Rất đơn giản nhưng hiệu quả.", path: "", a: "", w: 12 },
+];
+const done = () => store.get("hpc_tasks", {});
+const score = () => { const d = done(); return Math.min(100, TASKS.reduce((s, t) => s + (d[t.id] ? t.w : 0), 0)); };
+
+const ICONS = {
+  home: '<path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/>', care: '<path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.8 2.2L22 19l-2.2.8L19 22l-.8-2.2L16 19l2.2-.8z"/>',
+  tools: '<path d="M14 6a4 4 0 105 5l-3 1-2-2 1-3zM12 12L4 20"/>', help: '<path d="M4 5h16v11H9l-5 4z"/>',
+  bat: '<rect x="3" y="7" width="16" height="10" rx="2"/><path d="M21 11v2"/>', cpu: '<rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/>',
+  ram: '<rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 16v3M12 16v3M17 16v3M7 11v2M12 11v2M17 11v2"/>', scr: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>',
+  net: '<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>', os: '<path d="M7 3h10v18H7zM11 18h2"/>',
+  store: '<path d="M4 7h16l-1 12H5zM9 7a3 3 0 016 0"/>', cache: '<path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/>',
+  trash: '<path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14"/>', pin: '<path d="M13 3l8 8-3 1-4 4v5l-2 2-3-9-7-3 2-2h5l4-4z"/>',
+  sync: '<path d="M20 11a8 8 0 00-14-4M4 4v4h4M4 13a8 8 0 0014 4M20 20v-4h-4"/>', anim: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  upd: '<path d="M12 3v12M7 10l5 5 5-5M4 20h16"/>', power: '<path d="M12 3v9M6.5 6.5a8 8 0 1011 0"/>',
+};
+const ic = (n, c = "currentColor") => `<svg viewBox="0 0 24 24" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const tone = c => `background:${c}22;color:${c}`;
+
+function ringSvg(v, label, sub) {
+  const r = 52, c = 2 * Math.PI * r;
+  return `<svg class="ring" viewBox="0 0 128 128"><defs><linearGradient id="rg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#C7F9EA"/></linearGradient></defs>
+  <circle cx="64" cy="64" r="${r}" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="12"/>
+  <circle class="arc" cx="64" cy="64" r="${r}" fill="none" stroke="url(#rg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="0 ${c}" data-to="${v > 0 ? c * v / 100 : 0.001}" data-c="${c}" transform="rotate(-90 64 64)"/>
+  <text x="64" y="68" text-anchor="middle" font-size="31" font-weight="800" fill="#fff">${label}</text><text x="64" y="86" text-anchor="middle" font-size="10.5" fill="rgba(255,255,255,.8)">${sub}</text></svg>`;
+}
+const animateRings = () => requestAnimationFrame(() => requestAnimationFrame(() => document.querySelectorAll(".ring .arc").forEach(a => a.setAttribute("stroke-dasharray", `${a.dataset.to} ${a.dataset.c}`))));
+
+// ---------------- app chính ----------------
+Object.assign(ICONS, {
+  bolt: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>', trash: '<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13M10 11v6M14 11v6"/>', gear: '<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/>',
+  test: '<path d="M9 3h6M10 3v6l-5 9a2 2 0 002 3h10a2 2 0 002-3l-5-9V3"/>', net2: '<path d="M3 17l5-5 4 4 8-9M15 7h5v5"/>',
+  mic: '<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>', cam: '<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/>',
+  spk: '<path d="M4 9v6h4l5 4V5L8 9zM16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/>', vib: '<rect x="8" y="3" width="8" height="18" rx="2"/><path d="M3 8v8M5.5 10v4M21 8v8M18.5 10v4"/>',
+  gps: '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>', sens: '<circle cx="12" cy="12" r="9"/><path d="M12 12l4-6M12 3v2M3 12h2M21 12h-2"/>',
+  touch: '<path d="M9 11V5a2 2 0 014 0v6l5 1v4a6 6 0 01-6 6h-1a6 6 0 01-5-3l-3-5 2-1z"/>', hz: '<path d="M2 12h4l3-8 4 16 3-8h6"/>',
+  bench: '<path d="M4 18a8 8 0 1116 0M12 18l4-6"/>', shield: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+  wifi: '<path d="M2 9a15 15 0 0120 0M5 12.5a10 10 0 0114 0M8.5 16a5 5 0 017 0M12 19.5h.01"/>', disp: '<rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/>',
+  snd: '<path d="M4 9v6h4l5 4V5L8 9z"/>', loc: '<path d="M12 21s7-6.2 7-11a7 7 0 10-14 0c0 4.8 7 11 7 11z"/>', apps: '<rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/>',
+  lock: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V8a4 4 0 018 0v3"/>', bt: '<path d="M7 7l10 10-5 4V3l5 4L7 17"/>', info: '<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/>',
+  clock: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>', data: '<path d="M12 3v12M8 11l4 4 4-4M5 21h14"/>',
+});
+
+// ---- khung nhìn toàn màn hình cho các bài kiểm tra ----
+let openOv = null;
+function closeOv() { if (!openOv) return; const o = openOv; openOv = null; try { o.onClose && o.onClose(); } catch {} o.el.remove(); document.body.style.overflow = ""; }
+function overlay(title, html, onClose) {
+  closeOv();
+  const o = document.createElement("div"); o.className = "ov";
+  o.innerHTML = `<div class="ovh"><button class="x" aria-label="Đóng">✕</button><b>${esc(title)}</b></div><div class="ovb">${html}</div>`;
+  document.body.appendChild(o); document.body.style.overflow = "hidden";
+  openOv = { el: o, onClose }; o.querySelector(".x").onclick = closeOv;
+  return o.querySelector(".ovb");
+}
+const verdict = id => `<div class="vd"><button class="btn red" data-v="fail">❌ Có lỗi</button><button class="btn" data-v="pass">✅ Bình thường</button></div>`;
+function wireVerdict(body, id) { body.querySelectorAll("[data-v]").forEach(b => b.onclick = () => { setTest(id, b.dataset.v); closeOv(); toast(b.dataset.v === "pass" ? "Đã ghi nhận: bình thường" : "Đã ghi nhận: có lỗi"); }); }
+const unit = (v, u) => `${v} <span style="font-size:15px;color:var(--dim);font-weight:600">${u}</span>`;
+
+// ---- kết quả kiểm tra lưu trên máy ----
+const tests = () => store.get("hpc_tests", {});
+function setTest(id, r) { const t = tests(); t[id] = { r, at: Date.now() }; store.set("hpc_tests", t); renderTest(); renderHome(); }
+
+const TESTS = [
+  { id: "screen", n: "Màn hình", s: "Điểm chết, ám màu", i: "disp", c: "#F472B6", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra màn hình</h2><div class="sub">Màn hình sẽ lần lượt hiện 5 màu: đen, trắng, đỏ, xanh lá, xanh dương. Hãy nhìn kỹ có <b>điểm chết</b> (chấm đen/sáng), vệt, ám vàng không. Chạm để đổi màu.</div><div style="height:14px"></div><button class="btn" id="st">Bắt đầu</button></div>`;
+    b.querySelector("#st").onclick = () => {
+      const cols = ["#000", "#fff", "#f00", "#0f0", "#00f"]; let k = 0;
+      const fs = document.createElement("div"); fs.style.cssText = "position:fixed;inset:0;z-index:99;display:grid;place-items:center;font:13px system-ui;color:#888;background:" + cols[0];
+      fs.textContent = "Chạm để đổi màu (1/5)"; document.body.appendChild(fs); openOv.fs = fs;
+      fs.onclick = () => { k++; if (k >= cols.length) { fs.remove(); openOv.fs = null; b.innerHTML = `<div class="card"><h2>Màn hình có bình thường không?</h2><div class="sub">Không điểm chết, không vệt, màu đều.</div>${verdict(id)}</div>`; wireVerdict(b, id); } else { fs.style.background = cols[k]; fs.textContent = `Chạm để đổi màu (${k + 1}/5)`; fs.style.color = k === 1 ? "#888" : "#999"; } };
+    };
+  }, clean() { try { openOv.fs && openOv.fs.remove(); } catch {} } },
+  { id: "touch", n: "Cảm ứng", s: "Chạm toàn màn hình, đa điểm", i: "touch", c: "#38BDF8", run(b, id) {
+    const R = 12, C = 8; b.innerHTML = `<div class="card"><h2>Kiểm tra cảm ứng</h2><div class="sub">Lướt ngón tay qua mọi ô cho đến khi tất cả chuyển xanh. Thử cả 2–5 ngón cùng lúc.</div><div class="row" style="margin:10px 0"><span class="chip" id="tc">0/${R * C} ô</span><span class="chip" id="tm">Tối đa 0 ngón</span></div><div class="cells" id="cl">${"<div></div>".repeat(R * C)}</div>${verdict(id)}</div>`;
+    const cl = b.querySelector("#cl"), cells = [...cl.children], ptr = new Set(); let mx = 0, cnt = 0;
+    const hit = (x, y) => { const el = document.elementFromPoint(x, y); if (el && el.parentNode === cl && !el.classList.contains("h")) { el.classList.add("h"); cnt++; b.querySelector("#tc").textContent = `${cnt}/${cells.length} ô`; } };
+    cl.addEventListener("pointerdown", e => { ptr.add(e.pointerId); mx = Math.max(mx, ptr.size); b.querySelector("#tm").textContent = `Tối đa ${mx} ngón`; hit(e.clientX, e.clientY); });
+    cl.addEventListener("pointermove", e => { if (e.buttons || e.pointerType === "touch") hit(e.clientX, e.clientY); });
+    ["pointerup", "pointercancel"].forEach(ev => cl.addEventListener(ev, e => ptr.delete(e.pointerId)));
+    wireVerdict(b, id);
+  } },
+  { id: "hz", n: "Tần số quét", s: "60 / 90 / 120 Hz", i: "hz", c: "#A78BFA", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Tần số quét màn hình</h2><div class="bigv" id="hv">…</div><div class="sub" id="hs" style="text-align:center">Đang đo trong 2 giây, đừng chạm vào màn hình.</div></div>`;
+    const ts = []; let live = true, raf; openOv.stop = () => { live = false; cancelAnimationFrame(raf); };
+    const tick = t => { if (!live) return; ts.push(t); if (ts.length < 120) raf = requestAnimationFrame(tick); else {
+      const d = []; for (let i = 5; i < ts.length; i++) d.push(ts[i] - ts[i - 1]); d.sort((a, c) => a - c); const med = d[d.length >> 1], hz = 1000 / med;
+      const near = [30, 48, 50, 60, 72, 90, 120, 144, 165].reduce((p, c) => Math.abs(c - hz) < Math.abs(p - hz) ? c : p);
+      b.querySelector("#hv").innerHTML = unit(near, "Hz"); b.querySelector("#hs").innerHTML = `Đo được ~${hz.toFixed(1)} fps.<br>Trình duyệt có thể giới hạn ở 60 Hz khi bật tiết kiệm pin, nên kết quả thấp hơn thực tế là bình thường.`;
+      b.insertAdjacentHTML("beforeend", `<div class="card"><button class="btn" data-v="pass">Ghi nhận kết quả</button></div>`); wireVerdict(b, id); } };
+    raf = requestAnimationFrame(tick);
+  }, clean() { try { openOv.stop && openOv.stop(); } catch {} } },
+  { id: "speaker", n: "Loa", s: "Loa trái, phải, cả hai", i: "spk", c: "#FBBF24", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra loa</h2><div class="sub">Tăng âm lượng vừa phải rồi bấm từng nút. Âm thanh phải rõ, không rè, và đúng bên.</div><div style="height:12px"></div>
+      <div class="grid"><button class="btn ghost" data-p="-1">⬅ Trái</button><button class="btn ghost" data-p="1">Phải ➡</button></div><div style="height:10px"></div><button class="btn ghost" data-p="0">🔊 Cả hai</button>${verdict(id)}</div>`;
+    let ctx; openOv.stop = () => { try { ctx && ctx.close(); } catch {} };
+    b.querySelectorAll("[data-p]").forEach(x => x.onclick = () => { try {
+      ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); const o = ctx.createOscillator(), g = ctx.createGain(), p = ctx.createStereoPanner ? ctx.createStereoPanner() : null;
+      o.frequency.value = 440; g.gain.value = 0.18; if (p) { p.pan.value = +x.dataset.p; o.connect(g); g.connect(p); p.connect(ctx.destination); } else { o.connect(g); g.connect(ctx.destination); }
+      o.start(); o.stop(ctx.currentTime + 1); } catch { toast("Trình duyệt không phát được âm thanh"); } });
+    wireVerdict(b, id);
+  }, clean() { try { openOv.stop && openOv.stop(); } catch {} } },
+  { id: "mic", n: "Micro", s: "Thu âm, xem mức âm lượng", i: "mic", c: "#2DE2B0", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra micro</h2><div class="sub">Bấm bắt đầu, cho phép dùng micro, rồi nói hoặc vỗ tay. Thanh bên dưới phải chuyển động. Âm thanh <b>không</b> được ghi lại hay gửi đi đâu.</div><div style="height:12px"></div><button class="btn" id="ms">Bắt đầu</button><div class="meter" style="height:16px;margin-top:16px"><i id="ml"></i></div><div class="sub" id="mm"></div>${verdict(id)}</div>`;
+    let stream, ctx, raf; openOv.stop = () => { cancelAnimationFrame(raf); try { stream && stream.getTracks().forEach(t => t.stop()); ctx && ctx.close(); } catch {} };
+    b.querySelector("#ms").onclick = async () => { try {
+      stream = await navigator.mediaDevices.getUserMedia({ audio: true }); ctx = new (window.AudioContext || window.webkitAudioContext)(); const an = ctx.createAnalyser(); an.fftSize = 512; ctx.createMediaStreamSource(stream).connect(an);
+      const d = new Uint8Array(an.fftSize); let peak = 0; const loop = () => { an.getByteTimeDomainData(d); let m = 0; d.forEach(v => m = Math.max(m, Math.abs(v - 128))); const lv = Math.min(100, m / 128 * 220); peak = Math.max(peak, lv); const bar = b.querySelector("#ml"); if (!bar) return; bar.style.width = lv + "%"; b.querySelector("#mm").textContent = `Mức cao nhất: ${Math.round(peak)}%`; raf = requestAnimationFrame(loop); }; loop();
+    } catch (e) { b.querySelector("#mm").innerHTML = `<span class="err">Không dùng được micro: ${esc(e.name === "NotAllowedError" ? "bạn chưa cho phép" : e.message || e.name)}</span>`; } };
+    wireVerdict(b, id);
+  }, clean() { try { openOv.stop && openOv.stop(); } catch {} } },
+  { id: "camera", n: "Camera", s: "Camera trước và sau", i: "cam", c: "#F472B6", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra camera</h2><div class="sub">Cho phép dùng camera rồi xem hình có nét, đúng màu không. Hình chỉ hiện trên máy bạn, <b>không</b> được lưu hay gửi đi.</div><div class="grid" style="margin-top:12px"><button class="btn ghost" data-f="environment">📷 Camera sau</button><button class="btn ghost" data-f="user">🤳 Camera trước</button></div><video id="vv" playsinline autoplay muted style="display:none"></video><div class="sub err" id="cm"></div>${verdict(id)}</div>`;
+    let stream; const stop = () => { try { stream && stream.getTracks().forEach(t => t.stop()); } catch {} }; openOv.stop = stop;
+    b.querySelectorAll("[data-f]").forEach(x => x.onclick = async () => { stop(); try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: x.dataset.f } }, audio: false }); const v = b.querySelector("#vv"); v.style.display = "block"; v.srcObject = stream; b.querySelector("#cm").textContent = ""; } catch (e) { b.querySelector("#cm").textContent = "Không mở được camera: " + (e.name === "NotAllowedError" ? "bạn chưa cho phép" : e.message || e.name); } });
+    wireVerdict(b, id);
+  }, clean() { try { openOv.stop && openOv.stop(); } catch {} } },
+  { id: "vib", n: "Rung", s: "Mô-tơ rung", i: "vib", c: "#FB7185", run(b, id) {
+    const ok = !!navigator.vibrate;
+    b.innerHTML = `<div class="card"><h2>Kiểm tra rung</h2><div class="sub">${ok ? "Bấm nút và cảm nhận máy rung (cần tắt chế độ im lặng)." : "Trình duyệt này không cho web điều khiển rung (iPhone không hỗ trợ). Bạn hãy thử bằng cách nhờ ai đó gọi vào máy khi bật chuông rung."}</div>${ok ? `<div style="height:12px"></div><button class="btn" id="vb">📳 Rung thử</button>${verdict(id)}` : `<div style="height:10px"></div><button class="btn ghost" data-v="na">Bỏ qua</button>`}</div>`;
+    if (ok) b.querySelector("#vb").onclick = () => navigator.vibrate([300, 120, 300]); wireVerdict(b, id);
+  } },
+  { id: "sensor", n: "Cảm biến", s: "Gia tốc, con quay, la bàn", i: "sens", c: "#60A5FA", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra cảm biến</h2><div class="sub">Bấm bắt đầu rồi nghiêng, xoay, lắc nhẹ máy. Các con số phải thay đổi.</div><div style="height:12px"></div><button class="btn" id="ss">Bắt đầu</button><div class="live" id="sl" style="display:none"></div>${verdict(id)}</div>`;
+    let got = false; const mo = e => { got = true; const a = e.accelerationIncludingGravity || {}; b.querySelector("#sl") && (b.querySelector("#sl").innerHTML = `Gia tốc X ${(a.x || 0).toFixed(2)} &nbsp; Y ${(a.y || 0).toFixed(2)} &nbsp; Z ${(a.z || 0).toFixed(2)}<br>Nghiêng ${(oriB || 0).toFixed(0)}° &nbsp; Xoay ${(oriG || 0).toFixed(0)}° &nbsp; La bàn ${(oriA || 0).toFixed(0)}°`); };
+    let oriA = 0, oriB = 0, oriG = 0; const or = e => { oriA = e.alpha; oriB = e.beta; oriG = e.gamma; };
+    openOv.stop = () => { removeEventListener("devicemotion", mo); removeEventListener("deviceorientation", or); };
+    b.querySelector("#ss").onclick = async () => { try { if (window.DeviceMotionEvent && DeviceMotionEvent.requestPermission) { const r = await DeviceMotionEvent.requestPermission(); if (r !== "granted") throw new Error("Bạn chưa cho phép"); }
+      addEventListener("devicemotion", mo); addEventListener("deviceorientation", or); const l = b.querySelector("#sl"); l.style.display = "block"; l.textContent = "Đang chờ dữ liệu cảm biến…";
+      setTimeout(() => { if (!got && l.isConnected) l.textContent = "Không nhận được dữ liệu. Máy tính hoặc trình duyệt này không có cảm biến chuyển động."; }, 3000); } catch (e) { toast(e.message || "Không bật được cảm biến"); } };
+    wireVerdict(b, id);
+  }, clean() { try { openOv.stop && openOv.stop(); } catch {} } },
+  { id: "gps", n: "GPS", s: "Định vị, độ chính xác", i: "gps", c: "#34D399", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Kiểm tra GPS</h2><div class="sub">Nên ra ngoài trời hoặc gần cửa sổ. Vị trí chỉ dùng để đo độ chính xác, <b>không</b> được lưu hay gửi đi.</div><div style="height:12px"></div><button class="btn" id="gb">📍 Lấy vị trí</button><div class="bigv" id="gv" style="font-size:30px"></div><div class="sub" id="gs" style="text-align:center"></div>${verdict(id)}</div>`;
+    b.querySelector("#gb").onclick = () => { b.querySelector("#gs").textContent = "Đang định vị (tối đa 20 giây)…"; if (!navigator.geolocation) { b.querySelector("#gs").textContent = "Thiết bị không hỗ trợ định vị."; return; }
+      navigator.geolocation.getCurrentPosition(p => { const a = Math.round(p.coords.accuracy); b.querySelector("#gv").innerHTML = unit("±" + a, "m"); b.querySelector("#gs").textContent = a <= 20 ? "Rất tốt" : a <= 100 ? "Tốt" : "Yếu — hãy ra nơi thoáng hơn rồi thử lại"; },
+        e => { b.querySelector("#gs").textContent = e.code === 1 ? "Bạn chưa cho phép vị trí." : "Không lấy được vị trí."; }, { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }); };
+    wireVerdict(b, id);
+  } },
+  { id: "battery", n: "Pin", s: "Mức pin, thời gian sạc", i: "bat", c: "#FBBF24", run(b, id) {
+    b.innerHTML = `<div class="card"><h2>Thông tin pin</h2><div class="live" id="bt">Đang đọc…</div><div class="note">Trình duyệt chỉ cho đọc mức pin, không đọc được "độ chai pin". Muốn xem sức khỏe pin: iPhone vào Cài đặt → Pin → Tình trạng pin; Android Samsung dùng app Samsung Members.</div>${verdict(id)}</div>`;
+    if (!navigator.getBattery) { b.querySelector("#bt").textContent = "Trình duyệt này không cho đọc thông tin pin (iPhone không hỗ trợ)."; wireVerdict(b, id); return; }
+    navigator.getBattery().then(bt => { const f = s => !isFinite(s) ? "—" : s >= 3600 ? Math.floor(s / 3600) + " giờ " + Math.round(s % 3600 / 60) + " phút" : Math.round(s / 60) + " phút";
+      const up = () => { const e = b.querySelector("#bt"); if (e) e.innerHTML = `Mức pin: <b>${Math.round(bt.level * 100)}%</b><br>Trạng thái: <b>${bt.charging ? "Đang sạc ⚡" : "Không sạc"}</b><br>${bt.charging ? "Còn để đầy: " + f(bt.chargingTime) : "Còn dùng khoảng: " + f(bt.dischargingTime)}`; };
+      up(); ["levelchange", "chargingchange", "chargingtimechange", "dischargingtimechange"].forEach(ev => bt.addEventListener(ev, up)); });
+    wireVerdict(b, id);
+  } },
+  { id: "bench", n: "Hiệu năng", s: "Đo điểm tốc độ xử lý", i: "bench", c: "#8B5CF6", run(b, id) {
+    const hist = store.get("hpc_bench", []);
+    b.innerHTML = `<div class="card"><h2>Đo hiệu năng CPU</h2><div class="sub">Chạy phép tính nặng khoảng 2 giây. Điểm chỉ để <b>so sánh giữa các máy</b> khi cùng dùng app này và cùng trình duyệt. Đừng mở app khác lúc đo.</div><div class="bigv" id="bv">${hist.length ? hist[hist.length - 1] : "—"}</div><div class="sub" id="bs2" style="text-align:center">${hist.length ? "Điểm lần đo gần nhất" : "Chưa đo"}</div><div style="height:12px"></div><button class="btn" id="bb">⚡ Bắt đầu đo</button></div><div id="bh"></div>`;
+    const show = () => { const h = store.get("hpc_bench", []); b.querySelector("#bh").innerHTML = h.length ? `<div class="card"><h2>Lịch sử</h2><div class="chart">${h.slice(-8).map(v => `<i style="height:${Math.max(8, v / Math.max(...h) * 100)}%"><em>${v}</em></i>`).join("")}</div><div class="sub">Cao nhất: ${Math.max(...h)}</div></div>` : ""; }; show();
+    b.querySelector("#bb").onclick = () => { const bn = b.querySelector("#bb"); bn.disabled = true; b.querySelector("#bv").textContent = "…"; b.querySelector("#bs2").textContent = "Đang đo, vui lòng đợi…";
+      const code = `const t=Date.now();let n=0,c=0;while(Date.now()-t<1800){for(let i=2;i<4000;i++){let p=1;for(let j=2;j*j<=i;j++)if(i%j===0){p=0;break}c+=p}n++}postMessage(n)`;
+      let w; try { w = new Worker(URL.createObjectURL(new Blob([code], { type: "text/javascript" }))); } catch { b.querySelector("#bs2").textContent = "Trình duyệt không chạy được bài đo."; bn.disabled = false; return; }
+      w.onmessage = e => { w.terminate(); const sc = Math.round(e.data * 12), h = store.get("hpc_bench", []); h.push(sc); store.set("hpc_bench", h.slice(-20)); if (!bn.isConnected) { renderHome(); return; } b.querySelector("#bv").textContent = sc; b.querySelector("#bs2").textContent = "Điểm hiệu năng (càng cao càng nhanh)"; bn.disabled = false; show(); setTest("bench", "pass"); }; };
+  } },
+];
+
+function shell(info, dev) {
+  $("#app").innerHTML = `<div class="wrap">
+    <div class="top"><div class="logo">H</div><div class="sp"><h1>Huy Phone Care</h1><div class="sub">Xin chào, ${esc(info.name || "bạn")} 👋</div></div><span class="chip ok">MOBILE</span></div>
+    <section class="scr on" id="s-home"></section><section class="scr" id="s-care"></section><section class="scr" id="s-test"></section><section class="scr" id="s-net"></section><section class="scr" id="s-help"></section></div>
+    <nav class="tabs">${[["home", "home", "Tổng quan"], ["care", "care", "Chăm sóc"], ["test", "test", "Kiểm tra"], ["net", "net2", "Mạng"], ["help", "help", "Hỗ trợ"]].map(([k, i, n], x) => `<button data-t="${k}" class="${x ? "" : "on"}">${ic(i)}${n}</button>`).join("")}</nav>`;
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => go(b.dataset.t));
+  renderHome(); renderCare(); renderTest(); renderNet(); renderHelp(info, dev);
+}
+function go(t) {
+  window.__tab = t;
+  closeOv();
+  document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  document.querySelectorAll(".scr").forEach(s => s.classList.toggle("on", s.id === "s-" + t));
+  scrollTo({ top: 0 }); if (t === "home") animateRings();
+}
+
+const SETTINGS_LINKS = [["Wi-Fi", "wifi", "WIFI_SETTINGS"], ["Bluetooth", "bt", "BLUETOOTH_SETTINGS"], ["Màn hình", "disp", "DISPLAY_SETTINGS"], ["Âm thanh", "snd", "SOUND_SETTINGS"],
+  ["Tiết kiệm pin", "bat", "BATTERY_SAVER_SETTINGS"], ["Lưu trữ", "store", "INTERNAL_STORAGE_SETTINGS"], ["Ứng dụng", "apps", "MANAGE_ALL_APPLICATIONS_SETTINGS"], ["Dữ liệu", "data", "DATA_USAGE_SETTINGS"],
+  ["Vị trí", "loc", "LOCATION_SOURCE_SETTINGS"], ["Bảo mật", "lock", "SECURITY_SETTINGS"], ["Ngày giờ", "clock", "DATE_SETTINGS"], ["Về máy", "info", "DEVICE_INFO_SETTINGS"]];
+
+async function renderHome() {
+  if (!$("#s-home")) return;
+  const s = score(), f = await deviceFacts(), d = done(), n = TASKS.filter(t => d[t.id]).length, tt = tests(), tn = TESTS.filter(t => tt[t.id]).length, bh = store.get("hpc_bench", []);
+  const head = s >= 80 ? "Máy của bạn đang rất ổn!" : s > 0 ? "Đang tiến bộ, làm thêm nhé!" : "Bắt đầu chăm sóc máy nào!";
+  const tile = (icon, col, label, val, extra = "") => `<div class="mini"><div class="ic" style="${tone(col)}">${ic(icon)}</div><span>${label}</span><b>${val}</b>${extra}</div>`;
+  $("#s-home").innerHTML = `<div class="card hero"><div class="row">${ringSvg(s, n + "/" + TASKS.length, "việc đã làm")}<div class="sp">
+    <div style="font-size:12px;opacity:.85;font-weight:700;letter-spacing:.4px">MỨC CHĂM SÓC MÁY</div><div style="font-size:19px;font-weight:800;line-height:1.25;margin:3px 0 12px">${head}</div>
+    <button class="btn white sm" id="gc">${n ? "Làm tiếp" : "Bắt đầu"} →</button></div></div></div>
+    <div class="card safe"><div style="color:var(--acc);flex:none;width:26px">${ic("shield")}</div><div><b style="font-size:14px">An toàn tuyệt đối cho máy bạn</b><div class="sub" style="margin-top:3px">App chạy trong trình duyệt nên <b>không thể</b> sửa, xóa hay thay đổi bất cứ thứ gì trên điện thoại. Các bài kiểm tra chỉ đọc; camera, micro, vị trí chỉ bật khi bạn bấm và không gửi đi đâu.</div></div></div>
+    <div class="grid" style="margin-bottom:12px">
+      <button class="tt" id="h-test"><div class="ic" style="${tone("#8B5CF6")}">${ic("test")}</div><b>Kiểm tra máy</b><span class="s">${tn}/${TESTS.length} bài đã làm</span></button>
+      <button class="tt" id="h-net"><div class="ic" style="${tone("#38BDF8")}">${ic("net2")}</div><b>Đo mạng</b><span class="s">${store.get("hpc_speed", []).length ? "Gần nhất " + store.get("hpc_speed", []).slice(-1)[0] + " Mbps" : "Tốc độ, ping, IP"}</span></button></div>
+    <div class="card"><div class="row" style="margin-bottom:12px"><h2 class="sp">Thông tin máy</h2><span class="chip">${esc(f.os)}</span></div><div class="grid">
+      ${tile("bat", "#FBBF24", "Pin", f.bat != null ? f.bat + "%" + (f.chg ? " ⚡" : "") : "—", f.bat != null ? `<div class="bar"><i style="width:${f.bat}%"></i></div>` : "")}
+      ${tile("ram", "#A78BFA", "RAM (ước tính)", esc(f.ram || "—"))}
+      ${tile("cpu", "#38BDF8", "CPU", f.cores ? f.cores + " nhân" : "—")}
+      ${tile("bench", "#8B5CF6", "Điểm hiệu năng", bh.length ? bh[bh.length - 1] : "Chưa đo")}
+      ${tile("net", "#2DE2B0", "Mạng", esc(f.net || "—"))}
+      ${tile("scr", "#F472B6", "Màn hình", `<span style="font-size:14px;color:var(--txt);font-weight:700">${esc(f.screen)}</span>`)}</div></div>
+    ${isAndroid ? `<div class="card"><h2>Lối tắt Cài đặt</h2><div class="sub" style="margin-bottom:10px">Mở thẳng trang cài đặt của Android. Nếu máy không mở, hãy vào Cài đặt theo cách thường.</div><div class="sc">${SETTINGS_LINKS.map(([n2, i2, a]) => `<a href="${intent("android.settings." + a)}">${ic(i2)}${n2}</a>`).join("")}</div></div>` : ""}`;
+  $("#gc").onclick = () => go("care"); $("#h-test").onclick = () => go("test"); $("#h-net").onclick = () => go("net"); animateRings();
+}
+
+const ago = ts => { if (typeof ts !== "number") return "đã làm"; const d = Math.floor((Date.now() - ts) / 864e5); return d <= 0 ? "làm hôm nay" : `làm ${d} ngày trước`; };
+const APPS = [
+  ["Zalo", "Mở Zalo → biểu tượng ⚙ Cài đặt → mục <b>Dữ liệu trên máy</b> (hoặc Quản lý dữ liệu) để xem và dọn ảnh, video, file đã tải. Sau đó dọn cache ở Thông tin ứng dụng (bên dưới)."],
+  ["Facebook / Messenger", "Mở menu ☰ → Cài đặt &amp; quyền riêng tư → Cài đặt → mục trình duyệt/bộ nhớ để xóa dữ liệu duyệt web. Sau đó xóa bộ nhớ đệm ở Thông tin ứng dụng."],
+  ["TikTok", "Hồ sơ → menu ☰ → Cài đặt và quyền riêng tư → <b>Giải phóng dung lượng</b> → Xóa bộ nhớ đệm. TikTok thường chiếm vài GB cache."],
+  ["YouTube", "Ảnh đại diện → Cài đặt → Tải xuống/Bộ nhớ: xóa video đã tải không xem nữa. Sau đó xóa bộ nhớ đệm ở Thông tin ứng dụng."],
+  ["Chrome", "Chrome → ⋮ → Cài đặt → Quyền riêng tư → <b>Xóa dữ liệu duyệt web</b> → chọn <i>Hình ảnh và tệp được lưu trong bộ nhớ đệm</i> (đừng tick Mật khẩu)."],
+];
+const BRANDS = {
+  "Samsung": "Cài đặt → <b>Chăm sóc thiết bị</b> → Tối ưu ngay (dọn RAM/bộ nhớ) và mục Pin → Giới hạn sử dụng nền cho app ít dùng.",
+  "Xiaomi / Redmi": "Ứng dụng <b>Bảo mật</b> → Dọn dẹp (xem kỹ trước khi xóa) và Tăng tốc. Tắt Tự khởi động của app ít dùng ở Quyền → Tự khởi động.",
+  "OPPO / Realme": "Cài đặt → Lưu trữ → Dọn dẹp, và <b>Pin</b> → quản lý hoạt động nền của từng app.",
+  "vivo": "Mở <b>iManager</b> (Quản lý điện thoại) → Dọn dẹp bộ nhớ, và Quản lý ứng dụng chạy nền.",
+  "iPhone": "Cài đặt → Cài đặt chung → <b>Dung lượng iPhone</b> → gỡ app không dùng (giữ dữ liệu) hoặc bật Tự động gỡ app. Tắt Làm mới ứng dụng trong nền cho app ít dùng. Khởi động lại máy mỗi tuần.",
+};
+function renderCare() {
+  const d = done(), n = TASKS.filter(t => d[t.id]).length, pct = Math.round(n / TASKS.length * 100);
+  const brand = store.get("hpc_brand", isIOS ? "iPhone" : "Samsung");
+  $("#s-care").innerHTML = `<div class="card"><div class="row"><h2 class="sp">Việc chăm sóc máy</h2><span class="chip ok">${n}/${TASKS.length}</span></div>
+    <div class="meter"><i style="width:${pct}%"></i></div><div class="sub">${n === TASKS.length ? "🎉 Tuyệt vời! Máy bạn đã được chăm sóc đầy đủ." : "Tick khi làm xong. Nút xanh mở thẳng trang Cài đặt (Android)."}</div></div>
+    ${TASKS.map(t => `<div class="task ${d[t.id] ? "done" : ""}"><div class="ic" style="${tone(t.c)}">${ic(t.i)}</div>
+      <div class="sp"><div class="t">${esc(t.t)}</div><div class="d">${esc(t.d)}</div>${t.path ? `<div class="path">📍 ${esc(t.path)}</div>` : ""}
+      ${d[t.id] ? `<div class="path" style="color:var(--acc)">✓ ${ago(d[t.id])}${t.id === "reboot" && typeof d[t.id] === "number" && Date.now() - d[t.id] > 7 * 864e5 ? " — đã đến lúc khởi động lại!" : ""}</div>` : ""}
+      ${t.a && isAndroid ? `<a href="${intent(t.a)}">Mở cài đặt →</a>` : ""}</div>
+      <input class="chk" type="checkbox" data-id="${t.id}" ${d[t.id] ? "checked" : ""}></div>`).join("")}
+    <div class="card" style="margin-top:14px"><h2>🧹 Dọn từng app nặng</h2><div class="sub" style="margin-bottom:10px">Các app này thường chiếm nhiều bộ nhớ nhất.</div>
+      ${APPS.map(([a, tx]) => `<details><summary>${esc(a)}</summary><div class="in">${tx}<div class="warn">Chỉ chọn <b>Xóa bộ nhớ đệm (Clear cache)</b>. KHÔNG bấm “Xóa dữ liệu”, vì sẽ đăng xuất và mất tin nhắn chưa sao lưu.</div></div></details>`).join("")}
+      <div class="note">Tên mục có thể khác chút tùy phiên bản app và hệ điều hành.</div></div>
+    <div class="card"><h2>📱 Mẹo theo hãng điện thoại</h2><div class="chips">${Object.keys(BRANDS).map(k => `<button data-b="${esc(k)}" class="${k === brand ? "on" : ""}">${esc(k)}</button>`).join("")}</div>
+      <div class="sub" style="font-size:13px;line-height:1.6">${BRANDS[brand] || BRANDS.Samsung}</div><div class="warn">Chỉ dùng công cụ có sẵn của hãng. Không cài app “tăng tốc/diệt virus” lạ, thường vô dụng và hay chứa quảng cáo.</div></div>
+    <button class="btn ghost" id="rs">Làm lại từ đầu</button>`;
+  document.querySelectorAll("#s-care .chk").forEach(i => i.onchange = () => { const x = done(); x[i.dataset.id] = i.checked ? Date.now() : false; store.set("hpc_tasks", x); renderCare(); renderHome(); });
+  document.querySelectorAll("#s-care [data-b]").forEach(b => b.onclick = () => { store.set("hpc_brand", b.dataset.b); const y = scrollY; renderCare(); scrollTo(0, y); });
+  $("#rs").onclick = () => { store.del("hpc_tasks"); renderCare(); renderHome(); toast("Đã đặt lại"); };
+}
+
+function renderTest() {
+  const tt = tests(), n = TESTS.filter(t => tt[t.id]).length, bad = TESTS.filter(t => tt[t.id] && tt[t.id].r === "fail").length;
+  $("#s-test").innerHTML = `<div class="card"><div class="row"><div class="sp"><h2>Kiểm tra máy</h2><div class="sub">Rất hữu ích khi mua điện thoại cũ hoặc nghi máy hỏng. Mọi bài chỉ đọc, không thay đổi gì trên máy.</div></div><span class="chip ${bad ? "" : "ok"}">${n}/${TESTS.length}</span></div>
+    <div class="meter"><i style="width:${Math.round(n / TESTS.length * 100)}%"></i></div>${bad ? `<div class="warn">Phát hiện ${bad} mục có lỗi — nên kiểm tra kỹ trước khi mua/dùng tiếp.</div>` : ""}</div>
+    <div class="tgrid">${TESTS.map(t => `<button class="tt" data-id="${t.id}"><span class="dot ${tt[t.id] ? tt[t.id].r : ""}"></span><div class="ic" style="${tone(t.c)}">${ic(t.i)}</div><b>${t.n}</b><span class="s">${t.s}</span></button>`).join("")}</div>
+    <div style="height:12px"></div><button class="btn" id="rp">📋 Copy báo cáo kiểm tra</button><div style="height:8px"></div><button class="btn ghost" id="rt">Xóa kết quả</button>`;
+  document.querySelectorAll("#s-test .tt").forEach(b => b.onclick = () => { const t = TESTS.find(x => x.id === b.dataset.id); const body = overlay(t.n, "", () => t.clean && t.clean()); t.run(body, t.id); });
+  $("#rp").onclick = async () => { const f = await deviceFacts(); const L = TESTS.map(t => `${tt[t.id] ? (tt[t.id].r === "pass" ? "✅" : tt[t.id].r === "fail" ? "❌" : "➖") : "⏳"} ${t.n}`).join("\n");
+    copy(`BÁO CÁO KIỂM TRA MÁY — Huy Phone Care\n${new Date().toLocaleString("vi-VN")}\nThiết bị: ${f.os} • ${f.screen}${f.ram ? " • RAM " + f.ram : ""}${f.cores ? " • " + f.cores + " nhân" : ""}\n\n${L}\n\n✅ bình thường  ❌ có lỗi  ⏳ chưa kiểm tra`, "Đã copy báo cáo"); };
+  $("#rt").onclick = () => { if (confirm("Xóa toàn bộ kết quả kiểm tra?")) { store.del("hpc_tests"); renderTest(); renderHome(); } };
+}
+
+function renderNet() {
+  const sp = store.get("hpc_speed", []);
+  const chart = () => sp.length ? `<div class="chart" style="margin-top:22px">${sp.slice(-8).map(v => `<i style="height:${Math.max(8, v / Math.max(...sp) * 100)}%"><em>${v}</em></i>`).join("")}</div><div class="sub">Các lần đo gần nhất (Mbps)</div>` : "";
+  $("#s-net").innerHTML = `<div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#38BDF8")};margin:0">${ic("net")}</div></div><div class="sp"><h2>Đo tốc độ mạng</h2><div class="sub">Tải thử file nhỏ, tốn khoảng 5 MB.</div></div></div>
+    <div class="big" id="sp" style="margin:14px 0 2px">${sp.length ? unit(sp[sp.length - 1], "Mbps") : unit("0", "Mbps")}</div><div class="meter"><i id="spm" style="width:${sp.length ? Math.min(100, sp[sp.length - 1]) : 0}%"></i></div><div class="sub" id="sp2">Bấm để bắt đầu đo</div><div id="spc">${chart()}</div><div style="height:12px"></div><button class="btn" id="bs">Bắt đầu đo</button></div>
+    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#2DE2B0")};margin:0">${ic("anim")}</div></div><div class="sp"><h2>Đo ping &amp; độ ổn định</h2><div class="sub">Độ trễ đến 4 dịch vụ phổ biến. Dưới 50 ms là tốt cho game.</div></div></div>
+    <div id="pl" style="margin-top:10px"></div><div style="height:10px"></div><button class="btn" id="bp">Đo ping</button></div>
+    <div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#A78BFA")};margin:0">${ic("info")}</div></div><div class="sp"><h2>IP &amp; nhà mạng</h2><div class="sub">Xem địa chỉ IP công khai và nhà mạng bạn đang dùng.</div></div></div>
+    <div class="live" id="ipb" style="display:none"></div><div style="height:10px"></div><button class="btn ghost" id="bi">Xem IP của tôi</button><div class="note">Bấm nút mới gửi 1 yêu cầu đến dịch vụ tra IP bên ngoài (ipwho.is). Không có dữ liệu nào khác được gửi.</div></div>
+    <div class="card"><div class="row"><div class="sp"><h2>Giữ màn hình sáng</h2><div class="sub">Không cho màn hình tự tắt khi đang đo hoặc xem hướng dẫn.</div></div><button class="btn ghost sm" id="wl">Bật</button></div></div>`;
+  $("#bs").onclick = async () => { const b = $("#bs"); b.disabled = true; $("#sp").innerHTML = unit("…", "Mbps"); $("#sp2").textContent = "Đang đo..."; $("#spm").style.width = "40%";
+    try { const t0 = performance.now(), r = await fetch("https://speed.cloudflare.com/__down?bytes=5000000&r=" + Math.random(), { cache: "no-store" });
+      const buf = await r.arrayBuffer(), sec = (performance.now() - t0) / 1000, mbps = +(buf.byteLength * 8 / sec / 1e6).toFixed(1);
+      sp.push(mbps); store.set("hpc_speed", sp.slice(-20)); $("#sp").innerHTML = unit(mbps, "Mbps"); $("#spm").style.width = Math.min(100, mbps) + "%"; $("#spc").innerHTML = chart();
+      $("#sp2").textContent = mbps >= 25 ? "Mạng nhanh 🚀" : mbps >= 8 ? "Mạng đủ dùng 👍" : "Mạng chậm 🐢"; renderHome();
+    } catch { $("#sp").innerHTML = unit("—", "Mbps"); $("#spm").style.width = "0"; $("#sp2").textContent = "Không đo được. Kiểm tra kết nối mạng."; } b.disabled = false; };
+  $("#bp").onclick = async () => { const b = $("#bp"); b.disabled = true; const T = [["Cloudflare", "https://www.cloudflare.com/cdn-cgi/trace"], ["Google", "https://www.google.com/generate_204"], ["Facebook", "https://www.facebook.com/favicon.ico"], ["YouTube", "https://www.youtube.com/favicon.ico"]];
+    $("#pl").innerHTML = T.map(([n]) => `<div class="pr"><span class="sp">${n}</span><span class="badge b-y" data-n="${n}">…</span></div>`).join(""); const all = [];
+    for (const [n, u] of T) { const v = []; for (let i = 0; i < 4; i++) { const t = performance.now(); try { await fetch(u + "?r=" + Math.random(), { mode: "no-cors", cache: "no-store" }); v.push(performance.now() - t); } catch {} }
+      const el = $(`[data-n="${n}"]`); if (!el) continue; if (v.length) { v.sort((a, c) => a - c); const med = v[v.length >> 1]; all.push(...v); el.textContent = Math.round(med) + " ms"; el.className = "badge " + (med < 50 ? "b-g" : med < 120 ? "b-y" : "b-r"); } else { el.textContent = "lỗi"; el.className = "badge b-r"; } }
+    if (all.length > 3) { const avg = all.reduce((a, c) => a + c, 0) / all.length, jit = Math.sqrt(all.reduce((a, c) => a + (c - avg) ** 2, 0) / all.length); $("#pl").insertAdjacentHTML("beforeend", `<div class="note" style="color:var(--dim)">Trung bình ${Math.round(avg)} ms • Dao động ${Math.round(jit)} ms — ${jit < 15 ? "mạng rất ổn định" : jit < 40 ? "mạng ổn" : "mạng dao động nhiều, game có thể giật"}.</div>`); }
+    b.disabled = false; };
+  $("#bi").onclick = async () => { const bx = $("#ipb"); bx.style.display = "block"; bx.textContent = "Đang tra…"; try { const r = await (await fetch("https://ipwho.is/")).json(); if (!r.success) throw 0; bx.innerHTML = `IP: <b>${esc(r.ip)}</b><br>Nhà mạng: <b>${esc((r.connection && (r.connection.isp || r.connection.org)) || "—")}</b><br>Khu vực: <b>${esc(r.city || "—")}, ${esc(r.country || "")}</b>`; } catch { bx.textContent = "Không tra được. Kiểm tra kết nối mạng."; } };
+  let lock = null; $("#wl").onclick = async () => { const b = $("#wl"); if (lock) { try { await lock.release(); } catch {} lock = null; b.textContent = "Bật"; return; } try { lock = await navigator.wakeLock.request("screen"); b.textContent = "Tắt"; lock.addEventListener("release", () => { lock = null; b.textContent = "Bật"; }); } catch { toast("Trình duyệt không hỗ trợ giữ màn hình sáng"); } };
+}
+
+function renderHelp(info, dev) {
+  $("#s-help").innerHTML = `<div class="card hero" style="text-align:center"><div style="font-size:46px">🆘</div><h2 style="font-size:19px">Gặp lỗi? Shop hỗ trợ ngay</h2><div class="sub" style="color:rgba(255,255,255,.85)">Bấm nút bên dưới để mở trang hỗ trợ.</div>
+    <div style="height:14px"></div><a class="btn white" style="display:block;text-decoration:none;text-align:center" href="${SUPPORT_URL}" target="_blank" rel="noopener">💬 Mở trang hỗ trợ</a>
+    <div style="height:8px"></div><button class="btn ghost" id="ci" style="background:rgba(255,255,255,.18);border-color:rgba(255,255,255,.3)">📋 Copy thông tin thiết bị gửi shop</button></div>
+    <div class="card"><div class="row" style="margin-bottom:10px"><h2 class="sp">Bản quyền</h2><span class="chip ok">Đã kích hoạt</span></div>
+      <div class="mini"><span>Khách hàng</span><b>${esc(info.name || "")}</b></div>
+      <div class="grid" style="margin-top:10px"><div class="mini"><span>Mã key</span><b style="font-size:14px">${esc(info.id || "")}</b></div><div class="mini"><span>Hạn dùng</span><b style="font-size:14px">${esc(expText(info))}</b></div></div>
+      <div class="mini" style="margin-top:10px"><span>Mã thiết bị</span><b style="font-size:15px;font-family:ui-monospace,Consolas,monospace">${fmtId(dev)}</b></div>
+      <div style="height:12px"></div><button class="btn red" id="da">Gỡ kích hoạt trên thiết bị này</button>
+      <div class="note">Key chỉ chạy trên đúng thiết bị đã kích hoạt. Xóa dữ liệu trình duyệt sẽ tạo mã thiết bị mới, khi đó hãy liên hệ shop.</div></div>
+    <div class="card"><h2>🔒 Quyền riêng tư</h2><div class="note" style="color:var(--dim);margin-top:6px">• Mọi kết quả kiểm tra, điểm số, lịch sử chỉ lưu trên máy bạn.<br>• Không có tài khoản, không theo dõi, không quảng cáo.<br>• Chỉ 3 việc dùng mạng, và chỉ khi bạn bấm: đo tốc độ/ping, tra IP, và kiểm tra key.</div></div>
+    <div class="note" style="text-align:center">Huy Phone Care v${APP_VERSION} • SHOP HUY VIP${(window.matchMedia("(display-mode: standalone)").matches ? "" : "<br>Mẹo: menu ⋮ → Thêm vào màn hình chính để dùng như app")}</div>`;
+  $("#ci").onclick = () => copy(`Huy Phone Care v${APP_VERSION}\nKhách: ${info.name}  |  Key: ${info.id}\nThiết bị: ${fmtId(dev)}\n${navigator.userAgent}\nMàn hình: ${screen.width}x${screen.height}`, "Đã copy, hãy dán cho shop");
+  $("#da").onclick = () => { if (confirm("Gỡ kích hoạt trên thiết bị này? Bạn sẽ cần nhập lại key.")) { store.del("hpc_key"); boot(); } };
+}
+
+// ======================================================================
+// BẢN ANDROID — giao diện dùng cầu nối HuyNative (chỉ có trong APK)
+// ======================================================================
+const fmtB = n => { if (n == null || n < 0) return "—"; const u = ["B", "KB", "MB", "GB", "TB"]; let i = 0; while (n >= 1024 && i < 4) { n /= 1024; i++; } return (i > 1 ? n.toFixed(1) : Math.round(n)) + " " + u[i]; };
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const NS = { perms: {}, info: {}, run: false, wizard: null, seg: { cln: "junk", tol: "test" } };
+const CAT_INFO = {
+  thumbs: ["Ảnh xem trước (thumbnails)", "Android tự tạo lại khi cần, xóa rất an toàn.", true],
+  temp: ["File tạm & nhật ký", "Các file .tmp, .log cũ hơn 1 ngày.", true],
+  partial: ["Tải dở dang lâu ngày", "File tải chưa xong, cũ hơn 3 ngày.", true],
+  empty: ["Thư mục rỗng", "Thư mục không chứa gì.", true],
+  apk: ["File cài đặt APK đã tải", "Bộ cài app cũ trong bộ nhớ. Xem kỹ trước khi dọn.", false],
+};
+const refreshPerms = () => { NS.perms = natS("perms") || {}; return NS.perms; };
+const permMissing = () => ["files", "usage", "write", "battery"].filter(k => !NS.perms[k]).length;
+function vib(p) { try { navigator.vibrate && navigator.vibrate(p); } catch {} }
+function countUp(el, to, fmt, ms = 1100) { const t0 = performance.now(); const f = t => { const k = Math.min(1, (t - t0) / ms), e = 1 - Math.pow(1 - k, 3); if (el.isConnected) el.textContent = fmt(to * e); if (k < 1) requestAnimationFrame(f); }; requestAnimationFrame(f); }
+function confetti() {
+  const c = document.createElement("canvas"); c.className = "cf"; c.width = innerWidth; c.height = innerHeight; document.body.appendChild(c);
+  const g = c.getContext("2d"), cols = ["#2DE2B0", "#38BDF8", "#8B5CF6", "#FBBF24", "#F472B6"], P = [];
+  for (let i = 0; i < 90; i++) P.push({ x: innerWidth / 2, y: innerHeight * .38, vx: (Math.random() - .5) * 13, vy: -Math.random() * 13 - 3, s: 4 + Math.random() * 5, c: cols[i % 5], r: Math.random() * 6 });
+  let n = 0; (function f() { g.clearRect(0, 0, c.width, c.height); P.forEach(p => { p.vy += .35; p.x += p.vx; p.y += p.vy; p.r += .2; g.save(); g.translate(p.x, p.y); g.rotate(p.r); g.fillStyle = p.c; g.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * .6); g.restore(); }); if (++n < 100) requestAnimationFrame(f); else c.remove(); })();
+}
+const avColor = s => { let h = 0; for (const ch of s) h = (h * 31 + ch.charCodeAt(0)) % 360; return `hsl(${h} 60% 45%)`; };
+const dayAgo = ts => !ts ? "chưa dùng gần đây" : (d => d <= 0 ? "dùng hôm nay" : `dùng ${d} ngày trước`)(Math.floor((Date.now() - ts) / 864e5));
+
+function nshell(info, dev) {
+  document.body.classList.add("nat");
+  $("#app").innerHTML = `<div class="wrap">
+    <div class="top"><div class="logo">H</div><div class="sp"><h1>Huy Phone Care</h1><div class="sub">Xin chào, ${esc(info.name || "bạn")} 👋</div></div><span class="chip ok">PRO</span></div>
+    <section class="scr on" id="s-opt"></section><section class="scr" id="s-cln"></section><section class="scr" id="s-app"></section>
+    <section class="scr" id="s-tol"><div class="seg" id="tseg">${[["test", "Kiểm tra"], ["net", "Mạng"], ["pow", "Tăng tốc"], ["care", "Chăm sóc"]].map(([k, n], i) => `<button data-s="${k}" class="${i ? "" : "on"}">${n}</button>`).join("")}</div>
+      <div class="ss on" id="s-test"></div><div class="ss" id="s-net"></div><div class="ss" id="s-pow"></div><div class="ss" id="s-care"></div></section>
+    <section class="scr" id="s-set"><div id="perm-box"></div><div id="s-help"></div></section></div>
+    <nav class="tabs">${[["opt", "bolt", "Tối ưu"], ["cln", "trash", "Dọn dẹp"], ["app", "apps", "Ứng dụng"], ["tol", "test", "Công cụ"], ["set", "gear", "Cài đặt"]].map(([k, i, n], x) => `<button data-t="${k}" class="${x ? "" : "on"}">${ic(i)}${n}</button>`).join("")}</nav>`;
+  document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => { go(b.dataset.t); if (b.dataset.t === "app") renderApps(); if (b.dataset.t === "cln") renderClean(); });
+  document.querySelectorAll("#tseg button").forEach(b => b.onclick = () => { NS.seg.tol = b.dataset.s; document.querySelectorAll("#tseg button").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll("#s-tol .ss").forEach(s => s.classList.toggle("on", s.id === "s-" + b.dataset.s)); if (b.dataset.s === "pow") renderPower(); });
+  refreshPerms(); renderOpt(); renderClean(); renderApps(); renderTest(); renderNet(); renderCare(); renderPower(); renderSettings(info, dev);
+  window.__resume = () => { refreshPerms(); wizardNext(); renderOpt(); renderSettings(info, dev); if (window.__tab === "cln") renderClean(); if (window.__tab === "app") renderApps(); };
+  window.__back = () => { if (openOv) { closeOv(); return true; } if (NS.run) return true; if ((window.__tab || "opt") !== "opt") { go("opt"); return true; } return false; };
+}
+
+// ---------------------------------------------------------------- TỐI ƯU
+function renderOpt() {
+  if (NS.run) return;
+  const i = NS.info = natS("info") || {}, h = store.get("hpc_opt", []), last = h[h.length - 1], tot = h.reduce((a, x) => a + (x.bytes || 0), 0);
+  const ramU = i.ramTotal ? Math.round((1 - i.ramFree / i.ramTotal) * 100) : 0, stU = i.stTotal ? Math.round((1 - i.stFree / i.stTotal) * 100) : 0;
+  const tile = (icon, col, lab, val, pct) => `<div class="mini"><div class="ic" style="${tone(col)}">${ic(icon)}</div><span>${lab}</span><b>${val}</b><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+  const miss = permMissing();
+  $("#s-opt").innerHTML = `<div class="orbwrap"><div class="orb" id="orb" role="button" aria-label="Tối ưu 1 chạm"><div class="ra"></div><div class="rb"></div><div class="core"><div><div class="ol">TỐI ƯU</div><div class="os">1 CHẠM</div></div></div></div></div>
+    <div class="sub" style="text-align:center;margin:2px 0 14px">${last ? `Lần gần nhất: ${new Date(last.at).toLocaleString("vi-VN")} • giải phóng ${fmtB(last.bytes)}` : "Chạm vào vòng tròn để tối ưu toàn bộ máy"}</div>
+    ${miss ? `<div class="card" style="border-color:rgba(251,191,36,.4);background:rgba(251,191,36,.07)"><div class="row"><div class="sp"><b style="font-size:14px">⚡ Mở khóa tối ưu sâu</b><div class="sub">Còn ${miss} quyền chưa cấp. Cấp đủ để dọn rác, quản lý app và tinh chỉnh máy.</div></div><button class="btn sm" id="gp">Cấp quyền</button></div></div>` : ""}
+    <div class="grid" style="margin-bottom:12px">
+      ${tile("ram", "#A78BFA", "RAM đang dùng", ramU + "%", ramU)}${tile("store", "#38BDF8", "Bộ nhớ đã dùng", stU + "%", stU)}
+      ${tile("bat", "#FBBF24", "Pin", (i.bat >= 0 ? i.bat + "%" : "—") + (i.charging ? " ⚡" : ""), Math.max(0, i.bat || 0))}${tile("cpu", "#FB7185", "Nhiệt độ pin", i.temp ? i.temp.toFixed(1) + "°C" : "—", Math.min(100, (i.temp || 0) * 2))}</div>
+    ${tot ? `<div class="card"><div class="row"><div class="sp"><div class="sub">Tổng đã giải phóng</div><div class="bigres" style="text-align:left;font-size:32px">${fmtB(tot)}</div></div><span class="chip ok">${h.length} lần</span></div></div>` : ""}
+    <div class="card safe"><div style="color:var(--acc);flex:none;width:26px">${ic("shield")}</div><div><b style="font-size:14px">Tối ưu an toàn</b><div class="sub" style="margin-top:3px">File dọn đi vào <b>Thùng rác 7 ngày</b>, khôi phục bất cứ lúc nào. Không đụng ảnh, video, tài liệu, dữ liệu app. Không root.</div></div></div>`;
+  $("#orb").onclick = runOptimize; const g = $("#gp"); if (g) g.onclick = () => { go("set"); startWizard(); };
+}
+
+async function runOptimize() {
+  if (NS.run) return; NS.run = true; vib(25);
+  const P = refreshPerms(), before = natS("info") || {}, R = { bytes: 0, ram: 0, files: 0, apps: 0, lines: [] };
+  const steps = [
+    ["Kiểm tra an toàn thiết bị", async () => { const i = natS("info") || {}; const w = i.temp >= 45 ? " • máy đang nóng, nên nghỉ vài phút" : ""; return [true, `Pin ${i.bat}% • ${i.temp ? i.temp.toFixed(1) : "?"}°C${w}`]; }],
+    ["Quét file rác an toàn", async () => { if (!P.files) return [false, "Chưa cấp quyền Quản lý tệp"]; const r = await nat("scanJunk"); if (r.err) return [false, "Không quét được"]; R.scan = r; return [true, `Tìm thấy ${fmtB(r.total)} có thể dọn`]; }],
+    ["Chuyển rác vào Thùng rác", async () => { if (!P.files || !R.scan) return [false, "Bỏ qua"]; const r = await nat("cleanJunk", { cats: ["thumbs", "temp", "partial", "empty"] }); if (r.err) return [false, "Không dọn được"]; R.bytes = r.bytes; R.files = r.moved; return [true, `${r.moved} file • ${fmtB(r.bytes)} (khôi phục được 7 ngày)`]; }],
+    ["Giải phóng RAM", async () => { const r = await nat("boost", { keep: store.get("hpc_keep", []) }); if (r.err) return [false, "Không thực hiện được"]; R.ram = r.freed; R.tried = r.tried; return [true, `Dừng ${r.tried} ứng dụng nền • +${fmtB(r.freed)} RAM trống`]; }],
+    ["Tăng tốc hoạt ảnh (tùy chọn)", async () => { if (!P.secure) return [false, "Cần quyền nâng cao (xem mục Cài đặt)"]; const r = await nat("setAnim", { scale: 0.5 }); R.anim = r.ok; return [!!r.ok, r.ok ? "Hoạt ảnh nhanh gấp 2 • khôi phục được" : "Không áp dụng được"]; }],
+    ["Phân tích ứng dụng nặng / ít dùng", async () => { if (!P.usage) return [false, "Chưa cấp quyền Truy cập sử dụng"]; const r = await nat("appStats"); if (r.err) return [false, "Không đọc được"]; const old = r.apps.filter(a => !a.last || Date.now() - a.last > 30 * 864e5).length; R.apps = old; return [true, old ? `${old} ứng dụng lâu không dùng (xem tab Ứng dụng)` : "Không có ứng dụng bỏ quên"]; }],
+  ];
+  $("#s-opt").innerHTML = `<div class="orbwrap"><div class="orb run" id="orb"><div class="ra"></div><div class="rb"></div><div class="core"><div><div class="pc" id="pc">0%</div><div class="os">ĐANG TỐI ƯU</div></div></div></div></div>
+    <div class="card" style="margin-top:14px" id="stl">${steps.map(([t], k) => `<div class="stp" id="st${k}"><div class="si"></div><div class="sp"><div>${t}</div><small id="sm${k}"></small></div></div>`).join("")}</div>`;
+  for (let k = 0; k < steps.length; k++) {
+    const row = $("#st" + k); if (!row) break; row.className = "stp on"; $("#pc").textContent = Math.round(k / steps.length * 100) + "%";
+    let res; const t0 = Date.now(); try { res = await steps[k][1](); } catch (e) { res = [false, "Lỗi: " + (e && e.message || e)]; }
+    const rest = 800 - (Date.now() - t0); if (rest > 0) await sleep(rest);
+    row.className = "stp " + (res[0] ? "ok" : "sk"); row.querySelector(".si").textContent = res[0] ? "✓" : "–"; $("#sm" + k).textContent = res[1]; R.lines.push(`${res[0] ? "✅" : "➖"} ${steps[k][0]}: ${res[1]}`);
+  }
+  const after = natS("info") || {}; $("#pc").textContent = "100%"; await sleep(350);
+  const gain = Math.max(0, (after.stFree || 0) - (before.stFree || 0)), shown = R.bytes || gain;
+  const h = store.get("hpc_opt", []); h.push({ at: Date.now(), bytes: R.bytes, ram: R.ram }); store.set("hpc_opt", h.slice(-30));
+  NS.run = false; vib([30, 50, 30]); confetti();
+  $("#s-opt").innerHTML = `<div class="orbwrap"><div class="orb done" id="orb"><div class="ra"></div><div class="rb"></div><div class="core"><div><div class="pc">✓</div><div class="os">HOÀN TẤT</div></div></div></div></div>
+    <div class="card" style="margin-top:12px"><div class="sub" style="text-align:center">Đã giải phóng</div><div class="bigres" id="bg">0 B</div>
+    <div class="kv"><span>RAM trống</span><b>${fmtB(before.ramFree)} → ${fmtB(after.ramFree)}</b></div>
+    <div class="kv"><span>Bộ nhớ trống</span><b>${fmtB(before.stFree)} → ${fmtB(after.stFree)}</b></div>
+    <div class="kv"><span>File chuyển vào Thùng rác</span><b>${R.files}</b></div>
+    <div class="kv"><span>Ứng dụng nền đã dừng</span><b>${R.tried || 0}</b></div>
+    <div class="kv"><span>Pin / nhiệt độ</span><b>${after.bat}% • ${after.temp ? after.temp.toFixed(1) : "?"}°C</b></div></div>
+    <div class="card">${R.lines.map(l => `<div class="sub" style="padding:4px 0">${esc(l)}</div>`).join("")}</div>
+    <div class="grid"><button class="btn ghost" id="rp">📋 Copy báo cáo</button><button class="btn" id="again">Xong</button></div>
+    <div class="note">RAM do Android tự quản lý nên con số có thể thay đổi nhanh. Rác nằm trong Thùng rác (tab Dọn dẹp) và tự xóa sau 7 ngày.</div>`;
+  countUp($("#bg"), shown, fmtB); $("#again").onclick = renderOpt;
+  $("#rp").onclick = () => copy(`HUY PHONE CARE — BÁO CÁO TỐI ƯU\n${new Date().toLocaleString("vi-VN")}\nĐã giải phóng: ${fmtB(shown)}\n\n${R.lines.join("\n")}`, "Đã copy báo cáo");
+}
+
+// ---------------------------------------------------------------- DỌN DẸP
+const CL = { scan: null, large: null, dup: null, trash: null, minMB: 100 };
+function needFiles(box) {
+  box.innerHTML = `<div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#FBBF24")};margin:0">${ic("lock")}</div></div><div class="sp"><h2>Cần quyền Quản lý tệp</h2><div class="sub">Để quét và dọn file, bạn cần cấp quyền “Cho phép quản lý tất cả tệp”. Chỉ bấm khi bạn muốn dọn dẹp.</div></div></div><div style="height:12px"></div><button class="btn" id="np">Cấp quyền ngay</button></div>`;
+  $("#np").onclick = () => natS("openPerm", { name: "files" });
+}
+function renderClean() {
+  const seg = NS.seg.cln, P = refreshPerms();
+  $("#s-cln").innerHTML = `<div class="seg" id="cseg">${[["junk", "Rác"], ["large", "File lớn"], ["dup", "Trùng lặp"], ["trash", "Thùng rác"]].map(([k, n]) => `<button data-s="${k}" class="${k === seg ? "on" : ""}">${n}</button>`).join("")}</div><div id="cbox"></div>`;
+  document.querySelectorAll("#cseg button").forEach(b => b.onclick = () => { NS.seg.cln = b.dataset.s; renderClean(); });
+  const box = $("#cbox");
+  if (seg === "trash") return renderTrash(box);
+  if (!P.files) return needFiles(box);
+  if (seg === "junk") return renderJunk(box);
+  if (seg === "large") return renderLarge(box);
+  return renderDup(box);
+}
+function donut(pct, label, sub) { const C = 2 * Math.PI * 58; return `<div class="donut"><svg viewBox="0 0 140 140"><circle cx="70" cy="70" r="58" fill="none" stroke="rgba(255,255,255,.1)" stroke-width="12"/><circle cx="70" cy="70" r="58" fill="none" stroke="url(#dg)" stroke-width="12" stroke-linecap="round" stroke-dasharray="${C * pct / 100} ${C}"/><defs><linearGradient id="dg"><stop offset="0" stop-color="#2DE2B0"/><stop offset="1" stop-color="#38BDF8"/></linearGradient></defs></svg><div class="c"><div><div style="font-size:24px;font-weight:900">${label}</div><div class="sub">${sub}</div></div></div></div>`; }
+function renderJunk(box) {
+  const i = natS("info") || {}, used = i.stTotal ? Math.round((1 - i.stFree / i.stTotal) * 100) : 0;
+  if (!CL.scan) { box.innerHTML = `<div class="card" style="text-align:center">${donut(used, used + "%", "đã dùng")}<div class="sub">Còn trống ${fmtB(i.stFree)} / ${fmtB(i.stTotal)}</div><div style="height:14px"></div><button class="btn" id="sc">🔍 Quét rác ngay</button><div class="note">Chỉ quét các loại rác chắc chắn an toàn. Không đụng ảnh, video, tài liệu.</div></div>`; $("#sc").onclick = doScan; return; }
+  const r = CL.scan, sel = CL.sel || (CL.sel = new Set(Object.keys(CAT_INFO).filter(k => CAT_INFO[k][2])));
+  box.innerHTML = `<div class="card" style="text-align:center"><div class="sub">Có thể dọn</div><div class="bigres">${fmtB(r.total)}</div></div>
+    ${r.cats.map(c => `<div class="card"><div class="row"><input type="checkbox" class="cb" data-c="${c.id}" ${sel.has(c.id) ? "checked" : ""} ${c.count ? "" : "disabled"}><div class="sp"><b style="font-size:14px">${CAT_INFO[c.id][0]}</b><div class="sub">${CAT_INFO[c.id][1]}</div></div><div style="text-align:right"><b>${c.id === "empty" ? c.count + " mục" : fmtB(c.bytes)}</b><div class="sub">${c.id === "empty" ? "" : c.count + " file"}</div></div></div>
+      ${c.sample.length ? `<details style="margin:10px 0 0"><summary style="padding:8px 10px;font-size:12px">Xem ví dụ</summary><div class="in" style="font-size:11px;word-break:break-all">${c.sample.slice(0, 10).map(esc).join("<br>")}</div></details>` : ""}</div>`).join("")}
+    <button class="btn" id="cl">🧹 Dọn mục đã chọn</button><div style="height:8px"></div><button class="btn ghost" id="rs">Quét lại</button><div class="note">File được chuyển vào Thùng rác và khôi phục được trong 7 ngày.</div>`;
+  box.querySelectorAll(".cb").forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.c) : sel.delete(c.dataset.c); });
+  $("#rs").onclick = doScan;
+  $("#cl").onclick = async () => { if (!sel.size) return toast("Chưa chọn mục nào"); if (!confirm("Chuyển các mục đã chọn vào Thùng rác?\nBạn có thể khôi phục trong 7 ngày.")) return; box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div><div class="sub">Đang dọn…</div></div>`; const o = await nat("cleanJunk", { cats: [...sel] }); CL.scan = null; CL.sel = null; vib(40); if (o.err) toast("Không dọn được"); else { toast(`Đã dọn ${fmtB(o.bytes)} (${o.moved} file)`); const h = store.get("hpc_opt", []); h.push({ at: Date.now(), bytes: o.bytes, ram: 0 }); store.set("hpc_opt", h.slice(-30)); } renderClean(); };
+}
+async function doScan() { const box = $("#cbox"); box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div><b>Đang quét…</b><div class="sub">Có thể mất vài chục giây</div></div>`; const r = await nat("scanJunk"); if (r.err) { CL.scan = null; if (r.err === "need_files") return renderClean(); box.innerHTML = `<div class="card err">Không quét được: ${esc(r.err)}</div>`; return; } CL.scan = r; CL.sel = null; renderClean(); }
+
+function renderLarge(box) {
+  if (!CL.large) { box.innerHTML = `<div class="card"><h2>Tìm file lớn</h2><div class="sub">Video, file nén, bộ cài… chiếm nhiều chỗ nhất.</div><div class="chips" style="margin-top:10px">${[50, 100, 300, 1000].map(m => `<button data-m="${m}" class="${m === CL.minMB ? "on" : ""}">≥ ${m >= 1000 ? "1 GB" : m + " MB"}</button>`).join("")}</div><button class="btn" id="fl">🔍 Tìm file lớn</button></div>`;
+    box.querySelectorAll("[data-m]").forEach(b => b.onclick = () => { CL.minMB = +b.dataset.m; renderLarge(box); });
+    $("#fl").onclick = async () => { box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div><b>Đang tìm…</b></div>`; const r = await nat("largeFiles", { minMB: CL.minMB }); CL.large = r.err ? null : r.files; if (r.err) toast("Không tìm được"); renderClean(); }; return; }
+  const sel = new Set();
+  box.innerHTML = `<div class="card"><div class="row"><h2 class="sp">${CL.large.length} file lớn nhất</h2><button class="mb" id="back">Tìm lại</button></div><div class="sub">Tick file bạn muốn chuyển vào Thùng rác.</div></div>
+    <div class="card">${CL.large.length ? CL.large.map((f, k) => `<div class="row2"><input type="checkbox" class="cb" data-k="${k}"><div class="sp"><div class="nm">${esc(f.name)}</div><div class="sm">${esc(f.rel)}</div></div><b style="font-size:13px">${fmtB(f.size)}</b></div>`).join("") : `<div class="sub">Không có file nào lớn như vậy 🎉</div>`}</div>
+    ${CL.large.length ? `<button class="btn" id="tr">Chuyển vào Thùng rác</button>` : ""}`;
+  $("#back").onclick = () => { CL.large = null; renderClean(); };
+  box.querySelectorAll(".cb").forEach(c => c.onchange = () => { c.checked ? sel.add(+c.dataset.k) : sel.delete(+c.dataset.k); });
+  const tr = $("#tr"); if (tr) tr.onclick = async () => { if (!sel.size) return toast("Chưa chọn file nào"); if (!confirm(`Chuyển ${sel.size} file vào Thùng rác?\nKhôi phục được trong 7 ngày.`)) return; const o = await nat("trashFiles", { paths: [...sel].map(k => CL.large[k].path) }); CL.large = null; toast(o.err ? "Không thực hiện được" : `Đã chuyển ${o.moved} file (${fmtB(o.bytes)})`); renderClean(); };
+}
+function renderDup(box) {
+  if (!CL.dup) { box.innerHTML = `<div class="card"><h2>Tìm file trùng lặp</h2><div class="sub">So sánh nội dung thật của file (không chỉ tên). Luôn giữ lại 1 bản gốc (bản cũ nhất).</div><div style="height:12px"></div><button class="btn" id="fd">🔍 Tìm file trùng</button></div>`;
+    $("#fd").onclick = async () => { box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div><b>Đang so sánh…</b><div class="sub">Có thể mất 1 phút</div></div>`; const r = await nat("duplicates"); CL.dup = r.err ? null : r.groups; if (r.err) toast("Không quét được"); renderClean(); }; return; }
+  const sel = new Set(); CL.dup.forEach((g, gi) => g.files.forEach((f, fi) => { if (fi > 0) sel.add(gi + ":" + fi); }));
+  const waste = () => [...sel].reduce((a, k) => a + CL.dup[+k.split(":")[0]].size, 0);
+  box.innerHTML = `<div class="card"><div class="row"><h2 class="sp">${CL.dup.length} nhóm trùng</h2><button class="mb" id="back">Quét lại</button></div><div class="sub">Mặc định giữ bản cũ nhất, các bản còn lại được chọn để dọn.</div></div>
+    ${CL.dup.map((g, gi) => `<div class="card"><b style="font-size:13px">${g.files.length} bản • lãng phí ${fmtB(g.waste)}</b>${g.files.map((f, fi) => `<div class="row2"><input type="checkbox" class="cb" data-k="${gi}:${fi}" ${fi ? "checked" : "disabled"}><div class="sp"><div class="nm">${esc(f.name)}</div><div class="sm">${esc(f.rel)}</div></div>${fi ? "" : `<span class="chip ok">Giữ</span>`}</div>`).join("")}</div>`).join("")}
+    ${CL.dup.length ? `<button class="btn" id="tr">Chuyển bản trùng vào Thùng rác (<span id="wz">${fmtB(waste())}</span>)</button>` : `<div class="card"><div class="sub">Không có file trùng 🎉</div></div>`}`;
+  $("#back").onclick = () => { CL.dup = null; renderClean(); };
+  box.querySelectorAll(".cb").forEach(c => c.onchange = () => { c.checked ? sel.add(c.dataset.k) : sel.delete(c.dataset.k); const z = $("#wz"); if (z) z.textContent = fmtB(waste()); });
+  const tr = $("#tr"); if (tr) tr.onclick = async () => { if (!sel.size) return toast("Chưa chọn file nào"); if (!confirm(`Chuyển ${sel.size} bản trùng vào Thùng rác?\nMỗi nhóm luôn giữ lại ít nhất 1 bản.`)) return;
+    const groups = CL.dup.map((g, gi) => ({ all: g.files.map(f => f.path), sel: g.files.filter((f, fi) => sel.has(gi + ":" + fi)).map(f => f.path) })).filter(g => g.sel.length);
+    const o = await nat("trashDup", { groups }); CL.dup = null; toast(o.err ? "Không thực hiện được" : `Đã chuyển ${o.moved} file (${fmtB(o.bytes)})`); renderClean(); };
+}
+async function renderTrash(box) {
+  box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div></div>`;
+  const r = await nat("trashList"); CL.trash = r; if (NS.seg.cln !== "trash") return;
+  const it = (r.items || []).slice().reverse();
+  box.innerHTML = `<div class="card"><div class="row"><div class="sp"><h2>Thùng rác</h2><div class="sub">${it.length} mục • ${fmtB(r.total)} • tự xóa sau 7 ngày</div></div><span class="chip ok">An toàn</span></div></div>
+    ${it.length ? `<div class="card">${it.map(o => `<div class="row2"><div class="sp"><div class="nm">${esc(o.name)}</div><div class="sm">${fmtB(o.size)} • còn ${Math.max(0, 7 - Math.floor((Date.now() - o.at) / 864e5))} ngày</div></div><button class="mb on" data-r="${esc(o.id)}">Khôi phục</button></div>`).join("")}</div>
+    <div class="grid"><button class="btn ghost" id="ra">Khôi phục tất cả</button><button class="btn red" id="ea">Xóa hẳn tất cả</button></div>` : `<div class="card" style="text-align:center"><div style="font-size:40px">🗑️</div><div class="sub">Thùng rác trống</div></div>`}`;
+  box.querySelectorAll("[data-r]").forEach(b => b.onclick = async () => { const o = await nat("trashRestore", { id: b.dataset.r }); toast(o.ok ? "Đã khôi phục" : "Không khôi phục được"); renderClean(); });
+  const ra = $("#ra"); if (ra) ra.onclick = async () => { const o = await nat("trashRestore", { id: "*" }); toast(o.ok ? "Đã khôi phục tất cả" : "Không khôi phục được"); renderClean(); };
+  const ea = $("#ea"); if (ea) ea.onclick = async () => { if (!confirm("Xóa hẳn mọi thứ trong Thùng rác?\nKhông thể khôi phục sau đó.")) return; await nat("trashEmpty"); toast("Đã xóa hẳn"); renderClean(); };
+}
+
+// ---------------------------------------------------------------- ỨNG DỤNG
+const AP = { list: null, f: "size", q: "" };
+async function renderApps() {
+  const box = $("#s-app"), P = refreshPerms();
+  if (!P.usage) { box.innerHTML = `<div class="card"><div class="row"><div class="mini" style="padding:9px"><div class="ic" style="${tone("#A78BFA")};margin:0">${ic("apps")}</div></div><div class="sp"><h2>Quản lý ứng dụng</h2><div class="sub">Xem app nào nặng nhất, lâu không dùng nhất. Cần quyền “Truy cập sử dụng”.</div></div></div><div style="height:12px"></div><button class="btn" id="np">Cấp quyền ngay</button></div>`; $("#np").onclick = () => natS("openPerm", { name: "usage" }); return; }
+  if (!AP.list) { box.innerHTML = `<div class="card" style="text-align:center"><div class="radar"></div><b>Đang đọc danh sách ứng dụng…</b></div>`; const r = await nat("appStats"); if (r.err) { box.innerHTML = `<div class="card err">Không đọc được (${esc(r.err)}).</div>`; return; } AP.list = r.apps; }
+  const keep = new Set(store.get("hpc_keep", [])), now = Date.now();
+  let L = AP.list.filter(a => a.name.toLowerCase().includes(AP.q.toLowerCase()));
+  if (AP.f === "old") L = L.filter(a => !a.last || now - a.last > 30 * 864e5).sort((a, b) => (a.last || 0) - (b.last || 0));
+  if (AP.f === "keep") L = L.filter(a => keep.has(a.pkg));
+  const tot = AP.list.reduce((s, a) => s + Math.max(0, a.size), 0);
+  box.innerHTML = `<div class="card"><div class="row"><div class="sp"><h2>${AP.list.length} ứng dụng</h2><div class="sub">Tổng ${fmtB(tot)} • bấm 🛡 để bảo vệ app khỏi bị dừng nền</div></div><button class="mb" id="rf">↻</button></div></div>
+    <input class="search" id="q" placeholder="Tìm ứng dụng…" value="${esc(AP.q)}"><div class="chips">${[["size", "Nặng nhất"], ["old", "Lâu không dùng"], ["keep", "Đã bảo vệ"]].map(([k, n]) => `<button data-f="${k}" class="${AP.f === k ? "on" : ""}">${n}</button>`).join("")}</div>
+    <div class="card" id="al">${L.length ? L.slice(0, 80).map(a => `<div class="row2"><div class="av" style="background:${avColor(a.name)}">${esc(a.name.trim().charAt(0).toUpperCase() || "?")}</div><div class="sp"><div class="nm">${esc(a.name)}</div><div class="sm">${fmtB(a.size)}${a.cache > 0 ? " • cache " + fmtB(a.cache) : ""}<br>${dayAgo(a.last)}</div></div>
+      <div style="display:flex;gap:5px;flex-direction:column;align-items:stretch"><div style="display:flex;gap:5px"><button class="mb ${keep.has(a.pkg) ? "on" : ""}" data-k="${esc(a.pkg)}" aria-label="Bảo vệ">🛡</button><button class="mb" data-c="${esc(a.pkg)}">Cache</button></div><button class="mb red" data-u="${esc(a.pkg)}">Gỡ</button></div></div>`).join("") : `<div class="sub" style="text-align:center;padding:14px">Không có ứng dụng nào</div>`}</div>
+    <div class="note">“Cache”: mở trang thông tin app → Lưu trữ → <b>Xóa bộ nhớ đệm</b>. Đừng bấm “Xóa dữ liệu”. “Gỡ”: Android sẽ hỏi xác nhận trước khi gỡ.</div>`;
+  $("#rf").onclick = () => { AP.list = null; renderApps(); };
+  $("#q").oninput = e => { AP.q = e.target.value; const p = e.target.selectionStart; renderApps().then(() => { const q = $("#q"); q.focus(); q.setSelectionRange(p, p); }); };
+  box.querySelectorAll("[data-f]").forEach(b => b.onclick = () => { AP.f = b.dataset.f; renderApps(); });
+  box.querySelectorAll("[data-k]").forEach(b => b.onclick = () => { const k = new Set(store.get("hpc_keep", [])); k.has(b.dataset.k) ? k.delete(b.dataset.k) : k.add(b.dataset.k); store.set("hpc_keep", [...k]); renderApps(); });
+  box.querySelectorAll("[data-c]").forEach(b => b.onclick = () => { natS("appInfo", { pkg: b.dataset.c }); toast("Chọn Lưu trữ → Xóa bộ nhớ đệm (KHÔNG xóa dữ liệu)"); });
+  box.querySelectorAll("[data-u]").forEach(b => b.onclick = () => { if (confirm("Gỡ ứng dụng này? Android sẽ hỏi xác nhận lần nữa.")) natS("uninstall", { pkg: b.dataset.u }); });
+}
+
+// ---------------------------------------------------------------- TĂNG TỐC / PIN
+const HEALTH = { 2: ["Tốt", "good"], 3: ["Quá nóng", "err"], 4: ["Hỏng", "err"], 5: ["Quá áp", "err"], 6: ["Lỗi", "err"], 7: ["Quá lạnh", ""] };
+function renderPower() {
+  const i = natS("info") || {}, P = refreshPerms(), anim = natS("getAnim") || {}, tmo = natS("getTimeout") || {}, hl = HEALTH[i.health] || ["Không rõ", ""];
+  $("#s-pow").innerHTML = `<div class="card"><h2>🔋 Sức khỏe pin</h2><div class="kv"><span>Mức pin</span><b>${i.bat}%${i.charging ? " ⚡" : ""}</b></div><div class="kv"><span>Tình trạng</span><b class="${hl[1]}">${hl[0]}</b></div><div class="kv"><span>Nhiệt độ</span><b>${i.temp ? i.temp.toFixed(1) + " °C" : "—"}</b></div><div class="kv"><span>Điện áp</span><b>${i.volt ? i.volt + " mV" : "—"}</b></div><div class="kv"><span>Công nghệ</span><b>${esc(i.tech || "—")}</b></div>
+    <div class="note">Android chỉ báo tình trạng tổng quát (Tốt/Quá nóng/Hỏng). Phần trăm “chai pin” chính xác do hãng quyết định.</div></div>
+    <div class="card"><div class="row"><div class="sp"><h2>⚡ Hoạt ảnh nhanh gấp 2</h2><div class="sub">Mở app, chuyển cảnh mượt và nhanh hơn. Hiện: ${anim.scale || 1}x</div></div><button class="btn sm" id="an">${anim.scale && anim.scale < 1 ? "Khôi phục" : "Bật"}</button></div>
+      ${P.secure ? "" : `<div class="warn">Cần quyền nâng cao (làm 1 lần qua máy tính, xem mục Cài đặt → Tùy chọn nâng cao).</div>`}</div>
+    <div class="card"><div class="row"><div class="sp"><h2>⏱ Tắt màn hình sau 30 giây</h2><div class="sub">Tiết kiệm pin. Hiện: ${Math.round((tmo.ms || 60000) / 1000)} giây</div></div><button class="btn sm" id="tm">${tmo.saved ? "Khôi phục" : "Bật"}</button></div>
+      ${P.write ? "" : `<div class="warn">Cần quyền “Sửa đổi cài đặt hệ thống” (mục Cài đặt).</div>`}</div>`;
+  $("#an").onclick = async () => { if (!P.secure) return toast("Chưa cấp quyền nâng cao"); const r = anim.scale && anim.scale < 1 ? await nat("restoreAnim") : await nat("setAnim", { scale: 0.5 }); toast(r.ok ? "Xong" : "Không thực hiện được"); renderPower(); };
+  $("#tm").onclick = async () => { if (!P.write) { natS("openPerm", { name: "write" }); return; } const r = tmo.saved ? await nat("restoreTimeout") : await nat("setTimeout", { ms: 30000 }); toast(r.ok ? "Xong" : "Không thực hiện được"); renderPower(); };
+}
+
+// ---------------------------------------------------------------- CÀI ĐẶT / QUYỀN
+const PERM_LIST = [
+  ["files", "store", "#38BDF8", "Quản lý tệp", "Để quét và dọn file rác, file lớn, file trùng. Mọi file dọn đều vào Thùng rác."],
+  ["usage", "apps", "#A78BFA", "Truy cập sử dụng", "Để biết app nào nặng, lâu không dùng. Chỉ đọc, không gửi đi đâu."],
+  ["write", "gear", "#FBBF24", "Sửa đổi cài đặt hệ thống", "Để hẹn giờ tắt màn hình (có nút khôi phục)."],
+  ["battery", "bat", "#2DE2B0", "Chạy nền không bị hạn chế", "Giúp app hoạt động ổn định, không bị hệ thống đóng."],
+];
+function startWizard() { NS.wizard = new Set(); wizardNext(); }
+function wizardNext() {
+  if (!NS.wizard) return; const P = refreshPerms(), nx = PERM_LIST.find(p => !P[p[0]] && !NS.wizard.has(p[0]));
+  if (!nx) { NS.wizard = null; toast(permMissing() ? "Đã xong. Một số quyền bạn chưa cấp." : "Đã cấp đủ quyền 🎉"); return; }
+  NS.wizard.add(nx[0]); toast(`Cấp quyền: ${nx[3]}`); natS("openPerm", { name: nx[0] });
+}
+function renderSettings(info, dev) {
+  const P = refreshPerms(), done = PERM_LIST.filter(p => P[p[0]]).length;
+  $("#perm-box").innerHTML = `<div class="card"><div class="row"><div class="sp"><h2>Quyền của ứng dụng</h2><div class="sub">${done}/${PERM_LIST.length} quyền đã cấp. Bạn có thể thu hồi bất cứ lúc nào trong Cài đặt Android.</div></div><span class="chip ${done === PERM_LIST.length ? "ok" : ""}">${done}/${PERM_LIST.length}</span></div>
+    <div class="meter"><i style="width:${done / PERM_LIST.length * 100}%"></i></div>
+    ${PERM_LIST.map(([k, i, c, t, d]) => `<div class="perm"><div class="ic" style="${tone(c)}">${ic(i)}</div><div class="sp"><b>${t}</b><div class="d">${d}</div></div>${P[k] ? `<span class="chip ok">Đã cấp</span>` : `<button class="btn" data-p="${k}">Cấp</button>`}</div>`).join("")}
+    ${done < PERM_LIST.length ? `<div style="height:10px"></div><button class="btn" id="wz">⚡ Cấp tất cả lần lượt</button>` : ""}</div>
+    <div class="card"><details style="margin:0"><summary>🔧 Tùy chọn nâng cao (không bắt buộc)</summary><div class="in">Để bật “Hoạt ảnh nhanh gấp 2” cần quyền đặc biệt mà Android chỉ cho cấp qua máy tính (1 lần): bật Gỡ lỗi USB, cắm máy tính, chạy lệnh:
+      <div class="cmd" id="adb">adb shell pm grant vn.huyvip.phonecare android.permission.WRITE_SECURE_SETTINGS</div><button class="mb" id="cp">Copy lệnh</button><div class="note">Không làm cũng không sao, các chức năng còn lại vẫn dùng bình thường.</div></div></details></div>
+    <div class="card safe"><div style="color:var(--acc);flex:none;width:26px">${ic("shield")}</div><div><b style="font-size:14px">Cam kết an toàn</b><div class="sub" style="margin-top:3px">• Không root, không can thiệp phần hệ thống.<br>• Không gửi file, ảnh hay danh bạ của bạn đi đâu.<br>• Mọi thay đổi đều có nút hoàn tác.</div></div></div>`;
+  document.querySelectorAll("#perm-box [data-p]").forEach(b => b.onclick = () => natS("openPerm", { name: b.dataset.p }));
+  const w = $("#wz"); if (w) w.onclick = startWizard; $("#cp").onclick = () => copy($("#adb").textContent, "Đã copy lệnh");
+  renderHelp(info, dev);
+}
+
+// ---------------- khởi động ----------------
+async function boot() {
+  const dev = deviceId(), raw = store.get("hpc_key");
+  if (!raw) return showActivation(dev, "");
+  const [info, err] = await verifyKey(raw, dev);
+  if (!info) { store.del("hpc_key"); return showActivation(dev, err); }
+  if (await isRevoked(info.id)) { store.del("hpc_key"); return showActivation(dev, "Key này đã bị thu hồi."); }
+  (NAT ? nshell : shell)(info, dev);
+  setInterval(async () => { const [i2] = await verifyKey(store.get("hpc_key"), dev); if (!i2 || await isRevoked(i2.id)) boot(); }, 20 * 60 * 1000);
+}
+if (!NAT && "serviceWorker" in navigator) addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+boot();
+</script>
+</body>
+</html>
