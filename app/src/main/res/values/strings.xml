@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="access_desc">Huy Phone Care dùng dịch vụ này CHỈ khi bạn bấm “Quét sâu”, để tự bấm nút “Xóa bộ nhớ đệm” (hoặc “Buộc dừng” khi bạn chọn Ngủ đông) trong trang thông tin của từng ứng dụng thay cho bạn. Dịch vụ không đọc tin nhắn, mật khẩu hay gửi dữ liệu đi đâu. Không bao giờ bấm “Xóa dữ liệu”.</string>
+</resources>
